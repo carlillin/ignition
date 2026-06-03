@@ -1,0 +1,279 @@
+{
+  "custom": {
+    "interacted": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.interacted \u003d False"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "enabled": false,
+    "invalidMessage": "Invalid input",
+    "isValid": false,
+    "label": "Name",
+    "multiselect": false,
+    "options": "Equipment",
+    "placeholder": "Select...",
+    "refreshOptions": true,
+    "required": true,
+    "value": ""
+  },
+  "propConfig": {
+    "custom.interacted": {
+      "persistent": true
+    },
+    "params.enabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.invalidMessage": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isValid": {
+      "binding": {
+        "config": {
+          "path": "/root/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn bool(value) if self.params.required else True",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.multiselect": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.placeholder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.refreshOptions": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.required": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 64
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          },
+          "textStyle": {
+            "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onBlur": {
+              "config": {
+                "script": "\tself.view.custom.interacted \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Dropdown"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.multiSelect": {
+            "binding": {
+              "config": {
+                "path": "view.params.multiselect"
+              },
+              "type": "property"
+            }
+          },
+          "props.options": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "options": "{view.params.options}",
+                  "trigger": "{view.params.refreshOptions}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\treturn exchange.cmms.db.dropdown.get(value.options) if value.options else []",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.placeholder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.enabled"
+              },
+              "transforms": [
+                {
+                  "fallback": "exchange/cmms/container/root/field",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "exchange/cmms/container/root/field-dropdown-disabled"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "placeholder": {},
+          "style": {}
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "InvalidMessage"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "interacted": "{view.custom.interacted}",
+                  "isValid": "!{view.params.isValid}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\treturn all(value.values())",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.invalidMessage"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          },
+          "textStyle": {
+            "classes": "exchange/cmms/text/color/warning exchange/cmms/text/sz-14-400-16",
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

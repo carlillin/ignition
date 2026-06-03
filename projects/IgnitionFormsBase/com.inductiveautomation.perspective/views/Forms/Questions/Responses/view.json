@@ -1,0 +1,212 @@
+{
+  "custom": {},
+  "params": {
+    "responses": [
+      {
+        "submitted": {
+          "$": [
+            "ts",
+            0,
+            1646522986457
+          ],
+          "$ts": 1646424000000
+        },
+        "submittedBy": "User 1"
+      }
+    ],
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#ffffff",
+      "sectionBorder": "#dadce0",
+      "sectionForeground": "#535c69",
+      "sectionHighlightBackground": "#445d6f",
+      "sectionHighlightForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.responses": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "10px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionHighlightBackground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionHighlightForeground"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Question/Line"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "len({view.params.responses}) + \" Response\" + if(len({view.params.responses}) \u003d 1, \"\", \"s\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Question/Text/Section"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.responses"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "elementPosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 0
+              },
+              "elementStyle": {
+                "marginBottom": "5px"
+              },
+              "path": "Forms/Questions/report/response",
+              "style": {
+                "marginTop": "5px"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBackground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderBottomColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderLeftColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderRightColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionForeground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.fontFamily": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.font"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Forms/Question/Section"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

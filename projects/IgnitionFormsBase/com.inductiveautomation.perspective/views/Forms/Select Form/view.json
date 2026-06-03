@@ -1,0 +1,261 @@
+{
+  "custom": {},
+  "params": {
+    "id": null
+  },
+  "props": {
+    "defaultSize": {
+      "height": 254,
+      "width": 369
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "10px"
+          },
+          "text": "Select Form"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Forms"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "custom.folders": {
+            "access": "PRIVATE",
+            "binding": {
+              "config": {
+                "queryPath": "Forms/Folders/Get",
+                "returnFormat": "json"
+              },
+              "transforms": [
+                {
+                  "code": "\tfolders \u003d {}\n\trootFolders \u003d []\n\tfor folder in value:\n\t\tif folder[\"id\"] not in folders:\n\t\t\tfolders[folder[\"id\"]] \u003d {\"name\":folder[\"name\"], \"children\":[]}\n\t\t\n\t\tif folder[\"parentId\"] !\u003d None:\n\t\t\tif folder[\"parentId\"] not in folders:\n\t\t\t\tfolders[folder[\"parentId\"]] \u003d {\"name\":folder[\"parentName\"], \"children\":[]}\n\t\t\tfolders[folder[\"parentId\"]][\"children\"].append({\"id\":folder[\"id\"], \"name\":folder[\"name\"], \"children\":[]})\n\t\telse:\n\t\t\trootFolders.append({\"id\":folder[\"id\"]})\n\t\n\tdef getChildrenFolders(childrenFolders):\n\t\titems \u003d []\n\t\t\n\t\tfor i in range(len(childrenFolders)):\n\t\t\tfolderId \u003d childrenFolders[i][\"id\"]\n\t\t\tname \u003d folders[folderId][\"name\"]\n\t\t\titems.append(\n\t\t\t  {\n\t\t\t\t\"label\": name,\n\t\t\t\t\"expanded\": True,\n\t\t\t\t\"data\": {\n\t\t\t\t\t\"id\": folderId,\n\t\t\t\t\t\"name\": name,\n\t\t\t\t\t\"folder\": True\n\t\t\t\t},\n\t\t\t\t\"items\": getChildrenFolders(folders[folderId][\"children\"])\n\t\t\t  }\n\t\t\t)\n\t\treturn items\n\t\n\titems \u003d []\n\tname \u003d \"Root\"\n\tid \u003d None\n\titems.append(\n\t  {\n\t\t\"label\": name,\n\t\t\"expanded\": True,\n\t\t\"data\": {\n\t\t\t\"id\": id,\n\t\t\t\"name\": name,\n\t\t\t\"folder\": True\n\t\t},\n\t\t\"items\": getChildrenFolders(rootFolders)\n\t  }\n\t)\n\t\n\treturn items",
+                  "type": "script"
+                }
+              ],
+              "type": "query"
+            }
+          },
+          "custom.forms": {
+            "access": "PRIVATE",
+            "binding": {
+              "config": {
+                "queryPath": "Forms/Forms/Available",
+                "returnFormat": "json"
+              },
+              "type": "query"
+            }
+          },
+          "custom.selectedUUID": {
+            "binding": {
+              "config": {
+                "expression": "null"
+              },
+              "type": "expr"
+            }
+          },
+          "props.items": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "folders": "{this.custom.folders}",
+                  "forms": "{this.custom.forms}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tdef checkFolder(folders, forms):\n\t\tfor folder in folders:\n\t\t\tif folder[\"data\"][\"folder\"]:\n\t\t\t\tfolderId \u003d folder[\"data\"][\"id\"]\n\t\t\t\t\n\t\t\t\tfor uuid in forms.keys():\n\t\t\t\t\tform \u003d forms[uuid]\n\t\t\t\t\tif form[\"folderId\"] \u003d\u003d folderId:\n\t\t\t\t\t\tname \u003d form[\"name\"]\n\t\t\t\t\t\tfolder[\"items\"].append({\n\t\t\t\t\t\t\t\t\"expanded\": False,\n\t\t\t\t\t\t\t\t\"data\": {\n\t\t\t\t\t\t\t\t\t\"name\": name,\n\t\t\t\t\t\t\t\t\t\"uuid\": uuid,\n\t\t\t\t\t\t\t\t\t\"folder\": False\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t\"label\": name,\n\t\t\t\t\t\t\t\t\"items\": []\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t)\n\t\t\t\t\t\tforms.pop(uuid)\n\t\t\t\t\n\t\t\t\tcheckFolder(folder[\"items\"], forms)\n\t\t\t\t\n\tdef clearEmptyFolders(folders):\n\t\tidxs \u003d []\n\t\tfor i in range(len(folders)):\n\t\t\tfolder \u003d folders[i]\n\t\t\tif folder[\"data\"][\"folder\"] and len(folder[\"items\"]) \u003d\u003d 0 and folder[\"data\"][\"id\"] !\u003d None:\n\t\t\t\tidxs.append(i)\n\t\t\telse:\n\t\t\t\tclearEmptyFolders(folder[\"items\"])\n\t\t\n\t\tfor idx in sorted(idxs, reverse\u003dTrue):\n\t\t\tfolders.pop(idx)\n\t\n\tforms \u003d {}\n\tfor form in value[\"forms\"]:\n\t\tforms[form[\"uuid\"]] \u003d {\"name\":form[\"name\"] + \" v\" + str(form[\"revision\"]), \"folderId\":form[\"folderid\"]}\n\tcheckFolder(value[\"folders\"], forms)\n\tclearEmptyFolders(value[\"folders\"])\n\t\n\treturn value[\"folders\"]",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.selection": {
+            "binding": {
+              "config": {
+                "expression": "now(0)"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn []",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.selectionData": {
+            "binding": {
+              "config": {
+                "expression": "now(0)"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn []",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin \u003d\u003d \"Browser\":\n\t\tif len(currentValue.value) and \"uuid\" in self.props.selectionData[0].value:\n\t\t\tself.custom.selectedUUID \u003d self.props.selectionData[0].value.uuid\n\t\telse:\n\t\t\tself.custom.selectedUUID \u003d None"
+            }
+          }
+        },
+        "props": {
+          "appearance": {
+            "defaultNodeIcons": {
+              "collapsed": {
+                "path": "material/folder",
+                "style": {
+                  "classes": "Forms/Page/Icon"
+                }
+              },
+              "empty": {
+                "path": "material/dynamic_form",
+                "style": {
+                  "classes": "Forms/Page/Icon"
+                }
+              },
+              "expanded": {
+                "path": "material/folder_open",
+                "style": {
+                  "classes": "Forms/Page/Icon"
+                }
+              }
+            },
+            "expandIcons": {
+              "collapsed": {
+                "path": "material/arrow_right",
+                "style": {
+                  "classes": "Forms/Page/Icon"
+                }
+              },
+              "expanded": {
+                "path": "material/arrow_drop_down",
+                "style": {
+                  "classes": "Forms/Page/Icon"
+                }
+              }
+            }
+          },
+          "style": {
+            "classes": "Forms/Page/Text Forms/Page/Margins",
+            "marginTop": "4px"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "folder-refresh",
+              "pageScope": true,
+              "script": "\tself.refreshBinding(\"props.items\")",
+              "sessionScope": false,
+              "viewScope": false
+            },
+            {
+              "messageType": "folder-selected",
+              "pageScope": true,
+              "script": "\tself.props.selection \u003d [payload[\"path\"]]\n\tself.props.selectionData \u003d [{\"itemPath\":payload[\"pathStr\"], \"value\":{\"id\":payload[\"id\"], \"name\":payload[\"name\"], \"pathStr\":payload[\"pathStr\"]}}]",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.tree"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tuuid \u003d self.parent.parent.getChild(\"Forms\").custom.selectedUUID\n\tsystem.perspective.closePopup(id\u003d\"select-form\")\n\tForms.Forms.navigateSubmitForm(uuid)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Forms.custom.selectedUUID} !\u003d null"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/check"
+                }
+              },
+              "style": {
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              },
+              "text": "Start"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginBottom": "10px",
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderRightStyle": "none",
+        "classes": "Forms/Popup/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

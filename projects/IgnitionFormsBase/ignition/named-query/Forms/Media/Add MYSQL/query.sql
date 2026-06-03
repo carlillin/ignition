@@ -1,0 +1,1 @@
+INSERT INTO forms_temporary_media (media_name, media_size, media_bytes) VALUES (:mediaName, :mediaSize, :mediaBytes)

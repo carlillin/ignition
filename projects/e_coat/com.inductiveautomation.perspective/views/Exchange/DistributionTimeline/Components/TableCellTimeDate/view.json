@@ -1,0 +1,153 @@
+{
+  "custom": {
+    "date": "",
+    "time": "",
+    "timestamp": ""
+  },
+  "params": {
+    "column": "",
+    "rowData": ""
+  },
+  "propConfig": {
+    "custom.date": {
+      "binding": {
+        "config": {
+          "expression": "if(typeof({view.custom.timestamp}) !\u003d \"String\"\r\n,dateFormat({view.custom.timestamp},\"MM/dd\")\r\n,\"\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.time": {
+      "binding": {
+        "config": {
+          "expression": "if(typeof({view.custom.timestamp}) !\u003d \"String\"\r\n,dateFormat({view.custom.timestamp},\"h:mm a\")\r\n,\"\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.timestamp": {
+      "binding": {
+        "config": {
+          "struct": {
+            "Column": "{view.params.column}",
+            "RowData": "{view.params.rowData}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tColumn \u003d value[\"Column\"]\n\tRowData \u003d value[\"RowData\"]\n\treturn RowData[Column] if Column and RowData and not isinstance(RowData,unicode) else \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.column": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 180
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "LblTime"
+        },
+        "position": {
+          "align": "flex-end",
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "len({this.props.text})\u003e0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.date"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "margin": "1px"
+          },
+          "textStyle": {
+            "fontSize": "12px",
+            "textAlignLast": "right"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "LblDate"
+        },
+        "position": {
+          "basis": "70px",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "len({this.props.text})\u003e0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.time"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "table_custom_cell",
+            "marginRight": "20px"
+          },
+          "textStyle": {
+            "textAlignLast": "right",
+            "textTransform": "uppercase"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center",
+      "style": {
+        "padding": "0.5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "5e498e5b9cbb868380be3c5fb8fbdacbe41aa92d9e2eed1d7bf50443a74bbcca",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-01-25T21:26:33Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "folderId",
+        "sqlType": 2
+      },
+      {
+        "type": "QueryString",
+        "identifier": "search",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "userSearch",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "folderSearch",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "dateSearch",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "retiredSearch",
+        "sqlType": 7
+      }
+    ]
+  }
+}

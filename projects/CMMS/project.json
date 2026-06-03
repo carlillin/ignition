@@ -1,0 +1,6 @@
+{
+  "title": "CMMS",
+  "description": "CMMS application that allows users to track inventory, sites, equipment, and create work orders",
+  "enabled": true,
+  "inheritable": false
+}

@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "borderLeftColor": "var(--neutral-60)",
+      "borderLeftStyle": "solid",
+      "borderLeftWidth": "2px"
+    }
+  }
+}

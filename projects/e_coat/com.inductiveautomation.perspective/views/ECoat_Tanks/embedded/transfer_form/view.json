@@ -1,0 +1,436 @@
+{
+  "custom": {},
+  "params": {
+    "chemical": "Chemkleen",
+    "from_gallons": 2540,
+    "from_tank": "Stage 3"
+  },
+  "propConfig": {
+    "params.chemical": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.from_gallons": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.from_tank": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 354,
+      "width": 780
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "From E-Coat:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.from_tank"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Tank Gallons:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.from_gallons"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "meta": {
+                  "name": "Label_2"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Tank pH:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField_0"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "format": "0.#",
+                  "inputBounds": {
+                    "maximum": 10,
+                    "minimum": 0
+                  },
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_2"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden",
+                "padding": 5
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Chemical:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.chemical"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Qty Need:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "meta": {
+                  "name": "Label_2"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Qty Available:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField_0"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "format": "0.#",
+                  "inputBounds": {
+                    "maximum": 10,
+                    "minimum": 0
+                  },
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden",
+                "padding": 5
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "To WWTP:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "T13",
+                      "value": "T13"
+                    },
+                    {
+                      "label": "T14",
+                      "value": "T14"
+                    },
+                    {
+                      "label": "EQ",
+                      "value": "EQ"
+                    }
+                  ],
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_1"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden",
+                "padding": 5
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "marginRight": 5
+                  },
+                  "text": "Reason For Transfer:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Scheduled Maintenance",
+                      "value": "Scheduled Maintenance"
+                    },
+                    {
+                      "label": "Quality",
+                      "value": "Quality"
+                    },
+                    {
+                      "label": "Emergency",
+                      "value": "Emergency"
+                    }
+                  ],
+                  "style": {
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "overflow": "visible",
+                "padding": 5
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden",
+            "padding": 5
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "borderBottomLeftRadius": 15,
+        "borderBottomRightRadius": 15,
+        "borderStyle": "groove",
+        "borderTopLeftRadius": 15,
+        "borderTopRightRadius": 15,
+        "borderWidth": 2,
+        "margin": 10,
+        "padding": 0
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

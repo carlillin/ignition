@@ -1,0 +1,381 @@
+{
+  "custom": {
+    "trigger": false
+  },
+  "params": {
+    "advancedSearch": {
+      "component": "component_id IS NOT NULL",
+      "quantity": "catalog.cnt \u003e\u003d 0"
+    }
+  },
+  "propConfig": {
+    "custom.trigger": {
+      "persistent": true
+    },
+    "params.advancedSearch": {
+      "binding": {
+        "config": {
+          "struct": {
+            "component": "{/root/Fields/Component/Dropdown.props.value}",
+            "quantity": "{/root/Fields/Quantity/Text/TextArea.props.text}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tadvanced \u003d {\u0027component\u0027: \u0027component_id IS NOT NULL\u0027, \u0027quantity\u0027: \u0027catalog.cnt \u003e\u003d 0\u0027}\n\tif value.component:\n\t\tadvanced[\u0027component\u0027] \u003d \u0027component_id IN ({0})\u0027.format(\u0027, \u0027.join(map(str, value.component)))\n\t\t\n\tif value.quantity:\n\t\tfrom exchange.cmms.common.dataclass.search import SearchTranslator\n\t\ttext \u003d SearchTranslator.translate(value.quantity)\n\t\tquantity \u003d \u0027 AND \u0027.join([\u0027catalog.cnt {0}\u0027.format(c.strip()) for c in text.split(\u0027;\u0027)])\n\t\tadvanced[\u0027quantity\u0027] \u003d quantity if quantity else \u0027TRUE\u0027\n\treturn advanced",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "text": "Advanced Search"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\t# Close Panel\n\tsystem.perspective.sendMessage(\u0027close-advanced-search\u0027, {})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Close"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "28px",
+                "width": "28px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/text/sz-18-700-24"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Quantity",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "TextArea"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.trigger"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn \u0027\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": "Search Expression (Ex: \u003e 30)",
+                      "resize": "vertical",
+                      "style": {
+                        "classes": "exchange/cmms/container/root/field",
+                        "height": "40px",
+                        "maxHeight": "300px",
+                        "minHeight": "40px"
+                      }
+                    },
+                    "type": "ia.input.text-area"
+                  }
+                ],
+                "meta": {
+                  "name": "Text"
+                },
+                "position": {
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Quantity"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "maxHeight": "400px",
+                "minHeight": "64px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Component",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "40px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "expression": "\u0027Component\u0027"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn exchange.cmms.db.dropdown.get(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.trigger"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn None",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "multiSelect": true,
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "Component"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "path": "./Dropdown.props.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value:\n\t\treturn \u0027{0}px\u0027.format(len(value)*40 + 24)\n\telse:\n\t\treturn \u002764px\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Fields"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Buttons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.actionButton.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.advancedSearch"
+              },
+              "transforms": [
+                {
+                  "code": "\tsearch \u003d [\n\t\tvalue.quantity !\u003d \u0027catalog.cnt \u003e\u003d 0\u0027\n\t\t, value.component !\u003d \u0027component_id IS NOT NULL\u0027\n\t]\n\treturn any(search)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "actionButton": {
+              "message": "cmms-advanced-search-set",
+              "text": "Filter"
+            },
+            "cancelButton": {
+              "enabled": true,
+              "message": "cmms-advanced-search-clear",
+              "text": "Clear"
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Buttons",
+          "style": {
+            "classes": "exchange/cmms/container/margin/vertical",
+            "overflow": "visible"
+          },
+          "useDefaultViewHeight": true
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/border/left exchange/cmms/container/padding/sm exchange/cmms/container/root/panel"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-advanced-search-clear",
+          "pageScope": true,
+          "script": "\t# Toggle trigger property to clear fields\n\tself.view.custom.trigger \u003d not self.view.custom.trigger",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "reset-search",
+          "pageScope": true,
+          "script": "\t# Toggle trigger property to clear fields\n\tself.view.custom.trigger \u003d not self.view.custom.trigger",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

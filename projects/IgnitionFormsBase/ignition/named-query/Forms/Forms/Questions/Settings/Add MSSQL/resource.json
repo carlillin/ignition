@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "2716781e7261f419efac83b6a8f24d2dae48c3b7e167f4919bc14116a71ac55f",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-07-19T17:38:54Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "questionId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "valueNumber",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "valueString",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "valueBlob",
+        "sqlType": 20
+      },
+      {
+        "type": "Parameter",
+        "identifier": "setting",
+        "sqlType": 7
+      }
+    ]
+  }
+}

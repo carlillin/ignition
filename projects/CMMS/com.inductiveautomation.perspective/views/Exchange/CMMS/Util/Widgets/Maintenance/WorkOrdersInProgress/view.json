@@ -1,0 +1,167 @@
+{
+  "custom": {
+    "workorders": [
+      {
+        "id": 1,
+        "name": "WorkOrder E",
+        "owner": "cfuta"
+      },
+      {
+        "id": 3,
+        "name": "WorkOrder E",
+        "owner": "cfuta"
+      },
+      {
+        "id": 7,
+        "name": "WorkOrder A",
+        "owner": "cfuta"
+      }
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.workorders": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.widget.WorkOrdersInProgress()",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 450,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Work Orders In Progress"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/header/secondary"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "domId": "unselectable",
+              "name": "Label"
+            },
+            "position": {
+              "display": false,
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "len({view.custom.workorders}) \u003d 0"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "style": {
+                "key": "value"
+              },
+              "text": "No Work Order In Progress",
+              "textStyle": {
+                "classes": "exchange/cmms/header/tertiary",
+                "fontWeight": "600",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.workorders"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "path": "Exchange/CMMS/Util/Widgets/Util/WorkOrderInProgress",
+              "style": {
+                "overflow": "visible"
+              },
+              "useDefaultViewWidth": false
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/border/full exchange/cmms/container/padding/sm exchange/cmms/container/root/primary"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

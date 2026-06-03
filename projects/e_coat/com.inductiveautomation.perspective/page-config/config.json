@@ -1,0 +1,66 @@
+{
+  "pages": {
+    "/": {
+      "title": "",
+      "viewPath": "Page/Embedded/Tank/Main"
+    },
+    "/alarms": {
+      "viewPath": "Page/Alarms"
+    },
+    "/charts": {
+      "viewPath": "Page/Charts"
+    },
+    "/parts": {
+      "title": "",
+      "viewPath": "Page/Parts"
+    },
+    "/reason": {
+      "title": "",
+      "viewPath": "Page/Reasons"
+    },
+    "/tank_transfer": {
+      "title": "",
+      "viewPath": "ECoat_Tanks/tank_transfer"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 768,
+        "content": "cover",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "menu",
+        "modal": false,
+        "resizable": false,
+        "show": "onDemand",
+        "size": 210,
+        "viewParams": {},
+        "viewPath": "Docks/Menu Vertical"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 58,
+        "viewParams": {
+          "breakpointLarge": "820",
+          "breakpointMedium": "710",
+          "params": {},
+          "path": "Header/Header"
+        },
+        "viewPath": "Framework/Breakpoint"
+      }
+    ]
+  }
+}

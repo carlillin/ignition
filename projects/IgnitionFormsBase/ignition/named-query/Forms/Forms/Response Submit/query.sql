@@ -1,0 +1,1 @@
+UPDATE forms_form_responses SET submitted = CURRENT_TIMESTAMP, submittedby = :submittedBy WHERE id = :id

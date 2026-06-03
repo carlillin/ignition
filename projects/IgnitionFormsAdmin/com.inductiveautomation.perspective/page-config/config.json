@@ -1,0 +1,43 @@
+{
+  "pages": {
+    "/": {
+      "title": "Ignition Forms",
+      "viewPath": "Forms/Forms"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "auto",
+        "handle": "hide",
+        "iconUrl": "material/filter_alt",
+        "id": "filters",
+        "modal": false,
+        "resizable": false,
+        "show": "auto",
+        "size": 250,
+        "viewParams": {},
+        "viewPath": "Forms/Filters"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 58,
+        "viewParams": {},
+        "viewPath": "Forms/Header"
+      }
+    ]
+  }
+}

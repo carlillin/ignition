@@ -1,0 +1,815 @@
+{
+  "custom": {
+    "ip_address": "192.168.1.106"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.ip_address": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1097
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ChannelList"
+        },
+        "position": {
+          "height": 36,
+          "width": 256,
+          "x": 18.499969482421875,
+          "y": 342
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "path": "view.custom.ip_address"
+              },
+              "transforms": [
+                {
+                  "code": "\tres \u003d vorneAPI.channelList(value)[\u0027data\u0027][\u0027channels\u0027]\n\tarray \u003d []\n\t\n\tfor item in res:\n\t\tkey \u003d{}\n\t\tkey[\u0027label\u0027] \u003d item\n\t\tkey[\u0027value\u0027] \u003d item\n\t\tarray.append(key)\n\treturn array",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "value": "shift"
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 226,
+          "x": 25.499969482421875,
+          "y": 283
+        },
+        "props": {
+          "text": "Channel List"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "ChannelFields"
+        },
+        "position": {
+          "height": 37,
+          "width": 759,
+          "x": 319.4999694824219,
+          "y": 246
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.channel_fields"
+              },
+              "transforms": [
+                {
+                  "code": "\tres \u003d value\n\tarray \u003d []\n\t\n\tfor item in res:\n\t\tkey \u003d{}\n\t\tkey[\u0027label\u0027] \u003d item\n\t\tkey[\u0027value\u0027] \u003d item\n\t\tarray.append(key)\n\treturn array",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "multiSelect": true,
+          "showClearIcon": true,
+          "value": [
+            "production_day_number",
+            "team_display_name",
+            "current_cycle_time"
+          ],
+          "wrapMultiSelectValues": false
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 226,
+          "x": 319.4999694824219,
+          "y": 198
+        },
+        "props": {
+          "text": "Channel Fields"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "height": 400,
+          "width": 679,
+          "x": 341.4999694824219,
+          "y": 290
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.channel_data"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 197,
+          "x": 18.499969482421875,
+          "y": 251
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.ip_address"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn vorneAPI.currentProductionDayNumber(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_2"
+        },
+        "position": {
+          "height": 32,
+          "width": 226,
+          "x": 18.499969482421875,
+          "y": 166
+        },
+        "props": {
+          "text": "Device List"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "device_list": [
+            {
+              "label": "Vorne",
+              "value": "192.168.1.106"
+            }
+          ],
+          "key": "value"
+        },
+        "meta": {
+          "name": "DeviceList"
+        },
+        "position": {
+          "height": 36,
+          "width": 256,
+          "x": 18.499969482421875,
+          "y": 194
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "path": "this.custom.device_list"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "showClearIcon": true,
+          "value": "192.168.1.106"
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "LabelQuery"
+        },
+        "position": {
+          "height": 32,
+          "width": 1056,
+          "x": 8,
+          "y": 8
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "channel": "{../ChannelList.props.value}",
+                  "fields": "{../ChannelFields.props.value}",
+                  "ip": "{view.custom.ip_address}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\t#Device IP\n\thost \u003d \u0027http://\u0027 + value[\u0027ip\u0027] + \u0027/api/v0/channels/\u0027 + value[\u0027channel\u0027] + \u0027/events/\u0027 + \u0027?fields\u003d\u0027\n\t#Fields\n\tdelim \u003d \u0027,\u0027\n\tfields \u003d delim.join(value[\u0027fields\u0027])\n\tres \u003d host + fields\n\treturn res",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "TextArea"
+        },
+        "position": {
+          "height": 86,
+          "width": 1015,
+          "x": 11.48,
+          "y": 54.00001525878906
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "../ChannelFields.props.value"
+              },
+              "transforms": [
+                {
+                  "code": "\tfields \u003d \",\".join(value)\n\tquery \u003d \"SELECT \" + fields + \" FROM production_day WHERE production_day_number\u003d20092\"\n\treturn query",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-area"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\thost \u003d \"192.168.1.106\"\n\tsql_query\u003dself.getSibling(\"TextArea\").props.text\n\turl \u003d vorneAPI.sql_to_url(host, sql_query)\n\tself.getSibling(\"LabelQuery\").props.text\u003durl"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 934,
+          "y": 167
+        },
+        "props": {
+          "text": "Query"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Table_0"
+        },
+        "position": {
+          "height": 400,
+          "width": 1115,
+          "x": 32.489999999999995,
+          "y": 360
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.query"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY hh:mm:ss",
+              "editable": false,
+              "field": "start_time",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "date",
+              "resizable": true,
+              "sort": "descending",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "pager": {
+            "initialOption": 100
+          }
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tdata \u003d vorneAPI.production_metric_records(\"192.168.1.106\")\n\tself.getSibling(\"Table_0\").props.data \u003d data"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_0"
+        },
+        "position": {
+          "height": 34,
+          "width": 156,
+          "x": 38.98749923706055,
+          "y": 315
+        },
+        "props": {
+          "text": "Load Metric"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tvorneAPI.split_down_time_Event(\"192.168.1.106\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_1"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 106.48749923706055,
+          "y": 148
+        },
+        "props": {
+          "text": "Split"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "DropdownProductionState"
+        },
+        "position": {
+          "height": 36,
+          "width": 256,
+          "x": 468,
+          "y": 178
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "path": "session.custom.dimensions.production_state"
+              },
+              "transforms": [
+                {
+                  "code": "\tarray \u003d []\n\tfor item in value:\n\t\tkey \u003d {}\n\t\tkey[\u0027value\u0027]\u003ditem[\u0027key\u0027]\n\t\tkey[\u0027label\u0027]\u003ditem[\u0027display_name\u0027]\n\t\tarray.append(key)\n\treturn array",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "value": "Down_Time_2"
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\t# Create a function that will be called by invokeLater.\n\tdef runThisLater():\n#\t    system.gui.messageBox(message)\n\t\tself.props.image.icon.path \u003d \u0027material/subdirectory_arrow_right\u0027\n\t\tself.props.enabled \u003d True\n\t    \n\t\n\tself.props.image.icon.path \u003d \u0027material/loop\u0027\n\tself.props.enabled \u003d False\n\ttry:\n\t\treason \u003d self.getSibling(\"DropdownProductionState\").props.value\n\t\treq \u003d vorneAPI.downtime_reason(\"192.168.1.106\", reason)\n\t#\treq \u003d vorneAPI.downtime_reason(\"192.168.1.106\", \"No_Production_Scheduled\")\n\t\tres \u003d system.util.jsonDecode(req)[\u0027data\u0027][\u0027active\u0027]\n\t\tif res:\n\t\t\tself.props.text \u003d \u0027Sucessful...\u0027\n\texcept:\n\t\tself.props.text \u003d \u0027Error...\u0027\n\tfinally:\n\t\tself.props.image.icon.path \u003d \u0027material/subdirectory_arrow_right\u0027\n\t\tself.props.enabled \u003d True\n\t\n#\tsystem.util.invokeAsynchronous(function, args, kwargs, description)\n\t\n#\tsystem.util.invokeAsynchronous(runThisLater, 3000)\n#\tself.props.image.icon.path \u003d \u0027material/subdirectory_arrow_right\u0027\n#\tself.props.enabled \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_2"
+        },
+        "position": {
+          "height": 34,
+          "width": 111,
+          "x": 744,
+          "y": 180
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "path": "material/subdirectory_arrow_right",
+              "style": {
+                "textDecoration": "line-through"
+              }
+            }
+          },
+          "text": "Submit"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": 32,
+          "width": 150,
+          "x": 274.97549923706055,
+          "y": 150
+        },
+        "props": {
+          "mode": "button",
+          "value": 15
+        },
+        "type": "ia.input.numeric-entry-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.channel_data": {
+        "binding": {
+          "config": {
+            "struct": {
+              "channel": "{./ChannelList.props.value}",
+              "field": "{./ChannelFields.props.value}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tchannel \u003d self.getChild(\"ChannelList\").props.value\n\tfield\u003dself.getChild(\"ChannelFields\").props.value\n\treturn vorneAPI.channelData(\u0027192.168.1.106\u0027,channel,field,True)",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.channel_fields": {
+        "binding": {
+          "config": {
+            "path": "./ChannelList.props.value"
+          },
+          "transforms": [
+            {
+              "code": "\tres \u003d vorneAPI.channelFields(self.view.custom.ip_address, value)\n\tarray \u003d []\n\tfor item in res:\n\t\tarray.append(item[\u0027name\u0027])\n\treturn array",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.query": {
+        "binding": {
+          "config": {
+            "connectTimeout": 60000,
+            "enableCookies": true,
+            "enableValueCache": true,
+            "polling": {
+              "enabled": false,
+              "rate": "30"
+            },
+            "request": {
+              "auth": {
+                "type": "None",
+                "value": ""
+              },
+              "method": "GET",
+              "url": "{./LabelQuery.props.text}"
+            },
+            "socketTimeout": 60000
+          },
+          "transforms": [
+            {
+              "expression": "{value}[\u0027data\u0027][\u0027events\u0027]",
+              "type": "expression"
+            },
+            {
+              "code": "\t\t\t#Create key using fields as columns\n\tarray \u003d []\n\titemCount \u003d 0\n\tquery \u003d self.getChild(\"LabelQuery\").props.text\n\tfields \u003d query.split(\"fields\u003d\")[-1].split(\"\u0026\")[0].split(\",\")\n\ttry:\n\t\tfor item in value:\n\t\t\tkey \u003d {}\n\t\t\tfieldsCount \u003d 0\n\t\t\tfor column in fields:\n\t\t\t\tkey[column]\u003ditem[fieldsCount]\n\t\t\t\tfieldsCount \u003d fieldsCount + 1\n\t\t\tarray.append(key)\n\texcept:\n\t\tarray \u003d []\n\treturn array",
+              "type": "script"
+            }
+          ],
+          "type": "http"
+        }
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

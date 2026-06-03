@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "20919b3a8b3f22d39f7212c5f65fc52bbd23aedf1341ad9ec8c5e9c868a17e8a",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-09-12T23:55:36Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "name",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "active",
+        "sqlType": 1
+      },
+      {
+        "type": "Parameter",
+        "identifier": "component_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "min_quantity",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "max_quantity",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "method_type",
+        "sqlType": 7
+      }
+    ]
+  }
+}

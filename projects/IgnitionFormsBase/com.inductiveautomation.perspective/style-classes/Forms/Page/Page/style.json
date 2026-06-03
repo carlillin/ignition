@@ -1,0 +1,17 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#FFFFFF",
+      "borderBottomColor": "#EEF2F4",
+      "borderBottomStyle": "solid",
+      "borderBottomWidth": "14px",
+      "borderLeftColor": "#EEF2F4",
+      "borderLeftStyle": "solid",
+      "borderLeftWidth": "14px",
+      "borderRightColor": "#EEF2F4",
+      "borderRightStyle": "solid",
+      "borderRightWidth": "14px",
+      "fontSize": "14px"
+    }
+  }
+}

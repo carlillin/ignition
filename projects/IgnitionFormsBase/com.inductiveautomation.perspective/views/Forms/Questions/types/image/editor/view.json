@@ -1,0 +1,181 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "image": {
+        "category": null,
+        "fileLocation": null,
+        "fileName": null,
+        "fileSize": null,
+        "type": "media"
+      }
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Image"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\tmedia \u003d Forms.Forms.addTemporaryMedia(event.file.name, event.file.size, event.file.getBytes())\n\tself.view.params.settings.image \u003d media"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "basis": "150px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.settings.image.fileLocation} \u003d null"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "maxUploads": 1,
+          "supportedFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "gif"
+          ]
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.settings.image.fileName} + \" (\" + \r\n\t\r\n\tnumberFormat(\r\n\t\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024*1024*1024, {view.params.settings.image.fileSize} / (1024*1024*1024*1024),\r\n\t\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024*1024, {view.params.settings.image.fileSize} / (1024*1024*1024),\r\n\t\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024, {view.params.settings.image.fileSize} / (1024*1024),\r\n\t\tif({view.params.settings.image.fileSize} \u003e\u003d 1024, {view.params.settings.image.fileSize} / 1024,\r\n\t\t{view.params.settings.image.fileSize})))),\r\n\t\"#,##0.##\")  + \r\n\t\r\n\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024*1024*1024, \"TB\",\r\n\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024*1024, \"GB\",\r\n\tif({view.params.settings.image.fileSize} \u003e\u003d 1024*1024, \"MB\",\r\n\tif({view.params.settings.image.fileSize} \u003e\u003d 1024, \"KB\",\r\n\t\"B\")))) + \r\n\t\r\n\")\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tclearObj \u003d Forms.Forms.clearTemporaryMedia(self.view.params.settings.image)\n\tself.view.params.settings.image \u003d clearObj"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/clear",
+              "style": {
+                "classes": "Forms/Page/Icon_Action",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.settings.image.fileLocation} !\u003d null"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

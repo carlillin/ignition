@@ -1,0 +1,1 @@
+{"onBarcodeDataReceived":"\t","onBluetoothReceived":"\t","onAccelerometerDataReceived":"\t","onNdefDataReceived":"\tsystem.tag.writeBlocking('[default]NFC_Tag', data[0])\n#\tsession.custom.NFC_Tag_Data = data[0]['string']\n\t\n\ttext = str(data[0]['string']).split('/')[1]\n\tpart = text\n\tsession.custom.NFC_Scan_Data = part"}

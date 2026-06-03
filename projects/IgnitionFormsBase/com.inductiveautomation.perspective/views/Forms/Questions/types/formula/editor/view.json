@@ -1,0 +1,190 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "formula": "",
+      "returnType": "text"
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Formula"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.returnType"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Text",
+                  "value": "text"
+                },
+                {
+                  "label": "Integer",
+                  "value": "integer"
+                },
+                {
+                  "label": "Number",
+                  "value": "number"
+                }
+              ],
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "def calculateValue(settings, questionValues):"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextArea"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.formula"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "spellcheck": false,
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-area"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

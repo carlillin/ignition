@@ -1,0 +1,221 @@
+{
+  "custom": {
+    "counts": {
+      "$": [
+        "ds",
+        192,
+        1702060058292
+      ],
+      "$columns": [
+        {
+          "data": [
+            39
+          ],
+          "name": "issued",
+          "type": "Double"
+        },
+        {
+          "data": [
+            3
+          ],
+          "name": "in_progress",
+          "type": "Double"
+        },
+        {
+          "data": [
+            2
+          ],
+          "name": "on_hold",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1
+          ],
+          "name": "complete",
+          "type": "Double"
+        }
+      ]
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.counts": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.widget.WorkOrders()",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 450,
+      "width": 299
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Work Orders"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/header/secondary"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "PieChart"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.counts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tlabels \u003d value.getColumnNames()\n\tlabelFormat \u003d lambda x: x.replace(\u0027_\u0027, \u0027 \u0027).title()\n\treturn [{\u0027label\u0027: labelFormat(l), \u0027value\u0027: value.getValueAt(0, l)} for l in labels if l !\u003d \u0027complete\u0027]",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.legendLabelColor": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.theme"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \u0027dark\u0027 in value:\n\t\tcolor \u003d \u0027#FFFFFF\u0027\n\telif \u0027light\u0027 in value:\n\t\tcolor \u003d \u0027#161616\u0027\n\telse:\n\t\tcolor \u003d \u0027#AAAAAA\u0027\n\treturn color",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "colors": [
+                "#D8D8D8",
+                "#5FC66E",
+                "#FFCA8A"
+              ],
+              "labels": {
+                "color": "--neutral-100",
+                "showName": false,
+                "showValue": false
+              },
+              "legend": {
+                "color": "#161616"
+              },
+              "style": {
+                "color": "--neutral-100",
+                "overflow": "visible"
+              },
+              "threeDimensional": true,
+              "valueFormat": {
+                "showValueAsPercent": false
+              }
+            },
+            "type": "ia.chart.pie"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.background": {
+        "binding": {
+          "config": {
+            "path": "session.props.theme"
+          },
+          "enabled": false,
+          "transforms": [
+            {
+              "code": "\treturn \u0027dark\u0027 in value",
+              "type": "script"
+            },
+            {
+              "fallback": "transparent",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": true,
+                  "output": "--neutral-100"
+                }
+              ],
+              "outputType": "scalar",
+              "type": "map"
+            }
+          ],
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "background": "transparent",
+        "classes": "exchange/cmms/container/border/full exchange/cmms/container/padding/sm exchange/cmms/container/root/primary"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

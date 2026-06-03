@@ -1,0 +1,403 @@
+{
+  "custom": {
+    "popupId": "popup-user-settings"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.popupId": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 235,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Settings"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/container/header/popup exchange/cmms/text/sz-18-500-30",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "user-select": "none"
+                  },
+                  "text": "User",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.auth.user.userName"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value if value else \u0027Guest\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\t# Log in/out\n\tif self.session.props.auth.authenticated:\n\t\tsystem.perspective.logout()\n\telse:\n\t\tsystem.perspective.login(forceAuth\u003dTrue)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Icon",
+                      "tooltip": {
+                        "enabled": true,
+                        "location": "center-left",
+                        "sustain": 5000
+                      }
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "meta.tooltip.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.auth.user.userName"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "Log Out",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": null,
+                                  "output": "Log In"
+                                }
+                              ],
+                              "outputType": "scalar",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.path": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.auth.user.userName"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "material/call_missed_outgoing",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": null,
+                                  "output": "material/login"
+                                }
+                              ],
+                              "outputType": "scalar",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "alignSelf": "center",
+                        "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                        "height": "30px",
+                        "padding": "4px",
+                        "width": "30px"
+                      }
+                    },
+                    "type": "ia.display.icon"
+                  }
+                ],
+                "meta": {
+                  "name": "User"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field",
+                    "overflow": "visible",
+                    "padding": "0px 1px 0px 6px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "LogIn"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "user-select": "none"
+                  },
+                  "text": "Theme",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "36px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.theme"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Light",
+                      "value": "light"
+                    },
+                    {
+                      "label": "Light Warm",
+                      "value": "light-warm"
+                    },
+                    {
+                      "label": "Light Cool",
+                      "value": "light-cool"
+                    },
+                    {
+                      "label": "Dark",
+                      "value": "dark"
+                    },
+                    {
+                      "label": "Dark Warm",
+                      "value": "dark-warm"
+                    },
+                    {
+                      "label": "Dark Cool",
+                      "value": "dark-cool"
+                    }
+                  ],
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t# Get the theme choice from dropdown\n\ttheme \u003d self.getSibling(\"Dropdown\").props.value\n\t\n\t# Set the session theme\n\tself.session.props.theme \u003d theme\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "SetTheme"
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "{session.props.theme} !\u003d {../Dropdown.props.value}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "alignSelf": "flex-end",
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root exchange/cmms/container/margin/vertical"
+                  },
+                  "text": "Set Theme"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Theme"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/padding/sm exchange/cmms/container/root/popup-body",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

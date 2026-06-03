@@ -1,0 +1,47 @@
+{
+  "custom": {},
+  "params": {
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Error"
+          },
+          "text": "* Required"
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onBarcodeDataReceived.py"
+  ],
+  "attributes": {
+    "lastModificationSignature": "dae970518a66a90782e00ef7d12aa513869d6d8ac477caf13065c4b1bb794826",
+    "lastModification": {
+      "actor": "carlillin",
+      "timestamp": "2026-05-03T15:06:37Z"
+    },
+    "enabled": true
+  }
+}

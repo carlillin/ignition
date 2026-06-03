@@ -1,0 +1,258 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ToggleSwitch"
+        },
+        "position": {
+          "height": 36,
+          "width": 96,
+          "x": 352,
+          "y": 78
+        },
+        "type": "ia.input.toggle-switch"
+      },
+      {
+        "meta": {
+          "name": "L-Shape_test"
+        },
+        "position": {
+          "height": 394,
+          "width": 264,
+          "x": 76,
+          "y": 203
+        },
+        "propConfig": {
+          "props.elements[1].elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "path": "../ToggleSwitch_0.props.selected"
+              },
+              "transforms": [
+                {
+                  "expression": "if({value},\u0027#FF0000\u0027, \u0027#4472C4\u0027)",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[0].filter": {
+            "binding": {
+              "config": {
+                "path": "../ToggleSwitch.props.selected"
+              },
+              "transforms": [
+                {
+                  "expression": "if({value},\u0027url(#redGlow)\u0027,\u0027\u0027)",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "in": "SourceAlpha",
+                      "name": "feGaussianBlur",
+                      "result": "blur",
+                      "stdDeviation": "15",
+                      "type": "feGaussianBlur"
+                    },
+                    {
+                      "floodColor": "red",
+                      "floodOpacity": "1",
+                      "name": "feFlood",
+                      "result": "flood",
+                      "type": "feFlood"
+                    },
+                    {
+                      "in": "flood",
+                      "in2": "blur",
+                      "name": "feComposite",
+                      "operator": "in",
+                      "result": "coloredBlur",
+                      "type": "feComposite"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "in": "coloredBlur",
+                          "name": "feMergeNode",
+                          "type": "feMergeNode"
+                        },
+                        {
+                          "in": "SourceGraphic",
+                          "name": "feMergeNode",
+                          "type": "feMergeNode"
+                        }
+                      ],
+                      "name": "feMerge",
+                      "type": "feMerge"
+                    }
+                  ],
+                  "height": "200%",
+                  "id": "redGlow",
+                  "name": "redGlow",
+                  "type": "filter",
+                  "width": "200%",
+                  "x": "-50%",
+                  "y": "-50%"
+                }
+              ],
+              "name": "defs",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M712.5 218.5 712.5 364.162 609.65 364.162 609.65 607.5 452.5 607.5 452.5 218.5Z",
+                  "fill": {
+                    "rule": "evenodd"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "miterlimit": "8",
+                    "paint": "#172C51",
+                    "width": "3"
+                  },
+                  "type": "path"
+                }
+              ],
+              "name": "group",
+              "transform": "translate(-450 -216)",
+              "type": "group"
+            }
+          ],
+          "overflow": "visible",
+          "viewBox": "-17.5 -17.5 300 429"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "L-Shape_test_0"
+        },
+        "position": {
+          "height": 394,
+          "width": 264,
+          "x": 442,
+          "y": 203
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "in": "SourceAlpha",
+                      "name": "feGaussianBlur",
+                      "result": "blur",
+                      "stdDeviation": "15",
+                      "type": "feGaussianBlur"
+                    },
+                    {
+                      "floodColor": "red",
+                      "floodOpacity": "1",
+                      "name": "feFlood",
+                      "result": "flood",
+                      "type": "feFlood"
+                    },
+                    {
+                      "in": "flood",
+                      "in2": "blur",
+                      "name": "feComposite",
+                      "operator": "in",
+                      "result": "coloredBlur",
+                      "type": "feComposite"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "in": "coloredBlur",
+                          "name": "feMergeNode",
+                          "type": "feMergeNode"
+                        },
+                        {
+                          "in": "SourceGraphic",
+                          "name": "feMergeNode",
+                          "type": "feMergeNode"
+                        }
+                      ],
+                      "name": "feMerge",
+                      "type": "feMerge"
+                    }
+                  ],
+                  "height": "200%",
+                  "id": "redGlow",
+                  "name": "redGlow",
+                  "type": "filter",
+                  "width": "200%",
+                  "x": "-50%",
+                  "y": "-50%"
+                }
+              ],
+              "name": "defs",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M712.5 218.5 712.5 364.162 609.65 364.162 609.65 607.5 452.5 607.5 452.5 218.5Z",
+                  "fill": {
+                    "paint": "#4472C4",
+                    "rule": "evenodd"
+                  },
+                  "filter": "url(#redGlow)",
+                  "name": "path",
+                  "stroke": {
+                    "miterlimit": "8",
+                    "paint": "#172C51",
+                    "width": "3"
+                  },
+                  "type": "path"
+                }
+              ],
+              "name": "group",
+              "transform": "translate(-450 -216)",
+              "type": "group"
+            }
+          ],
+          "overflow": "visible",
+          "viewBox": "-17.5 -17.5 300 429"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "ToggleSwitch_0"
+        },
+        "position": {
+          "height": 36,
+          "width": 96,
+          "x": 228,
+          "y": 78
+        },
+        "props": {
+          "selected": true
+        },
+        "type": "ia.input.toggle-switch"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "maxLength": null,
+      "minLength": 0,
+      "placeholder": "Enter answer"
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Paragraph"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Minimum Length"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.minLength"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "align": "left",
+              "containerStyle": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              },
+              "inputBounds": {
+                "minimum": 0
+              },
+              "spinner": {
+                "enabled": false
+              },
+              "style": {
+                "classes": "Forms/Page/Input"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Maximum Length"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_0"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.maxLength"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif currentValue.value \u003d\u003d \"\":\n\t\tself.props.value \u003d None"
+                }
+              }
+            },
+            "props": {
+              "align": "left",
+              "containerStyle": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              },
+              "spinner": {
+                "enabled": false
+              },
+              "style": {
+                "classes": "Forms/Page/Input"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Placeholder"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.placeholder"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

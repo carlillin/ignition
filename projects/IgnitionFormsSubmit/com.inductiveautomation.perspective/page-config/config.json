@@ -1,0 +1,15 @@
+{
+  "pages": {
+    "/": {
+      "title": "Forms In Progress",
+      "viewPath": "Forms/Forms In Progress"
+    },
+    "/submit": {
+      "title": "Submit Form",
+      "viewPath": "Forms/Form Submit"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

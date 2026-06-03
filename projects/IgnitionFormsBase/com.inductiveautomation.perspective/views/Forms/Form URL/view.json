@@ -1,0 +1,143 @@
+{
+  "custom": {
+    "url": "http://localhost:9088/data/perspective/client/IgnitionFormsSubmit/submit?uuid\u003dNone\u0026id\u003d-1"
+  },
+  "params": {
+    "id": null,
+    "uuid": null
+  },
+  "propConfig": {
+    "custom.url": {
+      "binding": {
+        "config": {
+          "struct": {
+            "host": "{session.props.gateway.address}",
+            "id": "{view.params.id}",
+            "uuid": "{view.params.uuid}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\treturn \"%s%s\" % (value[\"host\"], Forms.Forms.getSubmitFormURL(value[\"uuid\"], value[\"id\"]))",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.uuid": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 100,
+      "width": 450
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "10px"
+          },
+          "text": "Form URL"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "URL"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.url"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "classes": "Forms/Page/Input Forms/Page/Margins"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Link"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.url": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.url"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "target": "tab",
+              "text": "Link to Form Submission"
+            },
+            "type": "ia.navigation.link"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderRightStyle": "none",
+        "classes": "Forms/Popup/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,1 @@
+INSERT INTO forms_form_response_questions (response_id, question_id, response_sequence, answer_number, answer_string, answer_blob) VALUES (:responseId, :questionId, :sequence, :valueNumber, :valueString, CONVERT(VARBINARY(MAX), :valueBlob))

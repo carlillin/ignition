@@ -1,0 +1,264 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "mode": "options",
+      "namedQuery": "",
+      "placeholder": "Select..."
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    },
+    "value": {
+      "action": {
+        "action": "none",
+        "next_section": "None"
+      },
+      "other": false,
+      "otherValue": "",
+      "type": "string",
+      "value": null
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Dropdown"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "custom.namedQueryOptions": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.namedQuery"
+              },
+              "transforms": [
+                {
+                  "code": "\timport traceback\n\t\n\tret \u003d []\n\tif value !\u003d None and value !\u003d \"\":\n\t\ttry:\n\t\t\tres \u003d system.db.runNamedQuery(path\u003dvalue, parameters\u003d{})\n\t\t\tfor row in system.dataset.toPyDataSet(res):\n\t\t\t\trowLabel \u003d None\n\t\t\t\trowValue \u003d None\n\t\t\t\t\n\t\t\t\tif len(row) \u003d\u003d 1:\n\t\t\t\t\trowValue \u003d row[0]\n\t\t\t\t\trowLabel \u003d row[0]\n\t\t\t\telif len(row) \u003e 1:\n\t\t\t\t\trowValue \u003d row[0]\n\t\t\t\t\trowLabel \u003d row[1]\n\t\t\t\t\n\t\t\t\tret.append({\n\t\t\t\t\t\"label\": row[1],\n\t\t\t\t\t\"value\": {\"action\": {\n\t\t\t\t\t\t\t\t\"action\": \"none\",\n\t\t\t\t\t\t\t\t\"next_section\": None\n\t\t\t\t\t\t\t  }, \"option\":row[0]}\n\t\t\t\t})\n\t\texcept:\n\t\t\tself.print(str(traceback.format_exc()))\n\t\t\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "custom.options": {
+            "binding": {
+              "config": {
+                "path": "view.params.options"
+              },
+              "transforms": [
+                {
+                  "code": "\tret \u003d []\n\t\n\tfor option in value:\n\t\tret.append({\n\t\t\t\"label\": option[\"option\"],\n\t\t\t\"value\": {\"action\":option[\"action\"], \"option\":option[\"option\"]}\n\t\t})\n\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.dropdownOptionStyle.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionForeground"
+              },
+              "type": "property"
+            }
+          },
+          "props.dropdownOptionStyle.fontFamily": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.font"
+              },
+              "type": "property"
+            }
+          },
+          "props.options": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "mode": "{view.params.settings.mode}",
+                  "namedQueryOptions": "{this.custom.namedQueryOptions}",
+                  "options": "{this.custom.options}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\treturn value[\"options\"] if value[\"mode\"] \u003d\u003d \"options\" else value[\"namedQueryOptions\"]",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.placeholder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionForeground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.fontFamily": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.font"
+              },
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn {\"action\":value[\"action\"], \"option\":\"Other\" if value[\"other\"] else value[\"value\"]}",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin \u003d\u003d \"Browser\" and self.props.value !\u003d None:\n\t\totherValue \u003d self.parent.getChild(\"FlexContainer\").getChild(\"Other\").props.text\n\t\taction \u003d {\"action\":self.props.value[\"action\"][\"action\"], \"next_section\":self.props.value[\"action\"][\"next_section\"]}\n\t\tself.view.params.value \u003d {\"type\":\"string\", \"other\":self.props.value[\"option\"] \u003d\u003d \"Other\", \"value\":None if self.props.value[\"option\"] \u003d\u003d \"Other\" else self.props.value[\"option\"], \"otherValue\":otherValue, \"action\":action}"
+            }
+          }
+        },
+        "props": {
+          "placeholder": {},
+          "style": {
+            "classes": "Forms/Page/Input"
+          }
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Other"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Other"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.theme.questionForeground"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.style.fontFamily": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.theme.font"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.value.otherValue"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.value.other"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

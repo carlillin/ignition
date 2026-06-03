@@ -1,0 +1,894 @@
+{
+  "custom": {
+    "new_tank_dataset": {
+      "$": [
+        "ds",
+        192,
+        1741449721686
+      ],
+      "$columns": [
+        {
+          "data": [
+            "Stage 1",
+            "Stage 2",
+            "Stage 3",
+            "Stage 4",
+            "Stage 5",
+            "Stage 6",
+            "Stage 7",
+            "Stage 8",
+            "Stage 9",
+            "Stage 10",
+            "Stage 11",
+            "Stage 12",
+            "Stage 13",
+            "ECOAT",
+            "1st Post",
+            "2nd Post",
+            "3rd Post"
+          ],
+          "name": "slot_name",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Frame",
+            "Frame",
+            "Flauta",
+            "Frame",
+            "Pieza",
+            "Frame",
+            "Frame",
+            "Frame",
+            "Pieza",
+            "Frame",
+            "Frame",
+            "Pieza",
+            "Flautas",
+            "Frame",
+            "Shell",
+            "Piezas",
+            "Piezas"
+          ],
+          "name": "part",
+          "type": "String"
+        },
+        {
+          "data": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false
+          ],
+          "name": "wash",
+          "type": "Boolean"
+        }
+      ]
+    },
+    "queqe": [
+      {
+        "part": "1H25001001",
+        "wash": false
+      }
+    ],
+    "tank_data": [
+      {
+        "part": "Frame",
+        "slot_name": "Stage 1",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 2",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 3",
+        "wash": false
+      },
+      {
+        "part": "Shell",
+        "slot_name": "Stage 4",
+        "wash": true
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 5",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 6",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 7",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 8",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 9",
+        "wash": false
+      },
+      {
+        "part": "Flauta",
+        "slot_name": "Stage 10",
+        "wash": true
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 11",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 12",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "Stage 13",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "ECOAT",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "1st Post",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "2nd Post",
+        "wash": false
+      },
+      {
+        "part": "Frame",
+        "slot_name": "3rd post",
+        "wash": false
+      }
+    ],
+    "tank_dataset": {
+      "$": [
+        "ds",
+        192,
+        1773732813504
+      ],
+      "$columns": [
+        {
+          "data": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "name": "index",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "Stage 1",
+            "Stage 2",
+            "Stage 3",
+            "Stage 4",
+            "Stage 5",
+            "Stage 6",
+            "Stage 7",
+            "Stage 8",
+            "Stage 9",
+            "Stage 10",
+            "Stage 11",
+            "Stage 12",
+            "Stage 13",
+            "ECOAT",
+            "1st Post",
+            "2nd Post",
+            "3rd Post",
+            "Oven 1",
+            "Oven 2",
+            "Oven 3",
+            "Oven 4",
+            "Oven 5",
+            "Oven 6",
+            "Oven 7",
+            "Oven 8",
+            "Oven 9",
+            "Oven 10",
+            "Oven 11",
+            "Cooldown 1",
+            "Cooldown 2",
+            "Cooldown 3",
+            "Cooldown 4",
+            "Cooldown 5",
+            "Cooldown 6"
+          ],
+          "name": "slot_name",
+          "type": "String"
+        },
+        {
+          "data": [
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAMES",
+            "FRAME",
+            "FRAME",
+            "SHELL",
+            "SHELL",
+            "SHELL",
+            "PIEZAS",
+            "FRAMES",
+            "FRAMES",
+            "Flautas",
+            "EMPTY",
+            "FRAME",
+            "PIEZAS",
+            "FRAME",
+            "FLAUTAS",
+            "FLAUTAS",
+            "FLAUTAS",
+            "EMPTY",
+            "EMPTY",
+            "EMPTY",
+            "FRAME",
+            "EMPTY",
+            "EMPTY",
+            "FRAME",
+            "FRAME"
+          ],
+          "name": "part",
+          "type": "String"
+        },
+        {
+          "data": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "name": "wash",
+          "type": "Boolean"
+        }
+      ]
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.new_tank_dataset": {
+      "persistent": true
+    },
+    "custom.queqe": {
+      "persistent": true
+    },
+    "custom.tank_data": {
+      "persistent": true
+    },
+    "custom.tank_dataset": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]ECoat/tank_data"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1134
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\t# This example would add a new option to a Dropdown List by adding a row to its underlying dataset. Notice how the last line assigns the return value of the addRow function to the dropdown\u0027s data property.\n#\tdropdown \u003d event.source.parent.getComponent(\"Dropdown\")\n\ttank_data \u003d self.view.custom.tank_dataset\n\tnewRow \u003d [0,\"Stage New\", \"00000000\", False]\n#\tself.view.custom.new_tank_dataset \u003d system.dataset.addRow(data, newRow)\n\t\n\t# First create a list that contains the headers, in this case there are 4 headers.\n\theaders \u003d [\"index\", \"slot_name\", \"part\", \"wash\"]\n\t\n\t# Then create an empty list, this will house our data.\n\tdata \u003d []\n\t\n\tdata.append(newRow)\n\tdata.append(tank_data)\n#\tfor row in range(tank_data.getRowCount()):\n#\t\tdata.append(row)\n\t\n\t\n\t# Finally, both the headers and data lists are used in the function to create a Dataset object\n\tcities \u003d system.dataset.toDataSet(headers, data)\n\tself.view.custom.new_tank_dataset \u003d cities"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 102,
+          "y": 76
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "height": 627,
+          "rotate": {
+            "angle": "270deg"
+          },
+          "width": 413,
+          "x": 579.48,
+          "y": 151.3800152587891
+        },
+        "propConfig": {
+          "props.params.tank_data": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/tank_data"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/tank_layout"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tnew_part \u003d self.getSibling(\"TextField\").props.text\n\twash \u003d self.getSibling(\"Checkbox\").props.selected\n\t\n\tconveyor_queue \u003d system.tag.readBlocking(\u0027[default]ECoat/conveyor_queue\u0027)[0].value\n\t\n\tnewRow \u003d [new_part, wash]\n\tconveyor_queue_new_data \u003d system.dataset.addRow(conveyor_queue, newRow)\n\t\n\tsystem.tag.writeBlocking(\u0027[default]ECoat/conveyor_queue\u0027, conveyor_queue_new_data)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_0"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 409.5,
+          "y": 59
+        },
+        "props": {
+          "text": "Add Part"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "height": 244,
+          "width": 261,
+          "x": 20,
+          "y": 14
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "meta": {
+          "name": "TextField"
+        },
+        "position": {
+          "height": 32,
+          "width": 138,
+          "x": 501.5,
+          "y": 61
+        },
+        "props": {
+          "text": "FRAMES"
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Checkbox"
+        },
+        "position": {
+          "height": 36,
+          "width": 56,
+          "x": 653,
+          "y": 58
+        },
+        "props": {
+          "text": ""
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 136,
+          "x": 501.5,
+          "y": 27
+        },
+        "props": {
+          "text": "Part"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 61,
+          "x": 652.5,
+          "y": 26
+        },
+        "props": {
+          "text": "Wash"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\t\t\n\tcount \u003d system.tag.readBlocking(\u0027[default]ECoat/count\u0027)[0].value\n\tnew_count \u003d count + 1\n\t\n\tsystem.tag.writeBlocking(\u0027[default]ECoat/count\u0027, new_count)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_1"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 413.94646072387695,
+          "y": 110.00000762939453
+        },
+        "props": {
+          "text": "Count"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "custom": {
+          "index": 0
+        },
+        "meta": {
+          "name": "EmbeddedView_0"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "angle": "270deg"
+          },
+          "width": 125,
+          "x": 294.5,
+          "y": 531
+        },
+        "propConfig": {
+          "custom.conveyor_queue": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          },
+          "props.params.part": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 0)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.params.wash": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 1)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/conveyor_slot (v2)"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "custom": {
+          "index": 1
+        },
+        "meta": {
+          "name": "EmbeddedView_1"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "angle": "315deg"
+          },
+          "width": 125,
+          "x": 245.854,
+          "y": 693
+        },
+        "propConfig": {
+          "custom.conveyor_queue": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          },
+          "props.params.part": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 0)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.params.wash": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 1)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/conveyor_slot (v2)"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "custom": {
+          "index": 2
+        },
+        "meta": {
+          "name": "EmbeddedView_2"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "angle": "56deg"
+          },
+          "width": 125,
+          "x": 74.105,
+          "y": 681
+        },
+        "propConfig": {
+          "custom.conveyor_queue": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          },
+          "props.params.part": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 0)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.params.wash": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 1)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/conveyor_slot (v2)"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "custom": {
+          "index": 3
+        },
+        "meta": {
+          "name": "EmbeddedView_3"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "angle": "90deg"
+          },
+          "width": 125,
+          "x": 45.2126,
+          "y": 539
+        },
+        "propConfig": {
+          "custom.conveyor_queue": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          },
+          "props.params.part": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 0)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.params.wash": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 1)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/conveyor_slot (v2)"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "custom": {
+          "index": 4
+        },
+        "meta": {
+          "name": "EmbeddedView_4"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "angle": "90deg"
+          },
+          "width": 125,
+          "x": 39.71000762939453,
+          "y": 329
+        },
+        "propConfig": {
+          "custom.conveyor_queue": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "type": "tag"
+            }
+          },
+          "props.params.part": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 0)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.params.wash": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]ECoat/conveyor_queue"
+              },
+              "transforms": [
+                {
+                  "code": "\tindex \u003d self.custom.index\n\treturn value.getValueAt(index, 1)",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "path": "Page/Embedded/Tank/conveyor_slot (v2)"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

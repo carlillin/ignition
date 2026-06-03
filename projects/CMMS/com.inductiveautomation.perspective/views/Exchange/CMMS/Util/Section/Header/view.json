@@ -1,0 +1,158 @@
+{
+  "custom": {},
+  "params": {
+    "close": {
+      "display": false,
+      "message": ""
+    },
+    "header": "value",
+    "navigateTo": {
+      "display": false,
+      "item": "",
+      "params": {}
+    }
+  },
+  "propConfig": {
+    "params.close": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.header": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.navigateTo": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tif self.view.params.navigateTo.item:\n\t\texchange.cmms.ui.navigate.goTo(self.view.params.navigateTo.item, dict(self.view.params.navigateTo.params))\n\telse:\n\t\tsystem.perspective.print(\u0027Invalid view path navigation.\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Navigation"
+        },
+        "position": {
+          "display": false,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.navigateTo.display"
+              },
+              "type": "property"
+            },
+            "persistent": true
+          }
+        },
+        "props": {
+          "path": "material/arrow_back_ios",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "32px",
+            "marginLeft": "4px",
+            "paddingLeft": 8,
+            "width": "32px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.header"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tif self.view.params.close.message:\n\t\tsystem.perspective.sendMessage(self.view.params.close.message, {})\n\telse:\n\t\tsystem.perspective.print(\u0027No close message attached\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Close"
+        },
+        "position": {
+          "display": false,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.close.display"
+              },
+              "type": "property"
+            },
+            "persistent": true
+          }
+        },
+        "props": {
+          "path": "material/close",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "32px",
+            "marginRight": "4px",
+            "width": "32px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center",
+      "style": {
+        "classes": "exchange/cmms/section/header",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

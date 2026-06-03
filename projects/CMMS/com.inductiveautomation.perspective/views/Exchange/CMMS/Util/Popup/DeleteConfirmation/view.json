@@ -1,0 +1,296 @@
+{
+  "custom": {},
+  "params": {
+    "item": "",
+    "itemType": ""
+  },
+  "propConfig": {
+    "params.item": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.itemType": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.itemType"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027Delete {}\u0027.format(value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\u0027delete-confirmation\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px",
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/container/header/popup exchange/cmms/text/sz-18-500-30",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "--qual-5",
+                  "path": "material/warning",
+                  "style": {
+                    "alignSelf": "flex-start",
+                    "height": "24px",
+                    "width": "24px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Message"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.item"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Confirm deleting \u0027{0}\u0027?\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/sz-18-600-20",
+                    "paddingLeft": "6px"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "DeleteMessage"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/padding/sm exchange/cmms/container/root/popup-body",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Warning"
+            },
+            "position": {
+              "basis": "25px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "alignVertical": "bottom",
+              "style": {
+                "user-select": "none"
+              },
+              "text": "This cannot be undone.",
+              "textStyle": {
+                "classes": "exchange/cmms/text/sz-14-400-16",
+                "fontStyle": "italic"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\u0027delete-confirmation\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Cancel"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "style": {
+                "classes": "exchange/cmms/button/root exchange/cmms/button/secondary",
+                "marginRight": "16px"
+              },
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.sendMessage(\u0027cmms-action-delete-confirmation\u0027, {})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Confirm"
+            },
+            "position": {
+              "basis": "85px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+              },
+              "text": "Confirm"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "35px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "classes": "exchange/cmms/container/margin/vertical",
+            "overflow": "visible",
+            "paddingLeft": "12px",
+            "paddingRight": "12px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

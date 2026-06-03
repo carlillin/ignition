@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-12-08T18:59:11Z"
+    },
+    "lastModificationSignature": "cb97f9c356ce0d11550d8140534e8930bd0b53a527151670b31161a191691ca3"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "custom": {},
+  "params": {
+    "actionButton": {
+      "enabled": true,
+      "message": "cmms-button-action",
+      "text": "Confirm"
+    },
+    "cancelButton": {
+      "enabled": true,
+      "message": "cmms-button-cancel",
+      "text": "Cancel"
+    }
+  },
+  "propConfig": {
+    "params.actionButton": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.cancelButton": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tif self.view.params.cancelButton.message:\n\t\tsystem.perspective.sendMessage(self.view.params.cancelButton.message, {})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Cancel"
+        },
+        "position": {
+          "basis": "85px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.cancelButton.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.cancelButton.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/button/root exchange/cmms/button/secondary",
+            "marginRight": "5px"
+          }
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tif self.view.params.actionButton.message:\n\t\tsystem.perspective.sendMessage(self.view.params.actionButton.message, {})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Action"
+        },
+        "position": {
+          "basis": "85px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.actionButton.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.actionButton.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/button/primary exchange/cmms/button/root",
+            "marginLeft": "5px"
+          }
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

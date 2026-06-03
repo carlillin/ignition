@@ -1,0 +1,13 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-20)",
+      "boxShadow": "inset 0 -1px 3px 0 var(--neutral-40)",
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "textAlign": "center",
+      "textTransform": "capitalize"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--qual-5)",
+      "fontSize": "16px",
+      "fontStyle": "italic",
+      "fontWeight": "400",
+      "lineHeight": "18px",
+      "padding": "4px"
+    }
+  }
+}

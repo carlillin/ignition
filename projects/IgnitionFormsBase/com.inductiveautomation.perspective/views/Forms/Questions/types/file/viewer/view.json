@@ -1,0 +1,186 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "allowedExtensions": null,
+      "fileSizeLimit": 10
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    },
+    "value": {
+      "category": null,
+      "fileLocation": null,
+      "fileName": null,
+      "fileSize": null,
+      "type": "media"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\tmedia \u003d Forms.Forms.addTemporaryMedia(event.file.name, event.file.size, event.file.getBytes())\n\tself.view.params.value \u003d media"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "basis": "150px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.value.fileLocation} \u003d null"
+              },
+              "type": "expr"
+            }
+          },
+          "props.fileSizeLimit": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.fileSizeLimit"
+              },
+              "type": "property"
+            }
+          },
+          "props.supportedFileTypes": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.allowedExtensions"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn [] if value \u003d\u003d None else value.split(\",\")",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "maxUploads": 1
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.value.fileName} + \" (\" + \r\n\t\r\n\tnumberFormat(\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024*1024, {view.params.value.fileSize} / (1024*1024*1024*1024),\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024, {view.params.value.fileSize} / (1024*1024*1024),\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024, {view.params.value.fileSize} / (1024*1024),\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024, {view.params.value.fileSize} / 1024,\r\n\t\t{view.params.value.fileSize})))),\r\n\t\"#,##0.##\")  + \r\n\t\r\n\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024*1024, \"TB\",\r\n\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024, \"GB\",\r\n\tif({view.params.value.fileSize} \u003e\u003d 1024*1024, \"MB\",\r\n\tif({view.params.value.fileSize} \u003e\u003d 1024, \"KB\",\r\n\t\"B\")))) + \r\n\t\r\n\")\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tclearObj \u003d Forms.Forms.clearTemporaryMedia(self.view.params.value)\n\tself.view.params.value \u003d clearObj"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/clear",
+              "style": {
+                "classes": "Forms/Page/Icon_Action",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.value.fileLocation} !\u003d null"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

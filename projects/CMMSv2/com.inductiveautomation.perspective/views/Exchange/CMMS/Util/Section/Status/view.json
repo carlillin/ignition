@@ -1,0 +1,342 @@
+{
+  "custom": {},
+  "params": {
+    "active": 0,
+    "mode": "view",
+    "show": {
+      "delete": true,
+      "edit": true,
+      "status": true
+    }
+  },
+  "propConfig": {
+    "params.active": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.mode": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.show": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 54
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Status",
+              "textStyle": {
+                "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "MultiStateButton"
+            },
+            "position": {
+              "basis": "30px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.controlValue": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "this.props.indicatorValue"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.indicatorValue": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.active"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "buttonGap": 8,
+              "defaultSelectedStyle": {
+                "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+              },
+              "defaultUnselectedStyle": {
+                "classes": "exchange/cmms/button/root exchange/cmms/button/secondary"
+              },
+              "orientation": "row",
+              "states": [
+                {
+                  "selectedStyle": {
+                    "classes": ""
+                  },
+                  "text": "Active",
+                  "unselectedStyle": {
+                    "classes": ""
+                  },
+                  "value": 1
+                },
+                {
+                  "selectedStyle": {
+                    "classes": ""
+                  },
+                  "text": "Inactive",
+                  "unselectedStyle": {
+                    "classes": ""
+                  },
+                  "value": 0
+                }
+              ],
+              "style": {
+                "marginTop": 4,
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.input.multi-state-button"
+          }
+        ],
+        "meta": {
+          "name": "Status"
+        },
+        "position": {
+          "basis": "200px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.show.status"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "path": "material/edit",
+                  "style": {
+                    "alignSelf": "center",
+                    "height": "24px",
+                    "width": "24px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Edit",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/sz-16-400-18"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tcurrentMode \u003d self.view.params.mode\n\tself.view.params.mode \u003d \u0027view\u0027 if currentMode \u003d\u003d \u0027edit\u0027 else \u0027edit\u0027"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Edit"
+            },
+            "position": {
+              "basis": "75px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.show.edit"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.mode"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "--neutral-60",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": "edit",
+                          "output": "--callToAction"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "cursor": "pointer",
+                "height": "30px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "path": "material/delete",
+                  "style": {
+                    "alignSelf": "center",
+                    "height": "24px",
+                    "width": "24px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Delete",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/sz-16-400-18"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.sendMessage(\u0027cmms-action-delete\u0027, {})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Delete"
+            },
+            "position": {
+              "basis": "75px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.show.delete"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "--qual-5",
+                "cursor": "pointer",
+                "height": "30px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Actions"
+        },
+        "position": {
+          "basis": "155px"
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "alignSelf": "baseline",
+            "overflow": "visible"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "justify": "space-between",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

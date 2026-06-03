@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "ef50bad1f72f0c89b0a4889ab64da35c5e6653197350939c833e9a5baadc2950",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-09-15T22:03:29Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "location_id",
+        "sqlType": 3
+      },
+      {
+        "type": "QueryString",
+        "identifier": "quantity",
+        "sqlType": 7
+      }
+    ]
+  }
+}

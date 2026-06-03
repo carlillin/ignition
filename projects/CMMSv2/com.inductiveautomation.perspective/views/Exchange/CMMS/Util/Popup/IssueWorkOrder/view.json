@@ -1,0 +1,235 @@
+{
+  "custom": {
+    "equipment": [],
+    "popupId": "cmms-issue-work-order-task"
+  },
+  "params": {
+    "workorderId": -1
+  },
+  "propConfig": {
+    "custom.equipment": {
+      "binding": {
+        "config": {
+          "path": "view.params.workorderId"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.catalog.get(\u0027Work Order Equipment\u0027, workorder_id\u003dvalue)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.popupId": {
+      "persistent": true
+    },
+    "params.workorderId": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 350,
+      "width": 340
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Issue Work Order Task"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/container/header/popup exchange/cmms/text/sz-18-500-30",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Issue work orders for the following equipment.",
+              "textStyle": {
+                "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Equipment"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.equipment"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "path": "Exchange/CMMS/Util/Cards/Equipment",
+              "style": {
+                "borderWidth": "1px",
+                "classes": "exchange/cmms/container/border/full exchange/cmms/container/margin/vertical",
+                "overflow": "scroll",
+                "padding": "2px"
+              },
+              "useDefaultViewWidth": false
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t# Import\n\tfrom exchange.cmms.event import work_order_task\n\t\n\t# Variables\n\tworkorderId \u003d self.view.params.workorderId\n\t\t\n\tresult, error \u003d work_order_task.issue(workorderId)\n\t\n\t# Close Popup\n\tif not error:\n\t\tsystem.perspective.sendMessage(\u0027cmms-work-order-refresh\u0027, {})\n\t\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/handyman"
+                    }
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root",
+                    "height": "35px"
+                  },
+                  "text": "Issue Work Order"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Action"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "flex-end",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "exchange/cmms/container/padding/sm exchange/cmms/container/root/popup-body",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

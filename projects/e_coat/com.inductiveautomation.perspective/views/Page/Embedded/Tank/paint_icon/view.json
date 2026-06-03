@@ -1,0 +1,70 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "paint_icon"
+        },
+        "position": {
+          "height": 1,
+          "rotate": {
+            "angle": "90deg"
+          },
+          "width": 1
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "d": "M198 41.25C198 41.25 94.875 186.45 94.875 251.625 94.875 308.55 141.075 354.75 198 354.75 254.925 354.75 301.125 308.55 301.125 251.625 301.125 186.037 198 41.25 198 41.25Z",
+                  "name": "path",
+                  "transform": "matrix(1 0 0 1.08333 3462 1517)",
+                  "type": "path"
+                },
+                {
+                  "d": "M3663 1637 3725.82 1751.66",
+                  "fill": {
+                    "paint": "transparent",
+                    "rule": "evenodd"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "miterlimit": "8",
+                    "paint": "#FFFFFF",
+                    "width": "10.3125"
+                  },
+                  "type": "path"
+                }
+              ],
+              "name": "group",
+              "transform": "translate(-3462 -1517)",
+              "type": "group"
+            }
+          ],
+          "overflow": "hidden",
+          "viewBox": "-10 -10 450 450"
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

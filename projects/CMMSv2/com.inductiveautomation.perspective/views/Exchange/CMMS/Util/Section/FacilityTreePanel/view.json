@@ -1,0 +1,175 @@
+{
+  "custom": {},
+  "params": {
+    "selectedNode": {
+      "params": "",
+      "path": ""
+    }
+  },
+  "propConfig": {
+    "params.selectedNode": {
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Sites \u0026 Equipment"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/text/sz-18-700-24",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "component": {
+            "onItemClicked": {
+              "config": {
+                "script": "\tpath \u003d \u0027Exchange/CMMS/Item/{}\u0027.format(event.data.item.title())\n\tparams \u003d {\u0027id\u0027: -1 if event.data.action \u003d\u003d \u0027create\u0027 else event.data.id}\n\t\n\tif event.data.item \u003d\u003d \u0027equipment\u0027:\n\t\tparams.update({\u0027parentId\u0027: event.data.parent_id})\n\tself.view.params.selectedNode \u003d {\u0027path\u0027: path, \u0027params\u0027: params}\n\t#self.parent.parent.getChild(\u0027View\u0027).setView(path, params)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tree"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.items": {
+            "binding": {
+              "config": {
+                "expression": "1"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn exchange.cmms.db.handlers.site.getTreeNodes()",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "appearance": {
+            "defaultNodeIcons": {
+              "collapsed": {
+                "path": "material/location_searching"
+              },
+              "empty": {
+                "path": "material/local_laundry_service"
+              },
+              "expanded": {
+                "path": "material/my_location"
+              }
+            },
+            "expandIcons": {
+              "collapsed": {
+                "path": "material/arrow_right"
+              },
+              "expanded": {
+                "path": "material/arrow_drop_down"
+              }
+            },
+            "rowHeight": 28,
+            "selectedStyle": {
+              "cursor": "pointer"
+            },
+            "unselectedStyle": {
+              "cursor": "pointer"
+            }
+          },
+          "selection": [
+            "7/1"
+          ],
+          "selectionData": [
+            {
+              "itemPath": "7/1",
+              "value": {
+                "action": "view",
+                "id": 15,
+                "item": "equipment",
+                "parent_id": 10
+              }
+            }
+          ]
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "cmms-refresh-tree",
+              "pageScope": true,
+              "script": "\tself.refreshBinding(\u0027props.items\u0027)",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.tree"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/border/right exchange/cmms/container/padding/sm exchange/cmms/container/root/panel",
+        "overflow": "visible"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-close-facility",
+          "pageScope": true,
+          "script": "\tself.view.params.selectedNode \u003d {\u0027path\u0027: \u0027\u0027, \u0027params\u0027: {}}",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,1589 @@
+{
+  "custom": {},
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\t# Create component parameters if they do not exist.\n\tif not \u0027exampleData\u0027 in self.params:\n\t\tself.params.exampleData \u003d False\n\n\tif not \u0027instanceID\u0027 in self.params:\n\t\tself.params.instanceID \u003d \u0027ModeTimeline\u0027\n\n\tif not \u0027update\u0027 in self.params:\n\t\tself.params.update \u003d {\u0027onChange\u0027: True}\n\n\tif not \u0027data\u0027 in self.params:\n\t\tself.params.data \u003d {}\n\n\tif not \u0027modes\u0027 in self.params:\n\t\tself.params.modes \u003d []\n\n\tif not \u0027range\u0027 in self.params:\n\t\tself.params.range \u003d {\u0027start\u0027: None, \u0027end\u0027: None}\n\t\n\t# Load data on component startup\n\tmessage \u003d \u0027modeTimeline_load\u0027\t\n\tpayload \u003d {\n\t\t\t\u0027instanceID\u0027: self.params.instanceID\n\t\t\t}\t\n\tscope \u003d \u0027view\u0027\n\tsystem.perspective.sendMessage(message, payload,scope\u003dscope)"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "instanceID": "ModeTimeline",
+    "update": {
+      "onChange": false
+    }
+  },
+  "propConfig": {
+    "params.data": {
+      "onChange": {
+        "enabled": null,
+        "script": "\t# If the \u0027Update/onChange\u0027 flag is set to true, update the chart\u0027s data.\n\tif (previousValue is None) or self.params.update.onChange:\n\t\tmessage \u003d \u0027modeTimeline_load\u0027\t\n\t\tpayload \u003d {\n\t\t\t\t\u0027instanceID\u0027: self.params.instanceID\n\t\t\t\t}\t\n\t\t\t\t\n\t\tsystem.perspective.sendMessage(message, payload)"
+      },
+      "paramDirection": "inout",
+      "persistent": false
+    },
+    "params.data.example": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.events[0]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.events[1]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1.events": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1[0].end": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1[0].mode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1[0].start": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_1[1]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_2": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.machine_2.events[2]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example.mode1[0]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example[0]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example[0].category": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example[0].end": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example[0].start": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data.example[1]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.exampleData": {
+      "paramDirection": "inout",
+      "persistent": false
+    },
+    "params.instanceID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes": {
+      "onChange": {
+        "enabled": null,
+        "script": "\t# If the \u0027Update/onChange\u0027 flag is set to true, update the chart\u0027s data.\n\tif (previousValue is None) or self.params.update.onChange:\n\t\tmessage \u003d \u0027modeTimeline_load\u0027\t\n\t\tpayload \u003d {\n\t\t\t\t\u0027instanceID\u0027: self.params.instanceID\n\t\t\t\t}\t\n\t\tsystem.perspective.sendMessage(message, payload)"
+      },
+      "paramDirection": "inout",
+      "persistent": false
+    },
+    "params.modes[0]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[0].display": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[0].name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[0].search": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[1]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[1].display": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[1].name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[1].search": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.modes[2]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[0]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[10]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[11]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[12]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[1]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[2]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[3]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[4]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[5]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[6]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[7]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[8]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.processUnitIDs[9]": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.range": {
+      "onChange": {
+        "enabled": null,
+        "script": "\t# If the \u0027Update/onChange\u0027 flag is set to true, update the chart\u0027s data.\n\tif (previousValue is None) or self.params.update.onChange:\n\t\tmessage \u003d \u0027modeTimeline_load\u0027\t\n\t\tpayload \u003d {\n\t\t\t\t\u0027instanceID\u0027: self.params.instanceID\n\t\t\t\t}\t\n\t\t\t\t\n\t\tsystem.perspective.sendMessage(message, payload)"
+      },
+      "paramDirection": "inout",
+      "persistent": false
+    },
+    "params.range.end": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.range.start": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.update": {
+      "paramDirection": "input"
+    },
+    "params.update.onChange": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 500,
+      "width": 995
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "XYChart"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.xAxes[0].date.range.max": {
+            "binding": {
+              "config": {
+                "path": "view.params.range.end"
+              },
+              "type": "property"
+            },
+            "persistent": false
+          },
+          "props.xAxes[0].date.range.min": {
+            "binding": {
+              "config": {
+                "path": "view.params.range.start"
+              },
+              "type": "property"
+            },
+            "persistent": false
+          }
+        },
+        "props": {
+          "background": {
+            "opacity": 0
+          },
+          "cursor": {
+            "lineX": {
+              "stroke": {
+                "color": "#5C97E0",
+                "dashArray": "\u0027\u0027",
+                "opacity": 0.2,
+                "width": 6
+              }
+            },
+            "lineY": {
+              "enabled": false
+            },
+            "series": "cursor"
+          },
+          "dataSources": {
+            "cip": [
+              {
+                "end": 1569549471549,
+                "start": 1569000471549,
+                "unit": "Machine 1"
+              },
+              {
+                "end": 1571549471549,
+                "start": 1570000471549,
+                "unit": "Machine 2"
+              }
+            ],
+            "cursor": [
+              {
+                "end": 1,
+                "start": 0,
+                "unit": "Machine 1"
+              },
+              {
+                "end": 1,
+                "start": 0,
+                "unit": "Machine 2"
+              }
+            ],
+            "down": [
+              {
+                "end": 1570149471549,
+                "start": 1570000471549,
+                "unit": "Machine 1"
+              },
+              {
+                "end": 1569800471549,
+                "start": 1568700471549,
+                "unit": "Machine 2"
+              }
+            ],
+            "specifiedcolorcode": [
+              {
+                "end": 1,
+                "start": 0,
+                "unit": "Machine 1"
+              },
+              {
+                "end": 1568679471549,
+                "start": 1568000471549,
+                "unit": "Machine 2"
+              }
+            ]
+          },
+          "enableTransitions": true,
+          "legend": {
+            "labels": {
+              "font": {
+                "color": "#CFCFCF",
+                "weight": 100
+              },
+              "text": "{name}"
+            }
+          },
+          "scrollBars": {
+            "horizontal": {
+              "enabled": false
+            },
+            "vertical": {
+              "enabled": false
+            }
+          },
+          "series": [
+            {
+              "candlestick": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 1,
+                    "width": 1
+                  }
+                },
+                "high": {
+                  "x": "",
+                  "y": ""
+                },
+                "low": {
+                  "x": "",
+                  "y": ""
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "column": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "height": 25,
+                  "stacked": true,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 0,
+                    "width": 0
+                  },
+                  "width": 25
+                },
+                "open": {
+                  "x": "start",
+                  "y": ""
+                }
+              },
+              "data": {
+                "source": "production",
+                "x": "end",
+                "y": "unit"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "down"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": false,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "name": "down",
+              "render": "column",
+              "stepLine": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "[bold]{name}:[/]\n [light]{start.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/] [bold]to[/] [light]{end.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/]"
+              },
+              "visible": true,
+              "xAxis": "time",
+              "yAxis": "processUnit",
+              "zIndex": 0
+            },
+            {
+              "candlestick": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 1,
+                    "width": 1
+                  }
+                },
+                "high": {
+                  "x": "",
+                  "y": ""
+                },
+                "low": {
+                  "x": "",
+                  "y": ""
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "column": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "height": 25,
+                  "stacked": true,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 0,
+                    "width": 0
+                  },
+                  "width": 25
+                },
+                "open": {
+                  "x": "start",
+                  "y": ""
+                }
+              },
+              "data": {
+                "source": "down",
+                "x": "end",
+                "y": "unit"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "CIP"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": false,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "name": "CIP",
+              "render": "column",
+              "stepLine": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "[bold]{name}:[/]\n [light]{start.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/] [bold]to[/] [light]{end.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/]"
+              },
+              "visible": true,
+              "xAxis": "time",
+              "yAxis": "processUnit",
+              "zIndex": 0
+            },
+            {
+              "candlestick": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 1,
+                    "width": 1
+                  }
+                },
+                "high": {
+                  "x": "",
+                  "y": ""
+                },
+                "low": {
+                  "x": "",
+                  "y": ""
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "column": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "#31a131",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "height": 25,
+                  "stacked": true,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 0,
+                    "width": 0
+                  },
+                  "width": 25
+                },
+                "open": {
+                  "x": "start",
+                  "y": ""
+                }
+              },
+              "data": {
+                "source": "down",
+                "x": "end",
+                "y": "unit"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "Specified Color Code"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": false,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "name": "Specified Color Code",
+              "render": "column",
+              "stepLine": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "[bold]{name}:[/]\n [light]{start.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/] [bold]to[/] [light]{end.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/]"
+              },
+              "visible": true,
+              "xAxis": "time",
+              "yAxis": "processUnit",
+              "zIndex": 0
+            },
+            {
+              "candlestick": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 1,
+                    "width": 1
+                  }
+                },
+                "high": {
+                  "x": "",
+                  "y": ""
+                },
+                "low": {
+                  "x": "",
+                  "y": ""
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "column": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "height": 25,
+                  "stacked": true,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 0,
+                    "width": 0
+                  },
+                  "width": 25
+                },
+                "open": {
+                  "x": "start",
+                  "y": ""
+                }
+              },
+              "data": {
+                "source": "cursor",
+                "x": "end",
+                "y": "unit"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": true,
+              "label": {
+                "text": "cursor"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": false,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "name": "cursor",
+              "render": "column",
+              "stepLine": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "height": 10,
+                      "label": {
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}"
+                      },
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      },
+                      "width": 10
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "[bold]{name}:[/]\n [light]{start.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/] [bold]to[/] [light]{end.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/]"
+              },
+              "visible": false,
+              "xAxis": "time",
+              "yAxis": "processUnit",
+              "zIndex": 0
+            }
+          ],
+          "style": {
+            "overflow": "visible"
+          },
+          "xAxes": [
+            {
+              "appearance": {
+                "font": {
+                  "size": "",
+                  "weight": 500
+                },
+                "grid": {
+                  "color": "",
+                  "dashArray": "",
+                  "minDistance": 100,
+                  "opacity": 1,
+                  "position": 0.5
+                },
+                "inside": false,
+                "labels": {
+                  "color": "#CFCFCF",
+                  "horizontalCenter": "middle",
+                  "opacity": 1,
+                  "rotation": 0,
+                  "verticalCenter": "middle",
+                  "wrap": true
+                },
+                "opposite": false
+              },
+              "category": {
+                "break": {
+                  "enabled": false,
+                  "endCategory": "",
+                  "size": 0.05,
+                  "startCategory": ""
+                }
+              },
+              "date": {
+                "baseInterval": {
+                  "count": 1,
+                  "enabled": false,
+                  "skipEmptyPeriods": false,
+                  "timeUnit": "day"
+                },
+                "break": {
+                  "enabled": false,
+                  "endDate": "",
+                  "size": 0.05,
+                  "startDate": ""
+                },
+                "format": "M/d hh:mm a",
+                "inputFormat": "M/d/yyyy HH:mm:ss",
+                "range": {
+                  "useStrict": false
+                }
+              },
+              "inversed": false,
+              "label": {
+                "color": "#CFCFCF",
+                "enabled": true,
+                "text": "Time"
+              },
+              "name": "time",
+              "render": "date",
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "[bold]{value.formatDate(\u0027EEEE M/d, hh:mm a\u0027)}[/]"
+              },
+              "value": {
+                "break": {
+                  "enabled": false,
+                  "endValue": 100,
+                  "size": 0.05,
+                  "startValue": 0
+                },
+                "format": "#,###.##",
+                "logarithmic": false,
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "visible": true
+            }
+          ],
+          "yAxes": [
+            {
+              "appearance": {
+                "font": {
+                  "size": "",
+                  "weight": 500
+                },
+                "grid": {
+                  "color": "",
+                  "dashArray": "4,4",
+                  "minDistance": 0.05,
+                  "opacity": 1,
+                  "position": 0.05
+                },
+                "inside": false,
+                "labels": {
+                  "color": "#CFCFCF",
+                  "horizontalCenter": "middle",
+                  "opacity": 1,
+                  "rotation": 0,
+                  "verticalCenter": "middle",
+                  "wrap": true
+                },
+                "opposite": false
+              },
+              "category": {
+                "break": {
+                  "enabled": false,
+                  "endCategory": "",
+                  "size": 0,
+                  "startCategory": ""
+                }
+              },
+              "date": {
+                "baseInterval": {
+                  "count": 1,
+                  "enabled": false,
+                  "skipEmptyPeriods": false,
+                  "timeUnit": "hour"
+                },
+                "break": {
+                  "enabled": false,
+                  "endDate": "",
+                  "size": 0.05,
+                  "startDate": ""
+                },
+                "format": "M/d/yyyy",
+                "inputFormat": "yyyy-MM-dd kk:mm:ss",
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "inversed": true,
+              "label": {
+                "color": "#CFCFCF",
+                "enabled": false,
+                "text": "Process Unit"
+              },
+              "name": "processUnit",
+              "render": "category",
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": false,
+                "pointerLength": 4,
+                "text": ""
+              },
+              "value": {
+                "break": {
+                  "enabled": false,
+                  "endValue": 100,
+                  "size": 0.05,
+                  "startValue": 0
+                },
+                "format": "#,###.##",
+                "logarithmic": false,
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "visible": true
+            }
+          ]
+        },
+        "type": "ia.chart.xy"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

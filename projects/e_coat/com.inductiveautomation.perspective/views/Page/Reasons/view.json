@@ -1,0 +1,1590 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "settings",
+            "text": "Reasons"
+          },
+          "path": "Page/Embedded/Title"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedViewDowntime"
+                },
+                "props": {
+                  "params": {
+                    "header": "Downtime Reasons",
+                    "icon": "arrow_circle_down",
+                    "link": "down",
+                    "production_state_list": [
+                      {
+                        "display_name": "Running Normally",
+                        "key": "running",
+                        "link": "running"
+                      },
+                      {
+                        "display_name": "Detecting State",
+                        "key": "detecting_state",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Not Monitored Ended",
+                        "key": "not_monitored_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "No Production Ended",
+                        "key": "no_production_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Break Ended",
+                        "key": "break_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Meeting Ended",
+                        "key": "meeting_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Changeover Ended",
+                        "key": "changeover_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Maintenance Ended",
+                        "key": "maintenance_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Slow and/or Small Stops",
+                        "key": "running_slow",
+                        "link": "running_slow"
+                      },
+                      {
+                        "display_name": "Startup Rejects",
+                        "key": "startup_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Production Rejects",
+                        "key": "production_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Running Poor Quality",
+                        "key": "running_poor_quality",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Slow w/ Poor Quality",
+                        "key": "running_poorly",
+                        "link": "running_poorly"
+                      },
+                      {
+                        "display_name": "Missing Reason",
+                        "key": "down",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Part Change",
+                        "key": "part_change",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "Changeover",
+                        "key": "changeover",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "General Maintenance",
+                        "key": "maintenance",
+                        "link": "maintenance"
+                      },
+                      {
+                        "display_name": "Lunch",
+                        "key": "lunch",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Break",
+                        "key": "break",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Shift Handover",
+                        "key": "shift_handover",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Team Meeting",
+                        "key": "meeting",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Shift Ended Early",
+                        "key": "shift_ended_early",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Powered Off",
+                        "key": "powered_off",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Event Cleared",
+                        "key": "event_cleared",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Upgrading",
+                        "key": "upgrading",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Shift Scheduled",
+                        "key": "no_production",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Optional Shift Scheduled",
+                        "key": "optional_shift_scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "No State Enabled",
+                        "key": "no_process_state_enabled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Not Monitored",
+                        "key": "not_monitored",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Production Scheduled",
+                        "key": "No_Production_Scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Down Time 1",
+                        "key": "Down_Time_1",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 2",
+                        "key": "Down_Time_2",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 3",
+                        "key": "Down_Time_3",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 4",
+                        "key": "Down_Time_4",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 8",
+                        "key": "Down_Time_8",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 7",
+                        "key": "Down_Time_7",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 6",
+                        "key": "Down_Time_6",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 5",
+                        "key": "Down_Time_5",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Falta de Personal",
+                        "key": "Falta_de_Personal",
+                        "link": "down"
+                      }
+                    ]
+                  },
+                  "path": "Page/Embedded/production_state"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedViewNotScheduled"
+                },
+                "position": {
+                  "tabIndex": 2
+                },
+                "props": {
+                  "params": {
+                    "header": "No Production Scheduled",
+                    "icon": "access_time",
+                    "link": "no_production",
+                    "production_state_list": [
+                      {
+                        "display_name": "Running Normally",
+                        "key": "running",
+                        "link": "running"
+                      },
+                      {
+                        "display_name": "Detecting State",
+                        "key": "detecting_state",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Not Monitored Ended",
+                        "key": "not_monitored_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "No Production Ended",
+                        "key": "no_production_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Break Ended",
+                        "key": "break_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Meeting Ended",
+                        "key": "meeting_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Changeover Ended",
+                        "key": "changeover_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Maintenance Ended",
+                        "key": "maintenance_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Slow and/or Small Stops",
+                        "key": "running_slow",
+                        "link": "running_slow"
+                      },
+                      {
+                        "display_name": "Startup Rejects",
+                        "key": "startup_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Production Rejects",
+                        "key": "production_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Running Poor Quality",
+                        "key": "running_poor_quality",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Slow w/ Poor Quality",
+                        "key": "running_poorly",
+                        "link": "running_poorly"
+                      },
+                      {
+                        "display_name": "Missing Reason",
+                        "key": "down",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Part Change",
+                        "key": "part_change",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "Changeover",
+                        "key": "changeover",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "General Maintenance",
+                        "key": "maintenance",
+                        "link": "maintenance"
+                      },
+                      {
+                        "display_name": "Lunch",
+                        "key": "lunch",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Break",
+                        "key": "break",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Shift Handover",
+                        "key": "shift_handover",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Team Meeting",
+                        "key": "meeting",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Shift Ended Early",
+                        "key": "shift_ended_early",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Powered Off",
+                        "key": "powered_off",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Event Cleared",
+                        "key": "event_cleared",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Upgrading",
+                        "key": "upgrading",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Shift Scheduled",
+                        "key": "no_production",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Optional Shift Scheduled",
+                        "key": "optional_shift_scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "No State Enabled",
+                        "key": "no_process_state_enabled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Not Monitored",
+                        "key": "not_monitored",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Production Scheduled",
+                        "key": "No_Production_Scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Down Time 1",
+                        "key": "Down_Time_1",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 2",
+                        "key": "Down_Time_2",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 3",
+                        "key": "Down_Time_3",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 4",
+                        "key": "Down_Time_4",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 8",
+                        "key": "Down_Time_8",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 7",
+                        "key": "Down_Time_7",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 6",
+                        "key": "Down_Time_6",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 5",
+                        "key": "Down_Time_5",
+                        "link": "down"
+                      }
+                    ]
+                  },
+                  "path": "Page/Embedded/production_state"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedViewChangeover"
+                },
+                "position": {
+                  "tabIndex": 1
+                },
+                "props": {
+                  "params": {
+                    "header": "Changeover Reasons",
+                    "icon": "flip_camera_android",
+                    "link": "changeover",
+                    "production_state_list": [
+                      {
+                        "display_name": "Running Normally",
+                        "key": "running",
+                        "link": "running"
+                      },
+                      {
+                        "display_name": "Detecting State",
+                        "key": "detecting_state",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Not Monitored Ended",
+                        "key": "not_monitored_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "No Production Ended",
+                        "key": "no_production_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Break Ended",
+                        "key": "break_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Meeting Ended",
+                        "key": "meeting_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Changeover Ended",
+                        "key": "changeover_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Maintenance Ended",
+                        "key": "maintenance_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Slow and/or Small Stops",
+                        "key": "running_slow",
+                        "link": "running_slow"
+                      },
+                      {
+                        "display_name": "Startup Rejects",
+                        "key": "startup_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Production Rejects",
+                        "key": "production_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Running Poor Quality",
+                        "key": "running_poor_quality",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Slow w/ Poor Quality",
+                        "key": "running_poorly",
+                        "link": "running_poorly"
+                      },
+                      {
+                        "display_name": "Missing Reason",
+                        "key": "down",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Part Change",
+                        "key": "part_change",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "Changeover",
+                        "key": "changeover",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "General Maintenance",
+                        "key": "maintenance",
+                        "link": "maintenance"
+                      },
+                      {
+                        "display_name": "Lunch",
+                        "key": "lunch",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Break",
+                        "key": "break",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Shift Handover",
+                        "key": "shift_handover",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Team Meeting",
+                        "key": "meeting",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Shift Ended Early",
+                        "key": "shift_ended_early",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Powered Off",
+                        "key": "powered_off",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Event Cleared",
+                        "key": "event_cleared",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Upgrading",
+                        "key": "upgrading",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Shift Scheduled",
+                        "key": "no_production",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Optional Shift Scheduled",
+                        "key": "optional_shift_scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "No State Enabled",
+                        "key": "no_process_state_enabled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Not Monitored",
+                        "key": "not_monitored",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Production Scheduled",
+                        "key": "No_Production_Scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Down Time 1",
+                        "key": "Down_Time_1",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 2",
+                        "key": "Down_Time_2",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 3",
+                        "key": "Down_Time_3",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 4",
+                        "key": "Down_Time_4",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 8",
+                        "key": "Down_Time_8",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 7",
+                        "key": "Down_Time_7",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 6",
+                        "key": "Down_Time_6",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 5",
+                        "key": "Down_Time_5",
+                        "link": "down"
+                      }
+                    ]
+                  },
+                  "path": "Page/Embedded/production_state"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedViewBreak"
+                },
+                "position": {
+                  "tabIndex": 3
+                },
+                "props": {
+                  "params": {
+                    "header": "Meal/Break",
+                    "icon": "food_bank",
+                    "link": "break",
+                    "production_state_list": [
+                      {
+                        "display_name": "Running Normally",
+                        "key": "running",
+                        "link": "running"
+                      },
+                      {
+                        "display_name": "Detecting State",
+                        "key": "detecting_state",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Not Monitored Ended",
+                        "key": "not_monitored_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "No Production Ended",
+                        "key": "no_production_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Break Ended",
+                        "key": "break_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Meeting Ended",
+                        "key": "meeting_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Changeover Ended",
+                        "key": "changeover_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Maintenance Ended",
+                        "key": "maintenance_ended",
+                        "link": "detecting_state"
+                      },
+                      {
+                        "display_name": "Slow and/or Small Stops",
+                        "key": "running_slow",
+                        "link": "running_slow"
+                      },
+                      {
+                        "display_name": "Startup Rejects",
+                        "key": "startup_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Production Rejects",
+                        "key": "production_rejects",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Running Poor Quality",
+                        "key": "running_poor_quality",
+                        "link": "running_poor_quality"
+                      },
+                      {
+                        "display_name": "Slow w/ Poor Quality",
+                        "key": "running_poorly",
+                        "link": "running_poorly"
+                      },
+                      {
+                        "display_name": "Missing Reason",
+                        "key": "down",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Part Change",
+                        "key": "part_change",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "Changeover",
+                        "key": "changeover",
+                        "link": "changeover"
+                      },
+                      {
+                        "display_name": "General Maintenance",
+                        "key": "maintenance",
+                        "link": "maintenance"
+                      },
+                      {
+                        "display_name": "Lunch",
+                        "key": "lunch",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Break",
+                        "key": "break",
+                        "link": "break"
+                      },
+                      {
+                        "display_name": "Shift Handover",
+                        "key": "shift_handover",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Team Meeting",
+                        "key": "meeting",
+                        "link": "meeting"
+                      },
+                      {
+                        "display_name": "Shift Ended Early",
+                        "key": "shift_ended_early",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Powered Off",
+                        "key": "powered_off",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Event Cleared",
+                        "key": "event_cleared",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "Upgrading",
+                        "key": "upgrading",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Shift Scheduled",
+                        "key": "no_production",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Optional Shift Scheduled",
+                        "key": "optional_shift_scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "No State Enabled",
+                        "key": "no_process_state_enabled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Not Monitored",
+                        "key": "not_monitored",
+                        "link": "not_monitored"
+                      },
+                      {
+                        "display_name": "No Production Scheduled",
+                        "key": "No_Production_Scheduled",
+                        "link": "no_production"
+                      },
+                      {
+                        "display_name": "Down Time 1",
+                        "key": "Down_Time_1",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 2",
+                        "key": "Down_Time_2",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 3",
+                        "key": "Down_Time_3",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 4",
+                        "key": "Down_Time_4",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 8",
+                        "key": "Down_Time_8",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 7",
+                        "key": "Down_Time_7",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 6",
+                        "key": "Down_Time_6",
+                        "link": "down"
+                      },
+                      {
+                        "display_name": "Down Time 5",
+                        "key": "Down_Time_5",
+                        "link": "down"
+                      }
+                    ]
+                  },
+                  "path": "Page/Embedded/production_state"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedViewNotScheduled"
+                    },
+                    "position": {
+                      "basis": "500px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "params": {
+                        "header": "No Production Scheduled",
+                        "icon": "access_time",
+                        "link": "no_production",
+                        "production_state_list": [
+                          {
+                            "display_name": "Running Normally",
+                            "key": "running",
+                            "link": "running"
+                          },
+                          {
+                            "display_name": "Detecting State",
+                            "key": "detecting_state",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Not Monitored Ended",
+                            "key": "not_monitored_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "No Production Ended",
+                            "key": "no_production_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Break Ended",
+                            "key": "break_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Meeting Ended",
+                            "key": "meeting_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Changeover Ended",
+                            "key": "changeover_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Maintenance Ended",
+                            "key": "maintenance_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Slow and/or Small Stops",
+                            "key": "running_slow",
+                            "link": "running_slow"
+                          },
+                          {
+                            "display_name": "Startup Rejects",
+                            "key": "startup_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Production Rejects",
+                            "key": "production_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Running Poor Quality",
+                            "key": "running_poor_quality",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Slow w/ Poor Quality",
+                            "key": "running_poorly",
+                            "link": "running_poorly"
+                          },
+                          {
+                            "display_name": "Missing Reason",
+                            "key": "down",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Part Change",
+                            "key": "part_change",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "Changeover",
+                            "key": "changeover",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "General Maintenance",
+                            "key": "maintenance",
+                            "link": "maintenance"
+                          },
+                          {
+                            "display_name": "Lunch",
+                            "key": "lunch",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Break",
+                            "key": "break",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Shift Handover",
+                            "key": "shift_handover",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Team Meeting",
+                            "key": "meeting",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Shift Ended Early",
+                            "key": "shift_ended_early",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Powered Off",
+                            "key": "powered_off",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Event Cleared",
+                            "key": "event_cleared",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Upgrading",
+                            "key": "upgrading",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Shift Scheduled",
+                            "key": "no_production",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Optional Shift Scheduled",
+                            "key": "optional_shift_scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "No State Enabled",
+                            "key": "no_process_state_enabled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Not Monitored",
+                            "key": "not_monitored",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Production Scheduled",
+                            "key": "No_Production_Scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Down Time 1",
+                            "key": "Down_Time_1",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 2",
+                            "key": "Down_Time_2",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 3",
+                            "key": "Down_Time_3",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 4",
+                            "key": "Down_Time_4",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 8",
+                            "key": "Down_Time_8",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 7",
+                            "key": "Down_Time_7",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 6",
+                            "key": "Down_Time_6",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 5",
+                            "key": "Down_Time_5",
+                            "link": "down"
+                          }
+                        ]
+                      },
+                      "path": "Page/Embedded/production_state"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedViewNotScheduled_0"
+                    },
+                    "position": {
+                      "basis": "500px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "params": {
+                        "header": "Meal/Break",
+                        "icon": "food_bank",
+                        "link": "break",
+                        "production_state_list": [
+                          {
+                            "display_name": "Running Normally",
+                            "key": "running",
+                            "link": "running"
+                          },
+                          {
+                            "display_name": "Detecting State",
+                            "key": "detecting_state",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Not Monitored Ended",
+                            "key": "not_monitored_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "No Production Ended",
+                            "key": "no_production_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Break Ended",
+                            "key": "break_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Meeting Ended",
+                            "key": "meeting_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Changeover Ended",
+                            "key": "changeover_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Maintenance Ended",
+                            "key": "maintenance_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Slow and/or Small Stops",
+                            "key": "running_slow",
+                            "link": "running_slow"
+                          },
+                          {
+                            "display_name": "Startup Rejects",
+                            "key": "startup_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Production Rejects",
+                            "key": "production_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Running Poor Quality",
+                            "key": "running_poor_quality",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Slow w/ Poor Quality",
+                            "key": "running_poorly",
+                            "link": "running_poorly"
+                          },
+                          {
+                            "display_name": "Missing Reason",
+                            "key": "down",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Part Change",
+                            "key": "part_change",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "Changeover",
+                            "key": "changeover",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "General Maintenance",
+                            "key": "maintenance",
+                            "link": "maintenance"
+                          },
+                          {
+                            "display_name": "Lunch",
+                            "key": "lunch",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Break",
+                            "key": "break",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Shift Handover",
+                            "key": "shift_handover",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Team Meeting",
+                            "key": "meeting",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Shift Ended Early",
+                            "key": "shift_ended_early",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Powered Off",
+                            "key": "powered_off",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Event Cleared",
+                            "key": "event_cleared",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Upgrading",
+                            "key": "upgrading",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Shift Scheduled",
+                            "key": "no_production",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Optional Shift Scheduled",
+                            "key": "optional_shift_scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "No State Enabled",
+                            "key": "no_process_state_enabled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Not Monitored",
+                            "key": "not_monitored",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Production Scheduled",
+                            "key": "No_Production_Scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Down Time 1",
+                            "key": "Down_Time_1",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 2",
+                            "key": "Down_Time_2",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 3",
+                            "key": "Down_Time_3",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 4",
+                            "key": "Down_Time_4",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 8",
+                            "key": "Down_Time_8",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 7",
+                            "key": "Down_Time_7",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 6",
+                            "key": "Down_Time_6",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 5",
+                            "key": "Down_Time_5",
+                            "link": "down"
+                          }
+                        ]
+                      },
+                      "path": "Page/Embedded/production_state"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedViewNotScheduled_1"
+                    },
+                    "position": {
+                      "basis": "500px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "params": {
+                        "header": "Meeting",
+                        "icon": "perm_contact_calendar",
+                        "link": "meeting",
+                        "production_state_list": [
+                          {
+                            "display_name": "Running Normally",
+                            "key": "running",
+                            "link": "running"
+                          },
+                          {
+                            "display_name": "Detecting State",
+                            "key": "detecting_state",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Not Monitored Ended",
+                            "key": "not_monitored_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "No Production Ended",
+                            "key": "no_production_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Break Ended",
+                            "key": "break_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Meeting Ended",
+                            "key": "meeting_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Changeover Ended",
+                            "key": "changeover_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Maintenance Ended",
+                            "key": "maintenance_ended",
+                            "link": "detecting_state"
+                          },
+                          {
+                            "display_name": "Slow and/or Small Stops",
+                            "key": "running_slow",
+                            "link": "running_slow"
+                          },
+                          {
+                            "display_name": "Startup Rejects",
+                            "key": "startup_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Production Rejects",
+                            "key": "production_rejects",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Running Poor Quality",
+                            "key": "running_poor_quality",
+                            "link": "running_poor_quality"
+                          },
+                          {
+                            "display_name": "Slow w/ Poor Quality",
+                            "key": "running_poorly",
+                            "link": "running_poorly"
+                          },
+                          {
+                            "display_name": "Missing Reason",
+                            "key": "down",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Part Change",
+                            "key": "part_change",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "Changeover",
+                            "key": "changeover",
+                            "link": "changeover"
+                          },
+                          {
+                            "display_name": "General Maintenance",
+                            "key": "maintenance",
+                            "link": "maintenance"
+                          },
+                          {
+                            "display_name": "Lunch",
+                            "key": "lunch",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Break",
+                            "key": "break",
+                            "link": "break"
+                          },
+                          {
+                            "display_name": "Shift Handover",
+                            "key": "shift_handover",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Team Meeting",
+                            "key": "meeting",
+                            "link": "meeting"
+                          },
+                          {
+                            "display_name": "Shift Ended Early",
+                            "key": "shift_ended_early",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Powered Off",
+                            "key": "powered_off",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Event Cleared",
+                            "key": "event_cleared",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "Upgrading",
+                            "key": "upgrading",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Shift Scheduled",
+                            "key": "no_production",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Optional Shift Scheduled",
+                            "key": "optional_shift_scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "No State Enabled",
+                            "key": "no_process_state_enabled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Not Monitored",
+                            "key": "not_monitored",
+                            "link": "not_monitored"
+                          },
+                          {
+                            "display_name": "No Production Scheduled",
+                            "key": "No_Production_Scheduled",
+                            "link": "no_production"
+                          },
+                          {
+                            "display_name": "Down Time 1",
+                            "key": "Down_Time_1",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 2",
+                            "key": "Down_Time_2",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 3",
+                            "key": "Down_Time_3",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 4",
+                            "key": "Down_Time_4",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 8",
+                            "key": "Down_Time_8",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 7",
+                            "key": "Down_Time_7",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 6",
+                            "key": "Down_Time_6",
+                            "link": "down"
+                          },
+                          {
+                            "display_name": "Down Time 5",
+                            "key": "Down_Time_5",
+                            "link": "down"
+                          }
+                        ]
+                      },
+                      "path": "Page/Embedded/production_state"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "tabIndex": 4
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflowY": "scroll"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "TabContainer"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "props": {
+              "menuType": "modern",
+              "tabSize": {
+                "width": 150
+              },
+              "tabs": [
+                "Downtime",
+                "Changeover",
+                "Not Scheduled",
+                "Meal/Break",
+                "Not Scheduled (2)"
+              ]
+            },
+            "type": "ia.container.tab"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "path": "material/perm_contact_calendar"
+            }
+          }
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

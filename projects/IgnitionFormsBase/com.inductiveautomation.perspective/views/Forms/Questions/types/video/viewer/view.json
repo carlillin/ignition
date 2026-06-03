@@ -1,0 +1,93 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "autoPlay": true,
+      "video": {
+        "category": null,
+        "fileLocation": null,
+        "fileName": null,
+        "fileSize": null,
+        "type": "media"
+      }
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    },
+    "value": null
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "VideoPlayer"
+        },
+        "position": {
+          "basis": "400px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.controls.autoplay": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.autoPlay"
+              },
+              "type": "property"
+            }
+          },
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.settings.video"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn Forms.Forms.getMediaURL(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "controls": {}
+        },
+        "type": "ia.display.video-player"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

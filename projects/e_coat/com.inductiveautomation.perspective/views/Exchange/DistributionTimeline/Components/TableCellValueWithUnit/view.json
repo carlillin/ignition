@@ -1,0 +1,179 @@
+{
+  "custom": {
+    "color": "",
+    "unit": "",
+    "value": ""
+  },
+  "params": {
+    "column": "",
+    "rowData": ""
+  },
+  "propConfig": {
+    "custom.color": {
+      "binding": {
+        "config": {
+          "struct": {
+            "Column": "{view.params.column}",
+            "RowData": "{view.params.rowData}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tColumn \u003d value[\"Column\"]\n\tRowData \u003d value[\"RowData\"]\n\treturn RowData[Column][\"color\"] if Column and RowData and not isinstance(RowData,unicode) else \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.unit": {
+      "binding": {
+        "config": {
+          "struct": {
+            "Column": "{view.params.column}",
+            "RowData": "{view.params.rowData}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tColumn \u003d value[\"Column\"]\n\tRowData \u003d value[\"RowData\"]\n\treturn RowData[Column][\"unit\"] if Column and RowData and not isinstance(RowData,unicode) else \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.value": {
+      "binding": {
+        "config": {
+          "struct": {
+            "Column": "{view.params.column}",
+            "RowData": "{view.params.rowData}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tColumn \u003d value[\"Column\"]\n\tRowData \u003d value[\"RowData\"]\n\treturn RowData[Column][\"value\"] if Column and RowData and not isinstance(RowData,unicode) else \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.column": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 15,
+      "width": 120
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "LblValue"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "len({this.props.text})\u003e0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.value"
+              },
+              "type": "property"
+            }
+          },
+          "props.textStyle.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.color"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "table_custom_cell"
+          },
+          "textStyle": {
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "LblUnit"
+        },
+        "position": {
+          "align": "flex-end",
+          "basis": "22px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "len({this.props.text})\u003e0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.unit"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginRight": "20%"
+          },
+          "textStyle": {
+            "fontSize": "12px",
+            "textAlignLast": "left",
+            "textTransform": "lowercase"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "height": "fit-content",
+        "padding": "0.5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

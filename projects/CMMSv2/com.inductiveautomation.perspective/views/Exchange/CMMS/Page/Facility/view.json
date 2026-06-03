@@ -1,0 +1,257 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "loading": {
+            "order": "with-parent"
+          },
+          "params": {
+            "header": "facility",
+            "navigateTo": {
+              "display": false,
+              "params": {},
+              "path": ""
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Header",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "panelOpen": false
+            },
+            "meta": {
+              "name": "ViewCanvas"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.displayMode": {
+                "binding": {
+                  "config": {
+                    "path": "page.props.dimensions.viewport.width"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d 0 or value \u003e 750:\n\t\tmode \u003d \u0027browser\u0027\n\telse:\n\t\tmode \u003d \u0027mobile\u0027\n\tself.setCanvasMode(mode)\n\treturn mode",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "custom.panelOpen": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t# Panel Open\n\tif currentValue.value \u003d\u003d True:\n\t\tself.props.instances[0].left \u003d 0\n\t\tself.props.instances[1].left \u003d 200\n\t\tif self.custom.displayMode !\u003d \u0027mobile\u0027:\n\t\t\tself.props.instances[2].left \u003d 200\n\t\n\t# Panel Closed\n\telif currentValue.value \u003d\u003d False:\n\t\tself.props.instances[0].left \u003d -200\n\t\tself.props.instances[1].left \u003d 0\n\t\tself.props.instances[2].left \u003d 0"
+                }
+              },
+              "props.instances[1].viewParams.panelOpen": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.panelOpen"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[2].viewParams.viewParams": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.instances[0].viewParams.selectedNode.params"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[2].viewParams.viewPath": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.instances[0].viewParams.selectedNode.path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "instances": [
+                {
+                  "bottom": 0,
+                  "height": "100%",
+                  "left": -200,
+                  "position": "absolute",
+                  "right": "auto",
+                  "style": {
+                    "classes": "",
+                    "overflow": "visible"
+                  },
+                  "top": 0,
+                  "viewParams": {
+                    "selectedNode": {
+                      "params": {},
+                      "path": ""
+                    }
+                  },
+                  "viewPath": "Exchange/CMMS/Util/Section/FacilityTreePanel",
+                  "width": "200px",
+                  "zIndex": 1
+                },
+                {
+                  "bottom": "auto",
+                  "height": 28,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": "auto",
+                  "style": {
+                    "classes": "",
+                    "overflow": "visible"
+                  },
+                  "top": 4,
+                  "viewParams": {},
+                  "viewPath": "Exchange/CMMS/Util/Section/FacilityToggle",
+                  "width": 28,
+                  "zIndex": 2
+                },
+                {
+                  "bottom": 0,
+                  "height": "100%",
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "style": {
+                    "classes": "",
+                    "overflow": "visible"
+                  },
+                  "top": 0,
+                  "viewParams": {
+                    "panelOpen": false
+                  },
+                  "viewPath": "Exchange/CMMS/Util/Section/FacilityWrapper",
+                  "width": "auto",
+                  "zIndex": 0
+                }
+              ],
+              "style": {
+                "flex": "row",
+                "overflow": "visible"
+              },
+              "transitionSettings": {
+                "duration": "0.5s",
+                "timingFunction": "linear"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "scripts": {
+              "customMethods": [
+                {
+                  "name": "setCanvasMode",
+                  "params": [
+                    "mode"
+                  ],
+                  "script": "\tif mode \u003d\u003d \u0027browser\u0027:\n\t\tself.props.instances[2].width \u003d \u0027auto\u0027\n\t\n\telif mode \u003d\u003d \u0027mobile\u0027:\n\t\tself.props.instances[2].width \u003d \u0027100%\u0027"
+                }
+              ],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "toggle-facility-panel",
+                  "pageScope": true,
+                  "script": "\t# Toggle the panelOpen property\n\tself.custom.panelOpen \u003d not self.custom.panelOpen",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.viewcanvas"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.sendMessage(\u0027cmms-refresh-tree\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Refresh"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/refresh",
+              "style": {
+                "classes": "exchange/cmms/icons/root"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "classes": "exchange/cmms/main/footer",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

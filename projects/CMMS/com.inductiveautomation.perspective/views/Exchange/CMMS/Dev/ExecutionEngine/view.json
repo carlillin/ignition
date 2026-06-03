@@ -1,0 +1,249 @@
+{
+  "custom": {
+    "engineName": "cmms",
+    "tasks": []
+  },
+  "params": {},
+  "propConfig": {
+    "custom.engineName": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.common.configs.ENGINE_NAME",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.tasks": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.engineName}"
+        },
+        "transforms": [
+          {
+            "code": "\t# Get Engine\n\tengine \u003d exchange.cmms.common.dataclass.engine.Engine(value)\n\t\n\t# Get Task Data\n\ttasks \u003d engine.getTasks(\u0027cron scheduler\u0027)\n\ttaskIds \u003d {key.lower(): val for key, val in engine.getTaskIds().items()}\n\t\n\t# Build items\n\titems \u003d list()\n\tfor task in tasks:\n\t\ttaskName \u003d task.getTaskName()\n\t\titems.append({\u0027engineName\u0027: value, \u0027taskName\u0027: taskName, \u0027taskId\u0027: taskIds.get(taskName.split(\u0027 (\u0027)[0])})\n\treturn items",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "close": {
+              "display": false,
+              "message": ""
+            },
+            "header": "Execution Engine",
+            "navigateTo": {
+              "display": false,
+              "item": "",
+              "params": {}
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Header",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/field/label",
+                    "user-select": "none"
+                  },
+                  "text": "Engine"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "EngineName"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.engineName"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/field/input",
+                    "user-select": "none"
+                  },
+                  "textStyle": {
+                    "paddingLeft": "6px"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "SelectEngine"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/field/label",
+                    "user-select": "none"
+                  },
+                  "text": "Tasks"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "FlexRepeater"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.tasks"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "elementStyle": {
+                    "marginBottom": "8px"
+                  },
+                  "path": "Exchange/CMMS/Dev/ExecutionEngineTask",
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              }
+            ],
+            "meta": {
+              "name": "Content"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/padding/lg"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/main/footer"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-dev-engine-update",
+          "pageScope": true,
+          "script": "\t# Refresh tasks binding\n\tself.view.refreshBinding(\u0027custom.tasks\u0027)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

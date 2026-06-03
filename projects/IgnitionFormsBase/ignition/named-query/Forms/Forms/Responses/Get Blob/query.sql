@@ -1,0 +1,1 @@
+SELECT answer_string file_name, answer_number file_size, answer_blob file_bytes FROM forms_form_response_questions WHERE id = :settingId

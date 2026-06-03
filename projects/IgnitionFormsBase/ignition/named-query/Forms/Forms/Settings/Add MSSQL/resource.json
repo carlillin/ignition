@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "d7bdb988ca9ea917389065fc1d3f8ca4fa5b2028de53b9129e93045d154e40f5",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-07-19T17:38:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "valueNumber",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "valueString",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "valueBlob",
+        "sqlType": 20
+      },
+      {
+        "type": "Parameter",
+        "identifier": "setting",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "formId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "category",
+        "sqlType": 7
+      }
+    ]
+  }
+}

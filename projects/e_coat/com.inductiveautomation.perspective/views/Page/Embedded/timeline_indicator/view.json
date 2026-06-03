@@ -1,0 +1,144 @@
+{
+  "custom": {
+    "event_duration": 3599635
+  },
+  "params": {
+    "default_width": "350",
+    "end_event": {
+      "$": [
+        "ts",
+        192,
+        1737904433182
+      ],
+      "$ts": 1737907430000
+    },
+    "process_state": "down",
+    "span": 3599635,
+    "start_event": {
+      "$": [
+        "ts",
+        192,
+        1737904393724
+      ],
+      "$ts": 1737903830365
+    }
+  },
+  "propConfig": {
+    "custom.event_duration": {
+      "binding": {
+        "config": {
+          "expression": "{view.params.end_event}-{view.params.start_event}"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.default_width": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.end_event": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.process_state": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.span": {
+      "binding": {
+        "config": {
+          "expression": "{view.params.end_event}-{view.params.start_event}"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.start_event": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.width": {
+      "binding": {
+        "config": {
+          "path": "view.params.default_width"
+        },
+        "transforms": [
+          {
+            "expression": "toInt({value})",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "indicator"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.process_state"
+              },
+              "transforms": [
+                {
+                  "fallback": "#D5D5D5",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "running",
+                      "output": "#00D900"
+                    },
+                    {
+                      "input": "down",
+                      "output": "#FF0000"
+                    },
+                    {
+                      "input": "changeover",
+                      "output": "#FF8C00"
+                    },
+                    {
+                      "input": "no_production",
+                      "output": "#0000FF"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden",
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

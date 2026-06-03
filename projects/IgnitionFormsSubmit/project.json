@@ -1,0 +1,7 @@
+{
+  "title": "IgnitionFormsSubmit",
+  "description": "A project that provides Google Forms in Ignition. This project allows people to submit a response.",
+  "parent": "IgnitionFormsBase",
+  "enabled": true,
+  "inheritable": false
+}

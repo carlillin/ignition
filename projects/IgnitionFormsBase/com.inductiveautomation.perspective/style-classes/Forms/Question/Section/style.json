@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "borderBottomStyle": "solid",
+      "borderBottomWidth": "1px",
+      "borderLeftStyle": "solid",
+      "borderLeftWidth": "1px",
+      "borderBottomLeftRadius": "8px",
+      "borderBottomRightRadius": "8px",
+      "borderRightStyle": "solid",
+      "borderRightWidth": "1px",
+      "padding": "20px"
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "maxLength": null,
+      "minLength": 0,
+      "placeholder": "Enter answer",
+      "repeatSection": null,
+      "textType": "text"
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Short Answer"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.textType"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Text",
+                  "value": "text"
+                },
+                {
+                  "label": "Integer",
+                  "value": "integer"
+                },
+                {
+                  "label": "Number",
+                  "value": "number"
+                },
+                {
+                  "label": "Email",
+                  "value": "email"
+                },
+                {
+                  "label": "URL",
+                  "value": "url"
+                },
+                {
+                  "label": "Phone Number",
+                  "value": "phone"
+                },
+                {
+                  "label": "IP Address",
+                  "value": "ip"
+                }
+              ],
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"text\" || {../Dropdown.props.value} \u003d \"integer\" || {../Dropdown.props.value} \u003d \"number\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({../Dropdown.props.value} \u003d \u0027text\u0027, \u0027MINIMUM LENGTH\u0027, \u0027MINIMUM VALUE\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"text\" || {../Dropdown.props.value} \u003d \"integer\" || {../Dropdown.props.value} \u003d \"number\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.minLength"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "align": "left",
+              "containerStyle": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              },
+              "inputBounds": {
+                "minimum": 0
+              },
+              "spinner": {
+                "enabled": false
+              },
+              "style": {
+                "classes": "Forms/Page/Input"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"text\" || {../Dropdown.props.value} \u003d \"integer\" || {../Dropdown.props.value} \u003d \"number\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({../Dropdown.props.value} \u003d \u0027text\u0027, \u0027MAXIMUM LENGTH\u0027, \u0027MAXIMUM VALUE\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_0"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"text\" || {../Dropdown.props.value} \u003d \"integer\" || {../Dropdown.props.value} \u003d \"number\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.maxLength"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif currentValue.value \u003d\u003d \"\":\n\t\tself.props.value \u003d None"
+                }
+              }
+            },
+            "props": {
+              "align": "left",
+              "containerStyle": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              },
+              "spinner": {
+                "enabled": false
+              },
+              "style": {
+                "classes": "Forms/Page/Input"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Repeat Section"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "expression": "now(0)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tret \u003d [{\n\t\t    \"value\": None,\n\t\t    \"label\": \"No Action\"\n\t\t  }]\n\t\n\tfor i in range(system.util.getGlobals().get(\"sections-%s\" % self.page.props.pageId, 1)):\n\t\tret.append({\n\t\t\t\"value\": i,\n\t\t\t\"label\": \"Section %d\" % (i+1)\n\t\t  })\n\t\n\treturn ret",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.repeatSection"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Select Action..."
+              },
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "sectionModified",
+                  "pageScope": true,
+                  "script": "\tif self.props.value !\u003d None and self.props.value \u003e (system.util.getGlobals().get(\"sections-%s\" % self.page.props.pageId, 0) - 1):\n\t\tself.props.value \u003d None\n\tself.refreshBinding(\"props.options\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../FlexContainer/Dropdown.props.value} \u003d \"integer\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Placeholder"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.placeholder"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-10)",
+      "borderColor": "var(--neutral-30)",
+      "borderStyle": "solid",
+      "borderWidth": "2px",
+      "borderTopLeftRadius": "4px",
+      "borderTopRightRadius": "4px",
+      "borderBottomLeftRadius": "4px",
+      "borderBottomRightRadius": "4px",
+      "boxShadow": "0px 0px 8px 0px var(--neutral-30); ",
+      "color": "var(--neutral-100)",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "20px",
+      "paddingBottom": "10px",
+      "paddingLeft": "10px",
+      "paddingRight": "10px",
+      "textAlign": "center"
+    }
+  }
+}

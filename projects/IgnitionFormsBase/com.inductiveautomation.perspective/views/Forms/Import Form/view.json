@@ -1,0 +1,76 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 166,
+      "width": 369
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "10px"
+          },
+          "text": "Browse for JSON Export"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\ttry:\n\t\tjsonObj \u003d system.util.jsonDecode(event.file.getString())\n\t\tForms.Forms.importForm(self.session.custom.filters.folder.id, jsonObj)\n \texcept:\n \t\tForms.Forms.message(\"Error importing form. Please check the file and try again.\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "basis": "145px"
+        },
+        "props": {
+          "fileUploadIcon": {
+            "style": {
+              "classes": ""
+            }
+          },
+          "maxUploads": 1,
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginBottom": "10px"
+          },
+          "supportedFileTypes": [
+            "json"
+          ]
+        },
+        "type": "ia.input.fileupload"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderRightStyle": "none",
+        "classes": "Forms/Popup/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

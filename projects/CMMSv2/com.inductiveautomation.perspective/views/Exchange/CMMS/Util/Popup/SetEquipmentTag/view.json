@@ -1,0 +1,663 @@
+{
+  "custom": {
+    "isValid": true,
+    "popupId": "cmms-set-equipment-tag",
+    "tagPath": "[default]",
+    "tagProvider": "[default]"
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.tagPath \u003d \u0027\u0027"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "overwrite": false
+  },
+  "propConfig": {
+    "custom.isValid": {
+      "binding": {
+        "config": {
+          "path": "view.custom.tagPath"
+        },
+        "transforms": [
+          {
+            "code": "\treturn bool(value)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.popupId": {
+      "persistent": true
+    },
+    "custom.tagPath": {
+      "persistent": true
+    },
+    "custom.tagProvider": {
+      "persistent": true
+    },
+    "params.overwrite": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 580,
+      "width": 725
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.overwrite"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "Add Equipment Tag",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "Move Equipment Tag"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/container/header/popup exchange/cmms/text/sz-18-500-30",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "user-select": "none"
+                              },
+                              "text": "Tag Provider",
+                              "textStyle": {
+                                "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Header"
+                        },
+                        "position": {
+                          "basis": "24px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "Dropdown"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "expression": "1"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tfrom com.inductiveautomation.ignition.gateway import IgnitionGateway\n\tcontext \u003d IgnitionGateway.get()\n\ttoOption \u003d lambda x: {\u0027label\u0027: x.getName(), \u0027value\u0027: \u0027[{}]\u0027.format(x.getName())}\n\treturn [toOption(provider) for provider in context.getTagManager().getTagProviders() if provider.getName() !\u003d \u0027System\u0027]",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.tagProvider"
+                              },
+                              "type": "property"
+                            },
+                            "onChange": {
+                              "enabled": null,
+                              "script": "\tself.view.custom.tagPath \u003d currentValue.value"
+                            },
+                            "persistent": true
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/container/root/field"
+                          },
+                          "value": "[default]"
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "TagProvider"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Icon"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "path": "material/warning",
+                          "style": {
+                            "alignSelf": "center",
+                            "height": 24,
+                            "marginRight": 8,
+                            "width": 24
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "user-select": "none"
+                          },
+                          "text": "The new UDT tag path will overwrite the current equipment UDT path and delete previous UDT."
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Warning"
+                    },
+                    "position": {
+                      "basis": "375px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.overwrite"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "justify": "center",
+                      "style": {
+                        "classes": "exchange/cmms/popup/container-margin exchange/cmms/popup/warning",
+                        "textAlign": "left"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Options"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "justify": "space-between",
+                  "style": {
+                    "classes": "exchange/cmms/container/margin/vertical",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "Tag Path",
+                      "textStyle": {
+                        "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "TextField"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "enabled": false,
+                      "placeholder": "Equipment UDT Tag Path",
+                      "style": {
+                        "classes": "exchange/cmms/container/root/field"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  }
+                ],
+                "meta": {
+                  "name": "Path"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "exchange/cmms/container/margin/vertical",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\t# Clear tagPath property\n\tself.view.custom.tagPath \u003d self.view.custom.tagProvider\n\t\n\t# Clear TagBrowseTree selection\n\tself.parent.parent.getChild(\"TagBrowseTree\").props.selection.values \u003d []"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Clear",
+                          "tooltip": {
+                            "enabled": true,
+                            "sustain": 5000,
+                            "text": "Clear Current Tag Path"
+                          }
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "color": "--neutral-100",
+                          "path": "material/clear",
+                          "style": {
+                            "alignSelf": "center",
+                            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                            "height": "22px",
+                            "width": "22px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Actions"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "justify": "flex-end"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "Error"
+                    },
+                    "position": {
+                      "display": false,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "exchange/cmms/popup/warning",
+                        "marginBottom": 4,
+                        "marginTop": 4
+                      },
+                      "textStyle": {
+                        "textAlign": "left"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "trigger": false
+                    },
+                    "events": {
+                      "component": {
+                        "onNodeClick": {
+                          "config": {
+                            "script": "\tnode \u003d system.tag.getConfiguration(event.path)[0]\n\tself.view.custom.tagPath \u003d node[\u0027path\u0027]"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "TagBrowseTree"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.root": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "path": "{view.custom.tagProvider}",
+                              "trigger": "{this.custom.trigger}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      },
+                      "props.root.path": {
+                        "persistent": false
+                      }
+                    },
+                    "props": {
+                      "selection": {
+                        "mode": "single"
+                      }
+                    },
+                    "scripts": {
+                      "customMethods": [],
+                      "extensionFunctions": [
+                        {
+                          "enabled": true,
+                          "name": "filterBrowseNode",
+                          "script": "\treturn (str(node.getObjectType()) \u003d\u003d \u0027Folder\u0027) or (str(node.subTypeId) \u003d\u003d \u0027CMMS/Equipment\u0027)"
+                        }
+                      ],
+                      "messageHandlers": []
+                    },
+                    "type": "ia.display.tag-browse-tree"
+                  }
+                ],
+                "custom": {
+                  "newFolder": false
+                },
+                "meta": {
+                  "name": "Browser"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "exchange/cmms/container/margin/vertical",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "TagTree"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Cancel"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/button/root exchange/cmms/button/secondary"
+                  },
+                  "text": "Cancel"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(\u0027cmms-set-equipment-udt\u0027, {\u0027value\u0027: self.view.custom.tagPath})\n\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Confirm"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.isValid"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+                  },
+                  "text": "Confirm"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Actions"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "space-evenly",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/padding/sm exchange/cmms/container/root/popup-body",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

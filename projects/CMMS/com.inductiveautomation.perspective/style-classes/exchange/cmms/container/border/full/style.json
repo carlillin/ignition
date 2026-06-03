@@ -1,0 +1,13 @@
+{
+  "base": {
+    "style": {
+      "borderColor": "var(--neutral-60)",
+      "borderStyle": "solid",
+      "borderWidth": "2px",
+      "borderTopLeftRadius": "6px",
+      "borderTopRightRadius": "6px",
+      "borderBottomLeftRadius": "6px",
+      "borderBottomRightRadius": "6px"
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "autoPlay": true,
+      "video": {
+        "category": null,
+        "fileLocation": null,
+        "fileName": null,
+        "fileSize": null,
+        "type": "media"
+      }
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Video"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Auto Play"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "ToggleSwitch"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.autoPlay"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginBottom": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\tmedia \u003d Forms.Forms.addTemporaryMedia(event.file.name, event.file.size, event.file.getBytes())\n\tself.view.params.settings.video \u003d media"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "basis": "150px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.settings.video.fileLocation} \u003d null"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "maxUploads": 1,
+          "supportedFileTypes": [
+            "avi",
+            "mov",
+            "wmv",
+            "mp4",
+            "mpeg",
+            "mpg",
+            "flv"
+          ]
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.settings.video.fileName} + \" (\" + \r\n\t\r\n\tnumberFormat(\r\n\t\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024*1024*1024, {view.params.settings.video.fileSize} / (1024*1024*1024*1024),\r\n\t\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024*1024, {view.params.settings.video.fileSize} / (1024*1024*1024),\r\n\t\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024, {view.params.settings.video.fileSize} / (1024*1024),\r\n\t\tif({view.params.settings.video.fileSize} \u003e\u003d 1024, {view.params.settings.video.fileSize} / 1024,\r\n\t\t{view.params.settings.video.fileSize})))),\r\n\t\"#,##0.##\")  + \r\n\t\r\n\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024*1024*1024, \"TB\",\r\n\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024*1024, \"GB\",\r\n\tif({view.params.settings.video.fileSize} \u003e\u003d 1024*1024, \"MB\",\r\n\tif({view.params.settings.video.fileSize} \u003e\u003d 1024, \"KB\",\r\n\t\"B\")))) + \r\n\t\r\n\")\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tclearObj \u003d Forms.Forms.clearTemporaryMedia(self.view.params.settings.video)\n\tself.view.params.settings.video \u003d clearObj"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/clear",
+              "style": {
+                "classes": "Forms/Page/Icon_Action",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.settings.video.fileLocation} !\u003d null"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

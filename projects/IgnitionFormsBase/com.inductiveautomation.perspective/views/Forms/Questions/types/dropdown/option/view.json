@@ -1,0 +1,293 @@
+{
+  "custom": {},
+  "params": {
+    "action": {
+      "action": "none",
+      "next_section": null
+    },
+    "command": "",
+    "index": 0,
+    "option": "",
+    "other": false,
+    "totalOptions": 1
+  },
+  "propConfig": {
+    "params.action": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.command": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.index": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.option": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.other": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.totalOptions": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.index} + 1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginRight": "10px"
+          },
+          "textStyle": {
+            "classes": "Forms/Page/Item"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Question"
+        },
+        "position": {
+          "grow": 3
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "!{view.params.other}"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.option"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "placeholder": "Enter Option",
+          "style": {
+            "classes": "Forms/Page/Input"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Dropdown"
+        },
+        "position": {
+          "basis": "200px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "expression": "now(0)"
+              },
+              "transforms": [
+                {
+                  "code": "\tret \u003d [{\n\t\t    \"value\": {\n\t\t      \"action\": \"none\",\n\t\t      \"next_section\": None\n\t\t    },\n\t\t    \"label\": \"No Action\"\n\t\t  },\n\t\t  {\n\t\t    \"value\": {\n\t\t      \"action\": \"submit\",\n\t\t      \"next_section\": None\n\t\t    },\n\t\t    \"label\": \"Submit Form\"\n\t\t  }]\n\t\n\tfor i in range(system.util.getGlobals().get(\"sections-%s\" % self.page.props.pageId, 1)):\n\t\tret.append({\n\t\t\t\"value\": {\n\t\t\t  \"action\": \"section\",\n\t\t\t  \"next_section\": i\n\t\t\t},\n\t\t\t\"label\": \"Continue to Section %d\" % (i+1)\n\t\t  })\n\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.style.marginRight": {
+            "binding": {
+              "config": {
+                "expression": "(5 + if({../Icon.position.display}, 0, 29) + if({../Icon_0.position.display}, 0, 29) + if({../Icon_1.position.display}, 0, 29)) + \"px\""
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.action"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "placeholder": {
+            "text": "Select Action..."
+          },
+          "style": {
+            "classes": "Forms/Page/Input",
+            "marginLeft": "10px"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "sectionModified",
+              "pageScope": true,
+              "script": "\tif self.props.value.next_section !\u003d None and self.props.value.next_section \u003e (system.util.getGlobals().get(\"sections-%s\" % self.page.props.pageId, 0) - 1):\n\t\tself.props.value \u003d {\"next_section\":None, \"action\":\"none\"}\n\tself.refreshBinding(\"props.options\")",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tself.view.params.command \u003d \"delete\""
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.totalOptions} \u003e 1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "material/close",
+          "style": {
+            "classes": "Forms/Page/Icon_Action",
+            "marginLeft": "5px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tself.view.params.command \u003d \"moveDown\""
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon_0"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.index} \u003c ({view.params.totalOptions} - 1)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "material/arrow_downward",
+          "style": {
+            "classes": "Forms/Page/Icon_Action",
+            "marginLeft": "5px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tself.view.params.command \u003d \"moveUp\""
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon_1"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.index} \u003e 0 \u0026\u0026 {view.params.totalOptions} \u003e 1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "material/arrow_upward",
+          "style": {
+            "classes": "Forms/Page/Icon_Action",
+            "marginLeft": "5px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

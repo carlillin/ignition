@@ -1,0 +1,62 @@
+{
+  "custom": {},
+  "params": {
+    "view": "",
+    "viewParams": {}
+  },
+  "propConfig": {
+    "params.view": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewParams": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 302,
+      "width": 591
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.viewParams"
+              },
+              "type": "property"
+            }
+          },
+          "props.path": {
+            "binding": {
+              "config": {
+                "path": "view.params.view"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

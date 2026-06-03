@@ -1,0 +1,89 @@
+{
+  "custom": {},
+  "params": {
+    "panelOpen": true
+  },
+  "propConfig": {
+    "params.panelOpen": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 30
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Send Message\n\tsystem.perspective.sendMessage(\u0027toggle-facility-panel\u0027, {})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.path": {
+            "binding": {
+              "config": {
+                "path": "view.params.panelOpen"
+              },
+              "transforms": [
+                {
+                  "fallback": "material/arrow_right",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "material/arrow_left"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "--neutral-100",
+          "style": {
+            "alignSelf": "center",
+            "backgroundColor": "transparent",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "28px",
+            "left": "0px",
+            "top": "0px",
+            "width": "28px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

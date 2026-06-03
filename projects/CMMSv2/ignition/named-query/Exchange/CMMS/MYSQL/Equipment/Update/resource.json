@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "ad8f9f5c35ed6c8d1ebc4b988fb27a3666d2e1bfb8bf5a85e836e25dfbc4abc9",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-08-24T18:50:23Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "name",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "active",
+        "sqlType": 1
+      },
+      {
+        "type": "Parameter",
+        "identifier": "tag_path",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "vendor_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "site_id",
+        "sqlType": 3
+      }
+    ]
+  }
+}

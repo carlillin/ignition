@@ -1,0 +1,79 @@
+{
+  "custom": {},
+  "params": {
+    "panelOpen": false,
+    "viewParams": {},
+    "viewPath": "Exchange/CMMS/Item/FacilityMain"
+  },
+  "propConfig": {
+    "params.panelOpen": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewParams": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "custom": {
+          "default": "Exchange/CMMS/Item/FacilityMain"
+        },
+        "meta": {
+          "name": "Wrapper"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params": {
+            "binding": {
+              "config": {
+                "path": "view.params.viewParams"
+              },
+              "type": "property"
+            },
+            "persistent": true
+          },
+          "props.path": {
+            "binding": {
+              "config": {
+                "path": "view.params.viewPath"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn value if bool(value) else self.custom.default",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            },
+            "persistent": true
+          }
+        },
+        "props": {
+          "path": "Exchange/CMMS/Item/FacilityMain"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible",
+        "position": "relative"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

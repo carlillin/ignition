@@ -1,0 +1,608 @@
+{
+  "custom": {},
+  "params": {
+    "AdvancedSearch": {
+      "display": false,
+      "isActive": false,
+      "show": false
+    },
+    "flags": {
+      "showActiveDropdown": true
+    },
+    "searchObject": {
+      "search": "",
+      "show": 1,
+      "sortBy": "name"
+    }
+  },
+  "propConfig": {
+    "params.AdvancedSearch": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.flags": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.searchObject": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Text"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.searchObject.search"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "deferUpdates": false,
+          "placeholder": "Search...",
+          "style": {
+            "classes": "exchange/cmms/container/root/field"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\t# Toggle filter status\n\tself.parent.custom.filterOpen \u003d not self.parent.custom.filterOpen"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Filter Icon",
+              "tooltip": {
+                "enabled": true,
+                "location": "center-left",
+                "sustain": 5000,
+                "text": "Toggle Simple Filters"
+              }
+            },
+            "position": {
+              "display": false,
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{parent.custom.displayMode} \u003d \u0027mobile\u0027"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              },
+              "props.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.filterOpen"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "--neutral-60",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "--callToAction"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "material/filter_alt",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "marginLeft": "8px",
+                "marginRight": "8px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Sort By"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.searchObject.sortBy"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Sort: Name",
+                      "value": "name"
+                    },
+                    {
+                      "label": "Sort: ID",
+                      "value": "id"
+                    }
+                  ],
+                  "placeholder": {
+                    "color": "#161616",
+                    "text": "Sort: "
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field",
+                    "marginLeft": 16,
+                    "marginRight": 8
+                  }
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "Show"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.flags"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027showActiveDropdown\u0027, True)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.searchObject.show"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Show: All",
+                      "value": 0
+                    },
+                    {
+                      "label": "Show: Active",
+                      "value": 1
+                    }
+                  ],
+                  "placeholder": {
+                    "color": "#161616",
+                    "text": "Show:"
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field",
+                    "marginLeft": 8,
+                    "marginRight": 8
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "Browser"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{parent.custom.displayMode} \u003d \u0027browser\u0027"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "4px",
+                        "user-select": "none"
+                      },
+                      "text": "Filters",
+                      "textStyle": {
+                        "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\t# Close Filter Menu\n\tself.parent.parent.parent.parent.getChild(\"Filters\").custom.filterOpen \u003d False"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Close"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "color": "--neutral-100",
+                      "path": "material/close",
+                      "style": {
+                        "alignSelf": "center",
+                        "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                        "height": "22px",
+                        "width": "22px"
+                      }
+                    },
+                    "type": "ia.display.icon"
+                  }
+                ],
+                "meta": {
+                  "name": "Header"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Sort By"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.searchObject.sortBy"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Sort: Name",
+                      "value": "name"
+                    },
+                    {
+                      "label": "Sort: ID",
+                      "value": "id"
+                    }
+                  ],
+                  "placeholder": {
+                    "color": "#161616",
+                    "text": "Sort: "
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field",
+                    "margin": "4px"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "Show"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.flags"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027showActiveDropdown\u0027, True)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.searchObject.show"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Show: All",
+                      "value": 0
+                    },
+                    {
+                      "label": "Show: Active",
+                      "value": 1
+                    }
+                  ],
+                  "placeholder": {
+                    "color": "#161616",
+                    "text": "Show:"
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field",
+                    "margin": "4px"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "Mobile"
+            },
+            "position": {
+              "display": false,
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "toBoolean({parent.custom.displayMode} \u003d \u0027mobile\u0027\n\u0026\n{parent.custom.filterOpen}\n)"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "--neutral-20",
+                "border": "1px solid var(--neutral-80)",
+                "borderRadius": "6px",
+                "classes": "exchange/cmms/container/border/full",
+                "padding": "4px",
+                "position": "absolute",
+                "right": "0px",
+                "top": "35px",
+                "width": "175px",
+                "zIndex": 10
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "custom": {
+          "filterOpen": false
+        },
+        "meta": {
+          "name": "Filters"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "custom.displayMode": {
+            "binding": {
+              "config": {
+                "path": "page.props.dimensions.viewport.width"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d 0 or value \u003e 750:\n\t\tmode \u003d \u0027browser\u0027\n\telse:\n\t\tmode \u003d \u0027mobile\u0027\n\treturn mode",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "overflow": "visible",
+            "position": "relative"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tself.view.params.AdvancedSearch.show \u003d not self.view.params.AdvancedSearch.show"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "AdvancedSearch",
+          "tooltip": {
+            "enabled": true,
+            "text": "Toggle Advanced Search"
+          }
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.AdvancedSearch.display}"
+              },
+              "type": "expr"
+            }
+          },
+          "props.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.AdvancedSearch"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if (value.show or value.isActive) else False",
+                  "type": "script"
+                },
+                {
+                  "fallback": "--neutral-60",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "--callToAction"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "material/filter_list",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "26px",
+            "width": "26px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(\u0027reset-search\u0027, {})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Reset",
+          "tooltip": {
+            "enabled": true,
+            "text": "Reset Search Parameters"
+          }
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "color": "--neutral-100",
+          "path": "material/refresh",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "26px",
+            "width": "26px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

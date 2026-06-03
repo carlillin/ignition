@@ -1,0 +1,117 @@
+{
+  "custom": {},
+  "params": {
+    "engineName": "",
+    "taskId": "",
+    "taskName": ""
+  },
+  "propConfig": {
+    "params.engineName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.taskId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.taskName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.taskName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/card/text/active exchange/cmms/card/text/primary",
+            "user-select": "none"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\t# Get Engine\n\tengine \u003d exchange.cmms.common.dataclass.engine.Engine(self.view.params.engineName)\n\t\n\t# Unschedule Task\n\tengine.unScheduleTask(self.view.params.taskId)\n\t\n\t# Send Message\n\tsystem.perspective.sendMessage(\u0027cmms-dev-engine-update\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "OneShotButton"
+        },
+        "position": {
+          "basis": "125px",
+          "shrink": 0
+        },
+        "props": {
+          "confirm": {
+            "enabled": true
+          },
+          "readyState": {
+            "icon": {
+              "style": {
+                "height": "24px",
+                "width": "2rem"
+              }
+            },
+            "text": "Unschedule"
+          },
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/button/primary exchange/cmms/button/root",
+            "height": "35px"
+          },
+          "writingState": {
+            "icon": {
+              "path": "material/hourglass_empty",
+              "style": {
+                "height": "24px",
+                "width": "2rem"
+              }
+            },
+            "text": "Writing..."
+          }
+        },
+        "type": "ia.input.oneshotbutton"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "exchange/cmms/card/primary",
+        "paddingBottom": "4px",
+        "paddingTop": "4px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

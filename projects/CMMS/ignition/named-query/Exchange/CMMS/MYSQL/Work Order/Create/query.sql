@@ -1,0 +1,2 @@
+INSERT INTO excmms_work_order (name, description, steps, schedule_type, schedule, completion_time, equipment)
+VALUES (:name, :description, :steps, :schedule_type, :schedule, :completion_time, :equipment)

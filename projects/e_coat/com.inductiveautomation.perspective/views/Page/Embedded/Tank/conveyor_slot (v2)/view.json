@@ -1,0 +1,98 @@
+{
+  "custom": {},
+  "params": {
+    "part": "EMPTY",
+    "slot_name": "Stage 1",
+    "wash": false
+  },
+  "propConfig": {
+    "params.part": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.slot_name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.wash": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 125
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Part"
+            },
+            "position": {
+              "basis": "115px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.params.part}\u003d\"EMPTY\",\"\", if({view.params.wash},\"Tanks/wash\",\"Tanks/paint\"))\r\n//{view.params.part}\u003d\"ËMPTY\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.part"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderColor": "#000000",
+                "borderStyle": "solid",
+                "borderWidth": 1,
+                "fontSize": 12,
+                "margin": 5,
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

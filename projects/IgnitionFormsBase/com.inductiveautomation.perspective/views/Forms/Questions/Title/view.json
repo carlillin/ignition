@@ -1,0 +1,188 @@
+{
+  "custom": {},
+  "params": {
+    "description": "Form description",
+    "name": "Form",
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#ffffff",
+      "sectionBorder": "#dadce0",
+      "sectionForeground": "#535c69",
+      "sectionHighlightBackground": "#445d6f",
+      "sectionHighlightForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.description": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "10px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionHighlightBackground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionHighlightForeground"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Question/Line"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.name"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Question/Text/Section"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.description"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBackground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderBottomColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderLeftColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderRightColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.sectionForeground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.fontFamily": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.font"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Forms/Question/Section"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

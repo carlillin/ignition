@@ -1,0 +1,27 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-10)",
+      "borderColor": "var(--neutral-30)",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "4px",
+      "borderTopRightRadius": "4px",
+      "borderBottomLeftRadius": "4px",
+      "borderBottomRightRadius": "4px",
+      "color": "var(--neutral-30)",
+      "cursor": "pointer",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "boxShadow": "0px 0px 8px 0px var(--neutral-30); ",
+        "color": "var(--neutral-60)"
+      }
+    }
+  ]
+}

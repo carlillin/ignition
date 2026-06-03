@@ -1,0 +1,1 @@
+SELECT value_string file_name, value_number file_size, value_blob file_bytes FROM forms_form_settings WHERE id = :settingId

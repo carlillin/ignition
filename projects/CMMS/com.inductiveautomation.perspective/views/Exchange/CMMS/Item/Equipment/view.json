@@ -1,0 +1,1689 @@
+{
+  "custom": {},
+  "params": {
+    "id": -1,
+    "parentId": 1
+  },
+  "propConfig": {
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.parentId": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "marginLeft": "24px",
+                "user-select": "none"
+              },
+              "text": "Equipment"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "30px",
+                "width": "30px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/panel/header",
+            "overflow": "visible",
+            "padding": "10px",
+            "paddingRight": "6px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexRepeater"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.instances[0].value": {
+                        "binding": {
+                          "config": {
+                            "path": "..../Configure.custom.item.name"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].value": {
+                        "binding": {
+                          "config": {
+                            "path": "..../Details.custom.outstandingWorkOrders"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignContent": "space-around",
+                      "alignItems": "center",
+                      "elementPosition": {
+                        "basis": "165px",
+                        "grow": 0,
+                        "shrink": 0
+                      },
+                      "instances": [
+                        {
+                          "label": "Name"
+                        },
+                        {
+                          "label": "Work Orders"
+                        }
+                      ],
+                      "justify": "space-evenly",
+                      "path": "Exchange/CMMS/Util/Section/ValueDisplay",
+                      "style": {
+                        "overflow": "scroll"
+                      },
+                      "useDefaultViewHeight": false,
+                      "useDefaultViewWidth": false,
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "Display"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "..../Configure.custom.item.tag_path"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn not bool(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "No UDT is associated with this equipment.",
+                      "textStyle": {
+                        "classes": "exchange/cmms/field/label",
+                        "fontWeight": "700",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EquipmentUdt"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "..../Configure.custom.item.tag_path"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn bool(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.params.tagPath": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "name": "{..../Configure.custom.item.name}",
+                              "tagPath": "{..../Configure.custom.item.tag_path}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn \u0027{0}/{1}\u0027.format(value.tagPath, value.name) if value.tagPath else \u0027\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Exchange/CMMS/Util/Section/EquipmentUdt"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Tag"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "Work Orders",
+                      "textStyle": {
+                        "classes": "exchange/cmms/field/label"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tkey \u003d \u0027issued\u0027\n\t\t\n\tif key in self.parent.parent.parent.getChild(\"WorkOrders\").custom.include:\n\t\tpopIndex \u003d self.parent.parent.parent.getChild(\"WorkOrders\").custom.include.index(key)\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.pop(popIndex)\n\telse:\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.append(key)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Issued"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.style.borderStyle": {
+                            "binding": {
+                              "config": {
+                                "path": "..../WorkOrders.custom.include"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027solid\u0027 if \u0027issued\u0027 in value else \u0027none\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/issued",
+                            "marginRight": "12px"
+                          },
+                          "text": "Issued"
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tkey \u003d \u0027in-progress\u0027\n\t\t\n\tif key in self.parent.parent.parent.getChild(\"WorkOrders\").custom.include:\n\t\tpopIndex \u003d self.parent.parent.parent.getChild(\"WorkOrders\").custom.include.index(key)\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.pop(popIndex)\n\telse:\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.append(key)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "InProgress"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.style.borderStyle": {
+                            "binding": {
+                              "config": {
+                                "path": "..../WorkOrders.custom.include"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027solid\u0027 if \u0027in-progress\u0027 in value else \u0027none\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/in-progress",
+                            "marginRight": "12px"
+                          },
+                          "text": "In Progress"
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tkey \u003d \u0027on-hold\u0027\n\t\t\n\tif key in self.parent.parent.parent.getChild(\"WorkOrders\").custom.include:\n\t\tpopIndex \u003d self.parent.parent.parent.getChild(\"WorkOrders\").custom.include.index(key)\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.pop(popIndex)\n\telse:\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.append(key)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "OnHold"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.style.borderStyle": {
+                            "binding": {
+                              "config": {
+                                "path": "..../WorkOrders.custom.include"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027solid\u0027 if \u0027on-hold\u0027 in value else \u0027none\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/on-hold",
+                            "marginRight": "12px"
+                          },
+                          "text": "On Hold"
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tkey \u003d \u0027complete\u0027\n\t\t\n\tif key in self.parent.parent.parent.getChild(\"WorkOrders\").custom.include:\n\t\tpopIndex \u003d self.parent.parent.parent.getChild(\"WorkOrders\").custom.include.index(key)\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.pop(popIndex)\n\telse:\n\t\tself.parent.parent.parent.getChild(\"WorkOrders\").custom.include.append(key)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Complete"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.style.borderStyle": {
+                            "binding": {
+                              "config": {
+                                "path": "..../WorkOrders.custom.include"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027solid\u0027 if \u0027complete\u0027 in value else \u0027none\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/complete",
+                            "marginRight": "12px"
+                          },
+                          "text": "Complete"
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "WorkOrders"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "display": false,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "marginBottom": "3px",
+                        "marginTop": "2px",
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "Dropdown"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "expression": "1"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn exchange.cmms.common.dataclass.enum.enum.WorkOrderStatus.getOptions()",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr"
+                        }
+                      },
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "parent.custom.include"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "multiSelect": true,
+                      "style": {
+                        "classes": "exchange/cmms/field/input",
+                        "margin": "3px 0px"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "Table"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.data": {
+                        "binding": {
+                          "config": {
+                            "path": "..../Details.custom.workorders"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tstyleClassMap \u003d {\n\t\t\u0027issued\u0027: \u0027exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/issued\u0027\n\t\t, \u0027in-progress\u0027: \u0027exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/in-progress\u0027\n\t\t, \u0027on-hold\u0027: \u0027exchange/cmms/work-order/task-state/base exchange/cmms/work-order-task/state/on-hold\u0027\n\t\t, \u0027complete\u0027: \u0027exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/complete\u0027\n\t}\n\tupdateStatusTo \u003d lambda x: {\u0027status_type\u0027: {\u0027value\u0027: x, \u0027style\u0027: {\u0027classes\u0027: styleClassMap.get(x, {}), \u0027borderRadius\u0027: 0}}}\n\titems \u003d [dict(_) for _ in value]\n\tfor wo in items: wo.update(updateStatusTo(wo[\u0027status_type\u0027]))\n\treturn items",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "columns": [
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "name",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Name"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "string",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "status_type",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": "",
+                              "fontWeight": "normal",
+                              "textTransform": "capitalize"
+                            },
+                            "title": "Status"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "string",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": "",
+                            "fontWeight": "700",
+                            "textTransform": "uppercase"
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                          "editable": false,
+                          "field": "issued_at",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Issued"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "date",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "owner",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Owner"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": true,
+                            "nullFormatValue": "No Owner",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "string",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        }
+                      ],
+                      "emptyMessage": {
+                        "noData": {
+                          "text": "No Work Orders"
+                        }
+                      },
+                      "filter": {
+                        "enabled": true
+                      }
+                    },
+                    "type": "ia.display.table"
+                  }
+                ],
+                "custom": {
+                  "include": [
+                    "issued",
+                    "in-progress",
+                    "on-hold",
+                    "complete"
+                  ]
+                },
+                "meta": {
+                  "name": "WorkOrders"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin",
+                    "minHeight": "500px",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "propConfig": {
+              "custom.outstandingWorkOrders": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.id}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn exchange.cmms.db.catalog.getCount(\u0027Equipment Work Orders\u0027, equipment_id\u003dvalue)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "custom.workorders": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "equipmentId": "{view.params.id}",
+                      "include": "{./WorkOrders.custom.include}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value.include !\u003d None:\n\t\tif len(value.include) \u003e 0 :\n\t\t\tinclude \u003d \u0027({0})\u0027.format(\u0027, \u0027.join(list(map(lambda x: \"\u0027{0}\u0027\".format(x), value.include))))\n\t\t\treturn exchange.cmms.db.handlers.equipment.workOrders(value.equipmentId, value.include)\n\t\telse:\n\t\t\treturn []\n\telse:\n\t\treturn []",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/main/body"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "StatusBar"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.id} !\u003d -1"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.params.active": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "parent.custom.item.active"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.mode": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "parent.custom.mode"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "show": {
+                      "delete": true,
+                      "edit": true,
+                      "status": true
+                    }
+                  },
+                  "path": "Exchange/CMMS/Util/Section/Status",
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin",
+                    "overflow": "visible"
+                  },
+                  "useDefaultViewHeight": true
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Site"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "..../Configure.custom.item.site_id"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "enabled": false,
+                        "invalidMessage": "Equipment must have an associated site.",
+                        "isValid": true,
+                        "label": "Site",
+                        "options": "Site",
+                        "required": true
+                      },
+                      "path": "Exchange/CMMS/Util/Fields/Dropdown",
+                      "style": {
+                        "classes": "exchange/cmms/main/vertical-margin",
+                        "overflow": "visible"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Name"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.enabled": {
+                        "binding": {
+                          "config": {
+                            "path": "parent.custom.isEditable"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "..../Configure.custom.item.name"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "invalidMessage": "Invalid Name",
+                        "isValid": false,
+                        "label": "Name",
+                        "required": true
+                      },
+                      "path": "Exchange/CMMS/Util/Fields/String",
+                      "style": {
+                        "classes": "exchange/cmms/main/vertical-margin",
+                        "overflow": "visible"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Vendor"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.enabled": {
+                        "binding": {
+                          "config": {
+                            "path": "parent.custom.isEditable"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "..../Configure.custom.item.vendor_id"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "invalidMessage": "",
+                        "isValid": true,
+                        "label": "Vendor",
+                        "options": "Vendor",
+                        "required": false
+                      },
+                      "path": "Exchange/CMMS/Util/Fields/Dropdown",
+                      "style": {
+                        "classes": "exchange/cmms/main/vertical-margin",
+                        "overflow": "visible"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "user-select": "none"
+                              },
+                              "text": "Equipment Tag Path",
+                              "textStyle": {
+                                "classes": "exchange/cmms/field/label"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "events": {
+                                  "dom": {
+                                    "onClick": {
+                                      "config": {
+                                        "script": "\tsystem.perspective.sendMessage(\u0027cmms-set-equipment-udt\u0027, {\u0027value\u0027: \u0027\u0027})"
+                                      },
+                                      "scope": "G",
+                                      "type": "script"
+                                    }
+                                  }
+                                },
+                                "meta": {
+                                  "name": "Delete"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "position.display": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "..../TextField.props.text"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn bool(value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "color": "#F55353",
+                                  "path": "material/delete",
+                                  "style": {
+                                    "alignSelf": "center",
+                                    "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                                    "height": "22px",
+                                    "marginLeft": 2,
+                                    "marginRight": 2,
+                                    "width": "22px"
+                                  }
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "events": {
+                                  "dom": {
+                                    "onClick": {
+                                      "config": {
+                                        "script": "\targs \u003d {\n\t\t\u0027id\u0027: \u0027cmms-set-equipment-tag\u0027\n\t\t, \u0027view\u0027: \u0027SetEquipmentTag\u0027\n\t\t, \u0027overwrite\u0027: True\n\t}\n\texchange.cmms.ui.popup.openPopup(**args)"
+                                      },
+                                      "scope": "G",
+                                      "type": "script"
+                                    }
+                                  }
+                                },
+                                "meta": {
+                                  "name": "Move"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "position.display": {
+                                    "binding": {
+                                      "config": {
+                                        "struct": {
+                                          "id": "{view.params.id}",
+                                          "textField": "{..../TextField.props.text}"
+                                        },
+                                        "waitOnAll": true
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn bool(value.textField) or value.id !\u003d -1",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "expr-struct"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "color": "#0C7BB3",
+                                  "path": "material/compare_arrows",
+                                  "style": {
+                                    "alignSelf": "center",
+                                    "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                                    "height": "22px",
+                                    "marginLeft": 2,
+                                    "marginRight": 2,
+                                    "width": "22px"
+                                  }
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "events": {
+                                  "dom": {
+                                    "onClick": {
+                                      "config": {
+                                        "script": "\targs \u003d {\n\t\t\u0027id\u0027: \u0027cmms-set-equipment-tag\u0027\n\t\t, \u0027view\u0027: \u0027SetEquipmentTag\u0027\n\t\t, \u0027overwrite\u0027: False\n\t}\n\texchange.cmms.ui.popup.openPopup(**args)"
+                                      },
+                                      "scope": "G",
+                                      "type": "script"
+                                    }
+                                  }
+                                },
+                                "meta": {
+                                  "name": "Add"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "position.display": {
+                                    "binding": {
+                                      "config": {
+                                        "struct": {
+                                          "id": "{view.params.id}",
+                                          "textField": "{..../TextField.props.text}"
+                                        },
+                                        "waitOnAll": true
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn not bool(value.textField)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "expr-struct"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "color": "#46E385",
+                                  "path": "material/add",
+                                  "style": {
+                                    "alignSelf": "center",
+                                    "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                                    "height": "22px",
+                                    "marginLeft": 2,
+                                    "marginRight": 2,
+                                    "width": "22px"
+                                  }
+                                },
+                                "type": "ia.display.icon"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Actions"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "meta.visible": {
+                                "binding": {
+                                  "config": {
+                                    "path": "...../Fields.custom.isEditable"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "justify": "flex-end",
+                              "style": {
+                                "overflow": "visible"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Header"
+                        },
+                        "position": {
+                          "basis": "24px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Configure.custom.item.tag_path"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "enabled": false,
+                          "placeholder": "No Associated Equipment Tag",
+                          "style": {
+                            "classes": "exchange/cmms/field/input"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "TagPath"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "classes": "exchange/cmms/main/vertical-margin",
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Fields"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.isEditable": {
+                    "binding": {
+                      "config": {
+                        "expression": "{parent.custom.mode} !\u003d \u0027view\u0027"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "custom.isValid": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "name": "{./Name.props.params.isValid}"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn all(value.values())",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Actions"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{parent.custom.mode} !\u003d \u0027view\u0027"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.params.actionButton.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "../Fields.custom.isValid"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "actionButton": {
+                      "message": "cmms-button-action",
+                      "text": "Confirm"
+                    },
+                    "cancelButton": {
+                      "enabled": true,
+                      "message": "cmms-button-cancel",
+                      "text": "Cancel"
+                    }
+                  },
+                  "path": "Exchange/CMMS/Util/Section/Buttons",
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin",
+                    "overflow": "visible"
+                  },
+                  "useDefaultViewHeight": true
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Configure"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "propConfig": {
+              "custom.item": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.id"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tfrom exchange.cmms.db import handler\n\tif value \u003d\u003d -1:\n\t\tobj \u003d handler.get(\u0027equipment\u0027).new()\n\telse:\n\t\tobj \u003d handler.get(\u0027equipment\u0027).get(value)\n\tobj[\u0027site_id\u0027] \u003d self.view.params.parentId\n\t#item \u003d exchange.cmms.db.equipment.get(value)\n\t#item[\u0027site_id\u0027] \u003d self.view.params.parentId\n\treturn obj",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "custom.mode": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.id"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027view\u0027 if value \u003e 0 else \u0027create\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/main/body"
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "cmms-button-cancel",
+                  "pageScope": true,
+                  "script": "\t# Close this view if new else reset mode to view\n\tif self.view.params.id \u003d\u003d -1:\n\t\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})\n\telse:\n\t\tself.custom.mode \u003d \u0027view\u0027",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-button-action",
+                  "pageScope": true,
+                  "script": "\t# Import functions\n\tfrom exchange.cmms.event import equipment\n\t\n\t# Variables\n\titem \u003d self.custom.item\n\t\n\t# Create new item or update\n\tif item.id \u003d\u003d -1:\n\t\tresult, error \u003d equipment.create(item.name, item.site_id, item.vendor_id, item.tag_path)\n\t\t\n\telse:\n\t\tresult, error \u003d equipment.update(item.id, item.name, item.site_id, item.vendor_id, item.tag_path, item.active)\n\t\n\t# Update bindings\n\tif not error:\n\t\tself.view.params.id \u003d result\n\t\ttoUpdate \u003d [\u0027custom.mode\u0027, \u0027custom.item\u0027]\n\t\texchange.cmms.ui.util.updateBindings(self, *toUpdate)\n\t\tsystem.perspective.sendMessage(\u0027cmms-refresh-tree\u0027, {})",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-action-delete",
+                  "pageScope": true,
+                  "script": "\t# Open confirmation popup for deleting\n\texchange.cmms.ui.popup.deleteConfirmation(self.custom.item.name, \u0027Equipment\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-action-delete-confirmation",
+                  "pageScope": true,
+                  "script": "\t# Import functions\n\tfrom exchange.cmms.event import equipment\n\t\n\t# Close delete confirmation popup\n\tsystem.perspective.closePopup(\u0027delete-confirmation\u0027)\n\t\n\t# Execute function\n\tresult, error \u003d equipment.delete(self.custom.item.id)\n\t\n\t# Refresh page props\n\tif not error:\n\t\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})\n\t\tsystem.perspective.sendMessage(\u0027cmms-refresh-tree\u0027, {})",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-set-equipment-udt",
+                  "pageScope": true,
+                  "script": "\tif payload.get(\u0027value\u0027) !\u003d None:\n\t\tself.custom.item.tag_path \u003d payload.get(\u0027value\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.currentTabIndex": {
+            "binding": {
+              "config": {
+                "path": "view.params.id"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn 0 if value !\u003d -1 else 1",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            },
+            "persistent": true
+          },
+          "props.tabs[0].disabled": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.id} \u003d -1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "contentStyle": {
+            "classes": "exchange/cmms/etc/tab-content exchange/cmms/tab-menu/content-style"
+          },
+          "currentTabIndex": 1,
+          "menuType": "modern",
+          "tabSize": {
+            "height": 40
+          },
+          "tabStyle": {
+            "active": {
+              "classes": "exchange/cmms/etc/tab-active exchange/cmms/tab-menu/active-tab"
+            }
+          },
+          "tabs": [
+            {
+              "runWhileHidden": false,
+              "text": "Details"
+            },
+            {
+              "runWhileHidden": true,
+              "text": "Configure"
+            }
+          ]
+        },
+        "type": "ia.container.tab"
+      },
+      {
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "classes": "exchange/cmms/main/footer"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

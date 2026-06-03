@@ -1,0 +1,19 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-30)",
+      "borderColor": "var(--neutral-100)",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "4px",
+      "borderTopRightRadius": "4px",
+      "borderBottomLeftRadius": "4px",
+      "borderBottomRightRadius": "4px",
+      "marginBottom": "12px",
+      "marginRight": "6px",
+      "marginTop": "12px",
+      "padding": "8px",
+      "textAlign": "center"
+    }
+  }
+}

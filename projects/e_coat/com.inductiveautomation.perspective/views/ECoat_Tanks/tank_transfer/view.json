@@ -1,0 +1,65 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1226
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "height": 0.445,
+          "width": 1
+        },
+        "props": {
+          "path": "ECoat_Tanks/e_coat_tank_stages"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_Transfer_Form"
+        },
+        "position": {
+          "height": 0.5,
+          "width": 1,
+          "y": 0.5
+        },
+        "props": {
+          "params": {
+            "chemical": "Chemkleen",
+            "from_gallons": 2540,
+            "from_tank": "Stage 3"
+          },
+          "path": "ECoat_Tanks/embedded/transfer_form"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "tank_dump",
+          "pageScope": false,
+          "script": "\t# implement your handler here\n#\tpayload \u003d {\"tank_capacity\": tank_capacity,\n#\t\t\t\t\"tank_chemical\": tank_chemical,\n#\t\t\t\t\"tank_name\": tank_name\t\n#\t\t\t\t}\n\tself.getChild(\"EmbeddedView_Transfer_Form\").props.params.chemical \u003d payload[\u0027tank_chemical\u0027]\n\tself.getChild(\"EmbeddedView_Transfer_Form\").props.params.from_gallons \u003d payload[\u0027tank_capacity\u0027]\n\tself.getChild(\"EmbeddedView_Transfer_Form\").props.params.from_tank \u003d payload[\u0027tank_name\u0027]",
+          "sessionScope": true,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.coord"
+  }
+}

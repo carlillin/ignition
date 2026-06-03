@@ -1,0 +1,429 @@
+{
+  "custom": {
+    "encode": "None",
+    "tag": "https://ignition.carlillin.duckdns.org/system/webdev/nfc/pdf3"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.encode": {
+      "binding": {
+        "config": {
+          "path": "view.custom.tag.string"
+        },
+        "transforms": [
+          {
+            "code": "\treturn str(value).replace(\"\\x04\",\"\")",
+            "type": "script"
+          },
+          {
+            "expression": "UrlEncode({value})",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]NFC_Tag"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 406
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": [
+                  {
+                    "config": {
+                      "config": {
+                        "backgroundColor": "AUTO",
+                        "cameraPreference": "BACK",
+                        "type": "ANY",
+                        "uuid": "93bef6ed-3138-49fa-848d-32348a746255"
+                      },
+                      "context": {}
+                    },
+                    "scope": "C",
+                    "type": "native/barcode"
+                  },
+                  {
+                    "config": {
+                      "script": "\tself.session.custom.scan_button.enabled \u003d False\n\tself.session.custom.scan_button.text \u003d \"SCANNING...\""
+                    },
+                    "enabled": false,
+                    "scope": "G",
+                    "type": "script"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.scan_button.enabled"
+                  },
+                  "enabled": false,
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.scan_button.text"
+                  },
+                  "enabled": false,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "text": "Scan QR Code"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": [
+                  {
+                    "config": {
+                      "config": {
+                        "continuousRead": false,
+                        "enable": true
+                      },
+                      "context": {}
+                    },
+                    "scope": "C",
+                    "type": "native/ndef"
+                  },
+                  {
+                    "config": {
+                      "script": "\tself.session.custom.scan_button.enabled \u003d False\n\tself.session.custom.scan_button.text \u003d \"SCANNING...\""
+                    },
+                    "scope": "G",
+                    "type": "script"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.scan_button.enabled"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.scan_button.text"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "IFrame"
+            },
+            "position": {
+              "basis": "350px",
+              "display": false,
+              "grow": 1
+            },
+            "propConfig": {
+              "props.src": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]NFC_Tag"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value).replace(\"https://ignition.carlillin.duckdns.org\",\"\")",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "allowFullScreen": true,
+              "referrerPolicy": "origin-when-cross-origin",
+              "style": {
+                "borderStyle": "solid",
+                "margin": 15
+              }
+            },
+            "type": "ia.display.iframe"
+          },
+          {
+            "meta": {
+              "name": "TextArea"
+            },
+            "position": {
+              "basis": "160px",
+              "display": false
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.url"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderStyle": "double"
+              }
+            },
+            "type": "ia.input.text-area"
+          },
+          {
+            "meta": {
+              "name": "TextArea_0"
+            },
+            "position": {
+              "basis": "160px",
+              "display": false
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.QR_Code"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderStyle": "double"
+              }
+            },
+            "type": "ia.input.text-area"
+          },
+          {
+            "meta": {
+              "name": "PDFViewer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.QR_Code"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value).replace(\"https://ignition.carlillin.duckdns.org\",\"\")",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.page \u003d 1"
+                }
+              }
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 2
+            },
+            "type": "ia.display.pdf-viewer"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tcurrent_page \u003d self.parent.custom.page\t\n\tnew_page \u003d current_page - 1\n\tself.parent.custom.page\t\u003d new_page"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "{parent.custom.page}\u003e1"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "text": "\u003c"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "tostr({parent.custom.page}) + \" of \" + tostr({parent.custom.pageCount}) "
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tcurrent_page \u003d self.parent.custom.page\t\n\tnew_page \u003d current_page + 1\n\tself.parent.custom.page\t\u003d new_page"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_0"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "{parent.custom.page}\u003c{parent.custom.pageCount}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "text": "\u003e"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerButtons"
+            },
+            "position": {
+              "basis": "45px"
+            },
+            "propConfig": {
+              "custom.page": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "../PDFViewer.props.page"
+                  },
+                  "type": "property"
+                }
+              },
+              "custom.pageCount": {
+                "binding": {
+                  "config": {
+                    "path": "../PDFViewer.props.pageCount"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "justify": "space-around"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "padding": 15
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-03-04T21:50:13Z"
+    },
+    "lastModificationSignature": "17c8f54cc6fa38ebd8eae5ea67cf1d9aee58e85a24f519d44c221238bb40ae99"
+  }
+}

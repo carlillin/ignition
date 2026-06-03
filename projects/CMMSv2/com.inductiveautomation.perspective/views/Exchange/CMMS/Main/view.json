@@ -1,0 +1,437 @@
+{
+  "custom": {
+    "view": {
+      "params": {
+        "id": -1
+      },
+      "path": "Exchange/CMMS/Item/Vendor"
+    }
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.view \u003d {\u0027path\u0027: \u0027Exchange/CMMS/Page/Home\u0027, \u0027params\u0027: {}}"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.view": {
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onItemClicked": {
+                  "config": {
+                    "script": "\tif event.enabled:\n\t\texchange.cmms.ui.navigate.goTo(event.label)\n\t\t\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "HorizontalMenu"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "itemStyle": {
+                "classes": "exchange/cmms/etc/navigation-menu-item",
+                "overflow": "visible"
+              },
+              "items": [
+                {
+                  "enabled": true,
+                  "icon": {
+                    "path": ""
+                  },
+                  "items": [],
+                  "label": "Home",
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": ""
+                },
+                {
+                  "enabled": true,
+                  "icon": {
+                    "color": "",
+                    "path": ""
+                  },
+                  "items": [],
+                  "label": "Facility",
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": ""
+                },
+                {
+                  "enabled": true,
+                  "icon": {
+                    "path": ""
+                  },
+                  "items": [
+                    {
+                      "enabled": true,
+                      "icon": {
+                        "path": ""
+                      },
+                      "items": [],
+                      "label": "Work Order",
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": ""
+                    },
+                    {
+                      "enabled": true,
+                      "icon": {
+                        "path": ""
+                      },
+                      "items": [],
+                      "label": "Tasks",
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": ""
+                    }
+                  ],
+                  "label": "Maintenance",
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": ""
+                },
+                {
+                  "enabled": true,
+                  "icon": {
+                    "path": ""
+                  },
+                  "items": [],
+                  "label": "Inventory",
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": ""
+                },
+                {
+                  "enabled": true,
+                  "icon": {
+                    "path": ""
+                  },
+                  "items": [
+                    {
+                      "enabled": true,
+                      "icon": {
+                        "path": ""
+                      },
+                      "items": [],
+                      "label": "Vendor",
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": ""
+                    },
+                    {
+                      "enabled": true,
+                      "icon": {
+                        "path": ""
+                      },
+                      "items": [],
+                      "label": "Component",
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": ""
+                    }
+                  ],
+                  "label": "Manage",
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": ""
+                }
+              ],
+              "style": {
+                "borderBottomStyle": "none",
+                "classes": "exchange/cmms/etc/navigation-container",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.navigation.horizontalmenu"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\t# Open Popup\n\texchange.cmms.ui.popup.userSettings()"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Settings"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "path": "material/settings",
+                  "style": {
+                    "alignSelf": "center",
+                    "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                    "height": "26px",
+                    "width": "26px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "UserSettings",
+              "tooltip": {
+                "enabled": true,
+                "location": "center-left",
+                "sustain": 5000,
+                "text": "Open Settings Popup"
+              }
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "justify": "center",
+              "style": {
+                "marginRight": "3px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Navigation"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "grid-area": "a",
+            "overflowX": "scroll",
+            "overflowY": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "View"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.view.params"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.view.path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "custom": {
+              "isOpen": true
+            },
+            "events": {
+              "system": {
+                "onShutdown": {
+                  "config": {
+                    "script": "\tself.custom.isOpen \u003d False"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                },
+                "onStartup": {
+                  "config": {
+                    "script": "\tself.custom.isOpen \u003d False"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Notification"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.transform": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.isOpen"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "translateY(0px)",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "translateY(-60px)"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "direction": "column",
+              "elementPosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 0
+              },
+              "elementStyle": {
+                "overflow": "visible"
+              },
+              "instances": [
+                {
+                  "message": "Error creating vendor.",
+                  "messageId": "2d696ef3-bd89-4fca-91e1-00aba72b8980",
+                  "timeout": ""
+                }
+              ],
+              "path": "Exchange/CMMS/Util/Section/Notification",
+              "style": {
+                "bottom": -60,
+                "left": 0,
+                "overflow": "visible",
+                "position": "absolute",
+                "transform": "translateY(-60px)",
+                "transition": "transform 1s",
+                "zIndex": 1000
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "cmms-message-open",
+                  "pageScope": true,
+                  "script": "\tif payload.get(\u0027message\u0027):\n\t\t\n\t\tself.props.instances[0][\u0027message\u0027] \u003d payload.get(\u0027message\u0027)\n\t\tself.props.instances[0][\u0027messageId\u0027] \u003d payload.get(\u0027messageId\u0027)\n\t\tself.custom.isOpen \u003d True\n\t\tsystem.perspective.print(str(payload))\n\t\t\n\t\tif payload.get(\u0027timeout\u0027) and payload.get(\u0027messageId\u0027):\n\t\t\texchange.cmms.util.message.scheduleMessageClear(self.session.props.id, payload[\u0027messageId\u0027], payload[\u0027timeout\u0027])",
+                  "sessionScope": true,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-message-close",
+                  "pageScope": true,
+                  "script": "\tself.custom.isOpen \u003d False",
+                  "sessionScope": true,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "cmms-message-clear",
+                  "pageScope": true,
+                  "script": "\tif payload.get(\u0027messageId\u0027):\n\t\n\t\tif payload[\u0027messageId\u0027] \u003d\u003d self.props.instances[0][\u0027messageId\u0027]:\n\t\t\tself.custom.isOpen \u003d False",
+                  "sessionScope": true,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "grid-area": "b",
+            "overflow": "hidden",
+            "position": "relative"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "display": "grid",
+        "grid-template": "\"a\" 40px \"b\" 1fr / 100%"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-navigate",
+          "pageScope": true,
+          "script": "\tself.view.custom.view \u003d payload\n\t",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

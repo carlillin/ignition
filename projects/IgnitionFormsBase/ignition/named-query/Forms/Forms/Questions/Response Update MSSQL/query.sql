@@ -1,0 +1,1 @@
+UPDATE forms_form_response_questions SET answer_number = :valueNumber, answer_string = :valueString, answer_blob = CONVERT(VARBINARY(MAX), :valueBlob) WHERE id = :id

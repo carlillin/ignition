@@ -1,0 +1,789 @@
+{
+  "custom": {
+    "data": {
+      "form": {
+        "description": "",
+        "name": "",
+        "questions": [
+          {
+            "view": "Forms/Questions/section/editor",
+            "viewParams": {
+              "action": {
+                "action": "none",
+                "next_section": null
+              },
+              "description": "",
+              "error": "",
+              "id": null,
+              "index": {
+                "index": 0,
+                "question": -1,
+                "section": 0,
+                "sectionRepeat": 1,
+                "sectionSequence": 0
+              },
+              "name": "Section 1",
+              "selected": true,
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalSections": 1
+            }
+          },
+          {
+            "view": "Forms/Questions/question/editor",
+            "viewParams": {
+              "error": "",
+              "icon": "",
+              "id": null,
+              "index": {
+                "index": 1,
+                "question": 0,
+                "section": 0,
+                "sectionSequence": 0
+              },
+              "options": [
+                {
+                  "action": {
+                    "action": "none",
+                    "next_section": null
+                  },
+                  "command": "",
+                  "index": 0,
+                  "option": "Option 1",
+                  "other": false,
+                  "totalOptions": 1
+                }
+              ],
+              "question": "Question 1",
+              "required": false,
+              "selected": true,
+              "settings": {},
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalQuestions": 1,
+              "type": "radio"
+            }
+          }
+        ],
+        "revision": 1
+      },
+      "settings": {
+        "confirmationMessage": "Your response has been recorded",
+        "headerImage": {
+          "category": null,
+          "fileLocation": null,
+          "fileName": null,
+          "fileSize": null,
+          "type": "media"
+        },
+        "showProgressBar": false
+      },
+      "submitter": "admin",
+      "theme": {
+        "font": "Noto Sans",
+        "formBackground": "#eceff1",
+        "questionBackground": "#ffffff",
+        "questionBorder": "#dadce0",
+        "questionForeground": "#535c69",
+        "sectionBackground": "#ffffff",
+        "sectionBorder": "#dadce0",
+        "sectionForeground": "#535c69",
+        "sectionHighlightBackground": "#445d6f",
+        "sectionHighlightForeground": "#ffffff"
+      }
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#ffffff",
+      "sectionBorder": "#dadce0",
+      "sectionForeground": "#535c69",
+      "sectionHighlightBackground": "#445d6f",
+      "sectionHighlightForeground": "#ffffff"
+    }
+  },
+  "params": {
+    "id": null
+  },
+  "propConfig": {
+    "custom.data": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "id": "{view.params.id}",
+            "responseId": "null"
+          },
+          "queryPath": "Forms/Forms/Get Form",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn Forms.Forms.getForm(self, value)",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.theme": {
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.data.form.name} + \" Responses\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "icon": "insert_chart"
+          },
+          "path": "Forms/Title",
+          "style": {
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tForms.Forms.navigateHome()"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/arrow_back_ios"
+                }
+              },
+              "style": {
+                "paddingLeft": "10px",
+                "paddingRight": "5px"
+              },
+              "text": "Back"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tvalue \u003d {\n\t\t\"formId\":self.parent.parent.getChild(\"TabContainer\").getChild(\"Form Responses\").props.params.formId,\n\t\t\"questions\":self.parent.parent.getChild(\"TabContainer\").getChild(\"Form Responses\").props.params.questions,\n\t\t\"responseId\":None,\n\t\t\"theme\":self.parent.parent.getChild(\"TabContainer\").getChild(\"Form Responses\").props.params.theme,\n\t}\n\t\n\tcsv \u003d Forms.Forms.getFormReport(self, value, True)\n\tsystem.perspective.download(\"responses.csv\", csv, \"text/csv\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/save"
+                }
+              },
+              "style": {
+                "paddingLeft": "10px",
+                "paddingRight": "5px"
+              },
+              "text": "Export CSV"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onSelectionChange": {
+                      "config": {
+                        "script": "\tif len(event.data):\n\t\tif event.data[0][\"type\"] \u003d\u003d \"folder\":\n\t\t\tpathStr \u003d self.session.custom.filters.folder.pathStr\n\t\t\tpathStr +\u003d \"/%d:%d:%s\" % (event.selectedRow, event.data[0][\"id\"], event.data[0][\"name\"])\n\t\t\tpath \u003d \"/\".join([part.split(\":\")[0] for part in pathStr.split(\"/\")])\t\t\t\n\t\t\tself.props.selection.selectedRow \u003d None\n\t\t\tForms.Forms.selectFolderPath(event.data[0][\"id\"], event.data[0][\"name\"], pathStr, path)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Table"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "parameters": {
+                          "formId": "{view.params.id}",
+                          "responseId": "null"
+                        },
+                        "queryPath": "Forms/Forms/Responses/Form",
+                        "returnFormat": "json"
+                      },
+                      "type": "query"
+                    }
+                  },
+                  "props.rows.subview.viewParams.formId": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.id"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.rows.subview.viewParams.questions": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.data.form.questions"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.rows.subview.viewParams.theme": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.theme"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "cells": {
+                    "style": {
+                      "classes": "Forms/Page/Text"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY h:mm a",
+                      "editable": false,
+                      "field": "submittedby",
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "Forms/Page/Header"
+                        },
+                        "title": "Submitted By"
+                      },
+                      "justify": "auto",
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY h:mm a",
+                      "editable": false,
+                      "field": "submitted",
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "Forms/Page/Header"
+                        },
+                        "title": "Date Submitted"
+                      },
+                      "justify": "auto",
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "date",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY h:mm a",
+                      "editable": false,
+                      "field": "ipaddress",
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "Forms/Page/Header"
+                        },
+                        "title": "IP Address"
+                      },
+                      "justify": "auto",
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY h:mm a",
+                      "editable": false,
+                      "field": "id",
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "Forms/Page/Header"
+                        },
+                        "title": ""
+                      },
+                      "justify": "auto",
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": false,
+                      "width": 50
+                    }
+                  ],
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "No forms currently in progress"
+                    },
+                    "noFilterResults": {
+                      "text": "No documents or folders that meet the filters"
+                    }
+                  },
+                  "pager": {
+                    "bottom": false
+                  },
+                  "rows": {
+                    "highlight": {
+                      "enabled": false
+                    },
+                    "striped": {
+                      "enabled": false
+                    },
+                    "style": {
+                      "backgroundColor": "#FFFFFF"
+                    },
+                    "subview": {
+                      "enabled": true,
+                      "viewPath": "Forms/Form Responses"
+                    }
+                  },
+                  "selection": {
+                    "enableRowSelection": false
+                  },
+                  "style": {
+                    "overflow": "auto"
+                  },
+                  "virtualized": false
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "form-refresh",
+                      "pageScope": true,
+                      "script": "\tself.refreshBinding(\"props.data\")",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "propConfig": {
+              "props.style.background": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.theme.formBackground"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "paddingBottom": "10px",
+                "paddingLeft": "10px",
+                "paddingRight": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Form Responses"
+            },
+            "propConfig": {
+              "props.params.formId": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.id"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.questions": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.form.questions"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.theme": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.theme"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.value.id": {
+                "binding": {
+                  "config": {
+                    "expression": "null"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "value": {}
+              },
+              "path": "Forms/Form Responses"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.tabStyle.active.background": {
+            "binding": {
+              "config": {
+                "path": "view.custom.theme.formBackground"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginBottom": "10px",
+            "overflow": "auto"
+          },
+          "tabs": [
+            "Summary",
+            "Responses"
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Forms/Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

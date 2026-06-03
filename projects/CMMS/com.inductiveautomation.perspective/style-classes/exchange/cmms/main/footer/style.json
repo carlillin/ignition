@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-20)",
+      "color": "var(--neutral-60)",
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "15px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px",
+      "textAlign": "left"
+    }
+  }
+}

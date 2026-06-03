@@ -1,0 +1,406 @@
+{
+  "custom": {
+    "reason_list": [
+      {
+        "display_name": "Missing Reason",
+        "key": "down",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 1",
+        "key": "Down_Time_1",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 2",
+        "key": "Down_Time_2",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 3",
+        "key": "Down_Time_3",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 4",
+        "key": "Down_Time_4",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 8",
+        "key": "Down_Time_8",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 7",
+        "key": "Down_Time_7",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 6",
+        "key": "Down_Time_6",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 5",
+        "key": "Down_Time_5",
+        "link": "down"
+      },
+      {
+        "display_name": "Falta de Personal",
+        "key": "Falta_de_Personal",
+        "link": "down"
+      }
+    ]
+  },
+  "params": {
+    "header": "Downtime Reasons",
+    "icon": "arrow_circle_down",
+    "link": "down",
+    "production_state_list": [
+      {
+        "display_name": "Running Normally",
+        "key": "running",
+        "link": "running"
+      },
+      {
+        "display_name": "Detecting State",
+        "key": "detecting_state",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Not Monitored Ended",
+        "key": "not_monitored_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "No Production Ended",
+        "key": "no_production_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Break Ended",
+        "key": "break_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Meeting Ended",
+        "key": "meeting_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Changeover Ended",
+        "key": "changeover_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Maintenance Ended",
+        "key": "maintenance_ended",
+        "link": "detecting_state"
+      },
+      {
+        "display_name": "Slow and/or Small Stops",
+        "key": "running_slow",
+        "link": "running_slow"
+      },
+      {
+        "display_name": "Startup Rejects",
+        "key": "startup_rejects",
+        "link": "running_poor_quality"
+      },
+      {
+        "display_name": "Production Rejects",
+        "key": "production_rejects",
+        "link": "running_poor_quality"
+      },
+      {
+        "display_name": "Running Poor Quality",
+        "key": "running_poor_quality",
+        "link": "running_poor_quality"
+      },
+      {
+        "display_name": "Slow w/ Poor Quality",
+        "key": "running_poorly",
+        "link": "running_poorly"
+      },
+      {
+        "display_name": "Missing Reason",
+        "key": "down",
+        "link": "down"
+      },
+      {
+        "display_name": "Part Change",
+        "key": "part_change",
+        "link": "changeover"
+      },
+      {
+        "display_name": "Changeover",
+        "key": "changeover",
+        "link": "changeover"
+      },
+      {
+        "display_name": "General Maintenance",
+        "key": "maintenance",
+        "link": "maintenance"
+      },
+      {
+        "display_name": "Lunch",
+        "key": "lunch",
+        "link": "break"
+      },
+      {
+        "display_name": "Break",
+        "key": "break",
+        "link": "break"
+      },
+      {
+        "display_name": "Shift Handover",
+        "key": "shift_handover",
+        "link": "meeting"
+      },
+      {
+        "display_name": "Team Meeting",
+        "key": "meeting",
+        "link": "meeting"
+      },
+      {
+        "display_name": "Shift Ended Early",
+        "key": "shift_ended_early",
+        "link": "no_production"
+      },
+      {
+        "display_name": "Powered Off",
+        "key": "powered_off",
+        "link": "not_monitored"
+      },
+      {
+        "display_name": "Event Cleared",
+        "key": "event_cleared",
+        "link": "not_monitored"
+      },
+      {
+        "display_name": "Upgrading",
+        "key": "upgrading",
+        "link": "not_monitored"
+      },
+      {
+        "display_name": "No Shift Scheduled",
+        "key": "no_production",
+        "link": "no_production"
+      },
+      {
+        "display_name": "Optional Shift Scheduled",
+        "key": "optional_shift_scheduled",
+        "link": "no_production"
+      },
+      {
+        "display_name": "No State Enabled",
+        "key": "no_process_state_enabled",
+        "link": "no_production"
+      },
+      {
+        "display_name": "Not Monitored",
+        "key": "not_monitored",
+        "link": "not_monitored"
+      },
+      {
+        "display_name": "No Production Scheduled",
+        "key": "No_Production_Scheduled",
+        "link": "no_production"
+      },
+      {
+        "display_name": "Down Time 1",
+        "key": "Down_Time_1",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 2",
+        "key": "Down_Time_2",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 3",
+        "key": "Down_Time_3",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 4",
+        "key": "Down_Time_4",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 8",
+        "key": "Down_Time_8",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 7",
+        "key": "Down_Time_7",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 6",
+        "key": "Down_Time_6",
+        "link": "down"
+      },
+      {
+        "display_name": "Down Time 5",
+        "key": "Down_Time_5",
+        "link": "down"
+      },
+      {
+        "display_name": "Falta de Personal",
+        "key": "Falta_de_Personal",
+        "link": "down"
+      }
+    ]
+  },
+  "propConfig": {
+    "custom.reason_list": {
+      "binding": {
+        "config": {
+          "struct": {
+            "link": "{view.params.link}",
+            "list": "{view.params.production_state_list}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tarray \u003d []\n\tlink \u003d value[\u0027link\u0027]\n\tproduction_states \u003d value[\u0027list\u0027]\n\t\n\tfor item in production_states:\n\t\tif item[\u0027link\u0027]\u003d\u003dlink:\n\t\t\tarray.append(item)\n\treturn array",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.header": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.link": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.production_state_list": {
+      "binding": {
+        "config": {
+          "path": "session.custom.dimensions.production_state"
+        },
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 582
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.icon": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.icon"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.header"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Page/Embedded/Title"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.reason_list"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tarray \u003d []\n\tfor item in value:\n\t\tkey \u003d {\n\t\t\t    \"instanceStyle\": {\n\t\t\t      \"classes\": \"\"\n\t\t\t    },\n\t\t\t    \"instancePosition\": {},\n\t\t\t    \"display_name\": item[\u0027display_name\u0027],\n\t\t\t    \"key\": item[\u0027key\u0027]\n\t\t\t  }\n  \t\tarray.append(key)\n\t\t\n\treturn array",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "path": "Page/Embedded/command_button",
+              "style": {
+                "backgroundColor": "#D5D5D5"
+              },
+              "useDefaultViewWidth": false,
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "borderBottomLeftRadius": 10,
+        "borderBottomRightRadius": 10,
+        "borderStyle": "solid",
+        "borderTopLeftRadius": 10,
+        "borderTopRightRadius": 10,
+        "borderWidth": 1,
+        "margin": 20
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

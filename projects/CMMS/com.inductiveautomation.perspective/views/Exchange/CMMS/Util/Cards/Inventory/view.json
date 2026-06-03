@@ -1,0 +1,195 @@
+{
+  "custom": {},
+  "params": {
+    "active": 1,
+    "count": 0,
+    "id": 0,
+    "name": "Item Name",
+    "state": null
+  },
+  "propConfig": {
+    "params.active": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.count": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 56,
+      "width": 308
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.name"
+              },
+              "type": "property"
+            }
+          },
+          "props.textStyle.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.active"
+              },
+              "transforms": [
+                {
+                  "fallback": "exchange/cmms/card/text/active exchange/cmms/card/text/primary",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "exchange/cmms/card/text/inactive exchange/cmms/card/text/primary"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {}
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Count"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.state"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d None:\n\t\treturn 100\n\telif value \u003c\u003d 0:\n\t\treturn 0\n\telse:\n\t\treturn value",
+                  "type": "script"
+                },
+                {
+                  "fallback": "--neutral-30",
+                  "inputType": "range",
+                  "mappings": [
+                    {
+                      "input": {
+                        "max": 40,
+                        "min": 0
+                      },
+                      "output": "--qual-5"
+                    },
+                    {
+                      "input": {
+                        "max": 60,
+                        "min": 40
+                      },
+                      "output": "#FFAC47"
+                    },
+                    {
+                      "input": {
+                        "max": 100,
+                        "min": 60
+                      },
+                      "output": "--indicator"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "toString({view.params.count})"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/etc/inventory-badge"
+          },
+          "textStyle": {
+            "classes": "exchange/cmms/card/text/active exchange/cmms/card/text/primary"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "path": "material/settings",
+          "style": {
+            "alignSelf": "center",
+            "classes": "",
+            "height": "24px",
+            "width": "24px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tpayload \u003d {\u0027id\u0027: self.view.params.id}\n\tsystem.perspective.sendMessage(\u0027card-clicked\u0027, payload)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "exchange/cmms/container/root/card",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

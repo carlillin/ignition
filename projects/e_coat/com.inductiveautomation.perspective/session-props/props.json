@@ -1,0 +1,209 @@
+{
+  "custom": {
+    "device_ip_address": "192.168.1.106",
+    "dimensions": {}
+  },
+  "propConfig": {
+    "custom.channelData": {
+      "binding": {
+        "config": {
+          "path": "this.custom.channelsList"
+        },
+        "transforms": [
+          {
+            "code": "\treturn vorneAPI.channelData(\u0027192.168.1.106\u0027, \u0027shift\u0027,\u0027part_event_id\u0027)",
+            "type": "script"
+          },
+          {
+            "expression": "{value}[\u0027data\u0027]",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.channelsList": {
+      "binding": {
+        "config": {
+          "path": "this.custom.info"
+        },
+        "transforms": [
+          {
+            "code": "\treturn vorneAPI.channelsList(\u0027192.168.1.106\u0027)",
+            "type": "script"
+          },
+          {
+            "expression": "{value}[\u0027data\u0027]",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.dimensions.part_list": {
+      "binding": {
+        "config": {
+          "connectTimeout": 60000,
+          "enableCookies": true,
+          "enableValueCache": true,
+          "polling": {
+            "enabled": true,
+            "rate": "30"
+          },
+          "request": {
+            "auth": {
+              "type": "None",
+              "value": ""
+            },
+            "method": "GET",
+            "url": "\"http://\" + {this.custom.device_ip_address} + \"/api/v0/dimensions/part\""
+          },
+          "socketTimeout": 60000
+        },
+        "transforms": [
+          {
+            "expression": "{value}[\u0027data\u0027][\u0027values\u0027]",
+            "type": "expression"
+          },
+          {
+            "code": "\tarray \u003d []\n\tfor item in value:\n#\t\tkey \u003d   {\n#\t\t\t\t    \"display_name\": item[\u0027display_name\u0027],\n#\t\t\t\t    \"key\": item[1]\n#\t\t\t\t  }\n\t\tif item[\u0027key\u0027] \u003d\u003d \u0027null\u0027 or item[\u0027key\u0027] \u003d\u003d \u0027unknown\u0027:\n\t\t\tkey \u003d {}\n\t\telse:\n\t\t\tarray.append(item)\n\treturn array",
+            "type": "script"
+          }
+        ],
+        "type": "http"
+      }
+    },
+    "custom.dimensions.production_state": {
+      "binding": {
+        "config": {
+          "connectTimeout": 60000,
+          "enableCookies": true,
+          "enableValueCache": true,
+          "polling": {
+            "enabled": true,
+            "rate": "30"
+          },
+          "request": {
+            "auth": {
+              "type": "None",
+              "value": ""
+            },
+            "method": "GET",
+            "url": "\"http://\" + {this.custom.device_ip_address} + \"/api/v0/dimensions/process_state_reason\""
+          },
+          "socketTimeout": 60000
+        },
+        "transforms": [
+          {
+            "expression": "{value}[\u0027data\u0027][\u0027values\u0027]",
+            "type": "expression"
+          }
+        ],
+        "type": "http"
+      }
+    },
+    "custom.info": {
+      "binding": {
+        "config": {
+          "path": "this.props.locale"
+        },
+        "transforms": [
+          {
+            "code": "\treturn vorneAPI.tables(\u0027192.168.1.106\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.table": {
+      "binding": {
+        "config": {
+          "path": "this.custom.info"
+        },
+        "transforms": [
+          {
+            "code": "\treturn vorneAPI.tableData(\u0027192.168.1.106\u0027, \u0027production_metric\u0027)",
+            "type": "script"
+          },
+          {
+            "expression": "{value}[\u0027data\u0027]",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.tableRecords": {
+      "binding": {
+        "config": {
+          "path": "this.custom.table"
+        },
+        "transforms": [
+          {
+            "code": "\treturn vorneAPI.tableData(\u0027192.168.1.106\u0027, \u0027production_metric\u0027,\u0027part\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "props.auth": {
+      "access": "PRIVATE",
+      "persistent": false
+    },
+    "props.device.accelerometer": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.identifier": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.timezone": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.type": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.userAgent": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.gateway": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.geolocation.data": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.geolocation.permissionGranted": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.host": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.id": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.lastActivity": {
+      "access": "SYSTEM",
+      "persistent": false
+    }
+  },
+  "props": {
+    "address": "192.168.1.53",
+    "device": {},
+    "geolocation": {},
+    "locale": "en-US",
+    "securityLevels": [],
+    "theme": "light-cool",
+    "timeZoneId": "Etc/UTC"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--neutral-50)",
+      "padding": "2px"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "var(--neutral-30)",
+        "color": "var(--neutral-80)"
+      }
+    }
+  ]
+}

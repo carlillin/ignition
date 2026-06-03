@@ -1,0 +1,112 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 254,
+      "width": 369
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "10px"
+          },
+          "text": "Select Folder"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "165px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "id": null,
+            "selectFolder": false
+          },
+          "path": "Forms/Folders",
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginTop": "4px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tForms.Forms.changeFolder(self, self.parent.parent.getChild(\"EmbeddedView\").props.params.id)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/check"
+                }
+              },
+              "style": {
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              },
+              "text": "Select"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderRightStyle": "none",
+        "classes": "Forms/Popup/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

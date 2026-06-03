@@ -1,0 +1,98 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "show_chart",
+            "text": "Charts"
+          },
+          "path": "Page/Embedded/Title"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "props": {
+          "params": {
+            "data": [
+              {
+                "events": null,
+                "name": "Machine 1"
+              }
+            ],
+            "exampleData": true,
+            "modes": [
+              {
+                "color": "#FF0000",
+                "name": "down"
+              },
+              {
+                "color": "#00AC00",
+                "name": "running"
+              },
+              {
+                "color": "#FF8C00",
+                "name": "changeover"
+              },
+              {
+                "color": "#0000FF",
+                "name": "no_production"
+              },
+              {
+                "color": "#0000FF",
+                "name": "break"
+              }
+            ],
+            "range": {
+              "end": 1737800840000,
+              "start": 1737797062000
+            }
+          },
+          "path": "Exchange/DistributionTimeline/Main"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "lineHeight": "18px"
+    }
+  }
+}

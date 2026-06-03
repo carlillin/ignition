@@ -1,0 +1,6 @@
+{
+  "title": "CMMSv2",
+  "description": "Exchange CMMS resource.",
+  "enabled": true,
+  "inheritable": false
+}

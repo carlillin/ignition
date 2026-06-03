@@ -1,0 +1,156 @@
+{
+  "custom": {
+    "filters": {
+      "date": {
+        "end": null,
+        "start": null
+      },
+      "folder": {
+        "id": null,
+        "name": "Root",
+        "pathStr": "0:None:Root"
+      },
+      "retired": {
+        "end": null,
+        "show": false,
+        "start": null
+      },
+      "search": "",
+      "users": null
+    }
+  },
+  "propConfig": {
+    "custom.filters.dateWhere": {
+      "binding": {
+        "config": {
+          "struct": {
+            "end": "{this.custom.filters.date.end}",
+            "start": "{this.custom.filters.date.start}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\twhere \u003d \"1\u003d1\"\n\t\n\tif value[\"start\"] !\u003d None and value[\"end\"] !\u003d None:\n\t\tstart \u003d system.date.format(value[\"start\"], \"yyyy-MM-dd HH:mm:ss\")\n\t\tend \u003d system.date.format(value[\"end\"], \"yyyy-MM-dd HH:mm:ss\")\n\t\twhere \u003d \"f.created BETWEEN \u0027%s\u0027 AND \u0027%s\u0027\" % (start, end)\n\t\n\treturn where",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.filters.folderWhere": {
+      "binding": {
+        "config": {
+          "expression": "if(len({this.custom.filters.search}), \r\n\r\n\"f.name LIKE \u0027%\" + escapeSQL({this.custom.filters.search}) + \"%\u0027\",\r\n\r\n\"1\u003d1\")"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.filters.hasFilters": {
+      "binding": {
+        "config": {
+          "expression": "{this.custom.filters.searchWhere} !\u003d \"1\u003d1\" ||\r\n{this.custom.filters.folderWhere} !\u003d \"1\u003d1\" ||\r\n{this.custom.filters.usersWhere} !\u003d \"1\u003d1\" ||\r\n{this.custom.filters.dateWhere} !\u003d \"1\u003d1\" ||\r\n{this.custom.filters.retiredWhere} !\u003d \"f.retired IS NULL\""
+        },
+        "type": "expr"
+      }
+    },
+    "custom.filters.retiredWhere": {
+      "binding": {
+        "config": {
+          "struct": {
+            "end": "{this.custom.filters.retired.end}",
+            "show": "{this.custom.filters.retired.show}",
+            "start": "{this.custom.filters.retired.start}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\twhere \u003d \"f.retired IS NULL\"\n\t\n\tif value[\"show\"] and value[\"start\"] !\u003d None and value[\"end\"] !\u003d None:\n\t\tstart \u003d system.date.format(value[\"start\"], \"yyyy-MM-dd HH:mm:ss\")\n\t\tend \u003d system.date.format(value[\"end\"], \"yyyy-MM-dd HH:mm:ss\")\n\t\twhere \u003d \"f.retired IS NOT NULL AND f.retired BETWEEN \u0027%s\u0027 AND \u0027%s\u0027\" % (start, end)\n\telif value[\"show\"]:\n\t\twhere \u003d \"f.retired IS NOT NULL\"\n\t\n\treturn where",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.filters.searchWhere": {
+      "binding": {
+        "config": {
+          "expression": "if(len({this.custom.filters.search}), \r\n\r\n\"(f.name LIKE \u0027%\" + escapeSQL({this.custom.filters.search}) + \"%\u0027 OR \" +\r\n\"f.description LIKE \u0027%\" + escapeSQL({this.custom.filters.search}) + \"%\u0027)\",\r\n\r\n\"1\u003d1\")"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.filters.usersWhere": {
+      "binding": {
+        "config": {
+          "path": "this.custom.filters.users"
+        },
+        "transforms": [
+          {
+            "code": "\twhere \u003d \"1\u003d1\"\n\t\n\tif value !\u003d None and len(value):\n\t\twhere \u003d \"f.createdby IN (%s)\" % \",\".join([\"\u0027%s\u0027\" % val for val in value])\n\t\n\treturn where",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "props.auth": {
+      "access": "PRIVATE",
+      "persistent": false
+    },
+    "props.device.accelerometer": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.identifier": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.timezone": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.type": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.device.userAgent": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.gateway": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.geolocation.data": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.geolocation.permissionGranted": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.host": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.id": {
+      "access": "SYSTEM",
+      "persistent": false
+    },
+    "props.lastActivity": {
+      "access": "SYSTEM",
+      "persistent": false
+    }
+  },
+  "props": {
+    "address": "192.168.1.53",
+    "device": {},
+    "geolocation": {},
+    "locale": "en-US",
+    "securityLevels": [],
+    "theme": "light-cool",
+    "timeZoneId": "Etc/UTC"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 291,
+      "width": 1211
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "instances": [
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "Chemkleen 163",
+              "tank_liquid_color": "#D9D900",
+              "tank_name": "Stage 1"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "Chemkleen 163",
+              "tank_liquid_color": "#D9D900",
+              "tank_name": "Stage 2"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "City Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 3"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "City Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 4"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "Corrosol 0851M",
+              "tank_liquid_color": "#47FF47",
+              "tank_name": "Stage 5"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2785,
+              "tank_chemical": "Neutralizer 41",
+              "tank_liquid_color": "#FFE8CC",
+              "tank_name": "Stage 6"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "City Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 7"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "Chemkleen 163",
+              "tank_liquid_color": "#D9D900",
+              "tank_name": "Stage 8"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "City Water\n",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 9"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2385,
+              "tank_chemical": "RO Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 10"
+            },
+            {
+              "dumpeable": false,
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2238,
+              "tank_chemical": "Zircobond",
+              "tank_liquid_color": "#47FF47",
+              "tank_name": "Stage 11"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2483,
+              "tank_chemical": "RO Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 12"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2483,
+              "tank_chemical": "RO Water",
+              "tank_liquid_color": "",
+              "tank_name": "Stage 13"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 3138,
+              "tank_chemical": "Paint",
+              "tank_liquid_color": "#555555",
+              "tank_name": "Stage 14"
+            },
+            {
+              "dump_enabled": true,
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "quality_enabled": true,
+              "tank_capacity": 2483,
+              "tank_chemical": "Post Rinse 1",
+              "tank_liquid_color": "#AAAAAA",
+              "tank_name": "Stage 15"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2483,
+              "tank_chemical": "Post Rinse 2",
+              "tank_liquid_color": "#AAAAAA",
+              "tank_name": "Stage 16"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "tank_capacity": 2483,
+              "tank_chemical": "Post Rinse 3",
+              "tank_liquid_color": "#AAAAAA",
+              "tank_name": "Stage 17"
+            }
+          ],
+          "path": "ECoat_Tanks/embedded/tank_embedded",
+          "style": {
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

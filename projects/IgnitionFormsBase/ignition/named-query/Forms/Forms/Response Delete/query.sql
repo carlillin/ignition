@@ -1,0 +1,1 @@
+UPDATE forms_form_responses SET retired = CURRENT_TIMESTAMP, retiredby = :retiredBy WHERE id = :id AND submitted IS NULL

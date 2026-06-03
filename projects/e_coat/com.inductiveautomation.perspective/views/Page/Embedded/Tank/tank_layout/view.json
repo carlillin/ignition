@@ -1,0 +1,281 @@
+{
+  "custom": {},
+  "params": {
+    "tank_data": {
+      "$": [
+        "ds",
+        192,
+        1741473090942
+      ],
+      "$columns": [
+        {
+          "data": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "name": "index",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "Stage 1",
+            "Stage 2",
+            "Stage 3",
+            "Stage 4",
+            "Stage 5",
+            "Stage 6",
+            "Stage 7",
+            "Stage 8",
+            "Stage 9",
+            "Stage 10",
+            "Stage 11",
+            "Stage 12",
+            "Stage 13",
+            "ECOAT",
+            "1st Post",
+            "2nd Post",
+            "3rd Post",
+            "Oven 1",
+            "Oven 2",
+            "Oven 3",
+            "Oven 4",
+            "Oven 5",
+            "Oven 6",
+            "Oven 7",
+            "Oven 8",
+            "Oven 9",
+            "Oven 10",
+            "Oven 11",
+            "Cooldown 1",
+            "Cooldown 2",
+            "Cooldown 3",
+            "Cooldown 4",
+            "Cooldown 5",
+            "Cooldown 6"
+          ],
+          "name": "slot_name",
+          "type": "String"
+        },
+        {
+          "data": [
+            "FRAMES",
+            "FALUTAS",
+            "EMPTY",
+            "EMPTY",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Frames",
+            "Piezas",
+            "Piezas",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "name": "part",
+          "type": "String"
+        },
+        {
+          "data": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "name": "wash",
+          "type": "Boolean"
+        }
+      ]
+    }
+  },
+  "propConfig": {
+    "params.tank_data": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 603,
+      "width": 428
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tank_data"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tarray \u003d []\n\tPyData \u003d system.dataset.toPyDataSet(value)\n\tfor item in PyData:\n\t\tkey \u003d {\"index\": item[0], \"slot_name\":item[1], \"part\":item[2], \"wash\":item[3]}\n\t\tif item[0] \u003c 17:\n\t\t\tarray.append(key)\n\treturn array",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "flex-start",
+              "elementPosition": {
+                "basis": "225px"
+              },
+              "path": "Page/Embedded/Tank/tank_slot (v2)",
+              "style": {
+                "overflow": "hidden"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "meta": {
+              "name": "FlexRepeater_0"
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tank_data"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tarray \u003d []\n\tPyData \u003d system.dataset.toPyDataSet(value)\n\tfor item in PyData:\n\t\tkey \u003d {\"index\": item[0], \"slot_name\":item[1], \"part\":item[2], \"wash\":item[3]}\n\t\tif item[0] \u003e\u003d 17:\n\t\t\tarray.append(key)\n\t# Sort the array by the \u0027index\u0027 key\n\tsorted_data \u003d sorted(array, key\u003dlambda x: x[\u0027index\u0027], reverse\u003dTrue)\n\t# Sort the array by the \u0027index\u0027 key in ascending order\n#\tsorted_data \u003d sorted(data, key\u003dlambda x: x[\u0027index\u0027])\n\treturn sorted_data",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "flex-start",
+              "elementPosition": {
+                "basis": "225px"
+              },
+              "path": "Page/Embedded/Tank/oven_slot (v2)",
+              "style": {
+                "overflow": "hidden"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

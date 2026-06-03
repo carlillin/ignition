@@ -1,0 +1,619 @@
+{
+  "custom": {
+    "availability": {},
+    "equipment": {},
+    "refresh": {
+      "$": [
+        "ts",
+        192,
+        1699394566341
+      ],
+      "$ts": 1699394566340
+    },
+    "state": "Good"
+  },
+  "params": {
+    "refreshRate": 30,
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.availability": {
+      "binding": {
+        "config": {
+          "path": "view.custom.equipment"
+        },
+        "transforms": [
+          {
+            "code": "\tif bool(dict(value)):\n\t\tavailability \u003d dict(value.Metrics)\n\t\tfor key in availability.keys():\n\t\t\tif value[\u0027StartTime\u0027][key] !\u003d None:\n\t\t\t\tstartTime \u003d system.date.fromMillis(value[\u0027StartTime\u0027][key])\n\t\t\t\tavailability[key] +\u003d system.date.secondsBetween(startTime, system.date.now())\n\t\t\t\tbreak;\n\telse:\n\t\tavailability \u003d {}\n\t\n\treturn availability",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.equipment": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "0": "{view.params.tagPath}"
+          },
+          "tagPath": "{0}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else {}",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.refresh": {
+      "binding": {
+        "config": {
+          "expression": "now({view.params.refreshRate}*1000)"
+        },
+        "transforms": [
+          {
+            "code": "\tself.refreshBinding(\u0027custom.equipment\u0027)\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.state": {
+      "persistent": true
+    },
+    "params.refreshRate": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 600
+    },
+    "dropConfig": {
+      "udts": [
+        {
+          "action": "path",
+          "param": "tagPath",
+          "type": "CMMS/Equipment"
+        }
+      ]
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.equipment"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.get(\u0027Name\u0027, \u0027\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "minHeight": "20px",
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/equipment-udt/header exchange/cmms/equipment-udt/secondary"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "Status",
+                      "textStyle": {
+                        "classes": "exchange/cmms/equipment-udt/label",
+                        "paddingLeft": "8px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Dropdown"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.equipment"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value.get(\u0027Status\u0027, None)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "options": [
+                        {
+                          "label": "Idle",
+                          "value": "Idle"
+                        },
+                        {
+                          "label": "Running",
+                          "value": "Running"
+                        },
+                        {
+                          "label": "Maintenance",
+                          "value": "Maintenance"
+                        },
+                        {
+                          "label": "Downtime",
+                          "value": "Downtime"
+                        }
+                      ],
+                      "style": {
+                        "classes": "exchange/cmms/equipment-udt/value exchange/cmms/field/input"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\tself.parent.parent.getChild(\"Dropdown\").refreshBinding(\u0027props.value\u0027)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel",
+                          "tooltip": {
+                            "enabled": true,
+                            "location": "center-left",
+                            "sustain": 5000,
+                            "text": "Cancel Status Change"
+                          }
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "color": "#F55353",
+                          "path": "material/close",
+                          "style": {
+                            "alignSelf": "center",
+                            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                            "height": "28px",
+                            "marginRight": "6px",
+                            "width": "28px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\t# Variables\n\tpath \u003d self.view.params.tagPath\n\tstatus \u003d self.parent.parent.getChild(\"Dropdown\").props.value\n\t\n\t# Write New Status\n\texchange.cmms.tag.tag.setStatus(path, status)\n\t\n\t# Refresh Equipment\n\tself.view.refreshBinding(\u0027custom.equipment\u0027)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Confirm",
+                          "tooltip": {
+                            "enabled": true,
+                            "location": "center-left",
+                            "sustain": 5000,
+                            "text": "Confirm Status Change"
+                          }
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "color": "#46E385",
+                          "path": "material/check",
+                          "style": {
+                            "alignSelf": "center",
+                            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                            "height": "28px",
+                            "width": "28px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Confirm"
+                    },
+                    "position": {
+                      "display": false,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "../Dropdown.props.value"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tequipment \u003d dict(self.view.custom.equipment)\n\tif bool(equipment):\n\t\treturn value !\u003d equipment.get(\u0027Status\u0027)\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        },
+                        "persistent": true
+                      }
+                    },
+                    "props": {
+                      "justify": "flex-end",
+                      "style": {
+                        "paddingRight": "8px",
+                        "zIndex": 10
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Status"
+                },
+                "position": {
+                  "basis": "175px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "24px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "Available",
+                      "textStyle": {
+                        "classes": "exchange/cmms/equipment-udt/label",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.availability"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\tif bool(dict(value)):\n\t\tavailableTime \u003d value.Running + value.Maintenance + value.Idle\n\t\ttotalTime \u003d float(sum(value.values()))\n\t\treturn \u0027{0:.1%}\u0027.format(availableTime/totalTime) if totalTime else \u0027null\u0027\n\telse:\n\t\treturn \u0027null\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "exchange/cmms/equipment-udt/value",
+                        "minWidth": "100px",
+                        "user-select": "none"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Available"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "position": {
+              "basis": "68px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PieChart"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data[0].value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027Running\u0027, 0)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.data[1].value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027Maintenance\u0027, 0)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.data[2].value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027Downtime\u0027, 0)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.data[3].value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027Idle\u0027, 0)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "colors": [
+                    "#46E385",
+                    "#E69300",
+                    "#F55353",
+                    "#D8D8D8"
+                  ],
+                  "data": [
+                    {
+                      "label": "Running"
+                    },
+                    {
+                      "label": "Maintenance"
+                    },
+                    {
+                      "label": "Downtime"
+                    },
+                    {
+                      "label": "Idle"
+                    }
+                  ],
+                  "legend": {
+                    "position": "left"
+                  },
+                  "showLegend": false
+                },
+                "type": "ia.chart.pie"
+              }
+            ],
+            "meta": {
+              "name": "Display"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "marginTop": 12,
+                "padding": 6
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Content"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/equipment-udt/body"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "TotalTime"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.availability"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\thours \u003d int(sum(value.values())//3600)\n\treturn \u0027Total Time: {0} hr(s)\u0027.format(hours)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "18px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/equipment-udt/footer exchange/cmms/equipment-udt/secondary"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/equipment-udt/primary exchange/cmms/main/root"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

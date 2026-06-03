@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS excmms_vendor (
+	id INT NOT NULL AUTO_INCREMENT
+	, name TEXT
+	, active INT DEFAULT 1
+	, PRIMARY KEY (id)
+)

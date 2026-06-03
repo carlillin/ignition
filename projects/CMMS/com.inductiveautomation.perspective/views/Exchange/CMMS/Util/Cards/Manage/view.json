@@ -1,0 +1,117 @@
+{
+  "custom": {},
+  "params": {
+    "active": 1,
+    "id": 0,
+    "name": "Item Name"
+  },
+  "propConfig": {
+    "params.active": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 56,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.name"
+              },
+              "type": "property"
+            }
+          },
+          "props.textStyle.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.active"
+              },
+              "transforms": [
+                {
+                  "fallback": "exchange/cmms/card/text/active exchange/cmms/card/text/primary",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "exchange/cmms/card/text/inactive exchange/cmms/card/text/primary"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {}
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "path": "material/settings",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/root",
+            "height": "24px",
+            "width": "24px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tpayload \u003d {\u0027id\u0027: self.view.params.id}\n\tsystem.perspective.sendMessage(\u0027card-clicked\u0027, payload)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "exchange/cmms/card/primary",
+        "maxWidth": "450px",
+        "minWidth": "300px",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

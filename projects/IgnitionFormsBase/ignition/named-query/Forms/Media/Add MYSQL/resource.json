@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "b0adb6713f66e8844b36ae475562b1fa4408d6e9b2392e5cb530844af1114d07",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-07-19T17:37:25Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "mediaBytes",
+        "sqlType": 20
+      },
+      {
+        "type": "Parameter",
+        "identifier": "mediaName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "mediaSize",
+        "sqlType": 3
+      }
+    ]
+  }
+}

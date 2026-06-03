@@ -1,0 +1,145 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 573,
+      "width": 467
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tcount \u003d system.tag.readBlocking(\u0027[default]ECoat/count\u0027)[0].value\n\tnew_count \u003d count + 1\n\t\n\tsystem.tag.writeBlocking(\u0027[default]ECoat/count\u0027, new_count)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 0.0925,
+          "width": 0.5546,
+          "x": 0.167,
+          "y": 0.0872
+        },
+        "props": {
+          "text": "Move Conveyor"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "config": {
+                  "continuousRead": false,
+                  "enable": true
+                },
+                "context": {}
+              },
+              "scope": "C",
+              "type": "native/ndef"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_0"
+        },
+        "position": {
+          "height": 0.0925,
+          "width": 0.5546,
+          "x": 0.1863,
+          "y": 0.2216
+        },
+        "props": {
+          "text": "NFC Scan"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.2408,
+          "width": 0.758,
+          "x": 0.0878,
+          "y": 0.3456
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]NFC_Tag"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 0.0663,
+          "width": 0.758,
+          "x": 0.0878,
+          "y": 0.6597
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "session.custom.NFC_Scan_Data"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "height": 0.0663,
+          "width": 0.758,
+          "x": 0.0878,
+          "y": 0.7469
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "session.custom.NFC_Scan_Data"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,1486 @@
+{
+  "custom": {
+    "data": {
+      "form": {
+        "description": "",
+        "name": "",
+        "questions": [
+          {
+            "view": "Forms/Questions/section/editor",
+            "viewParams": {
+              "action": {
+                "action": "none",
+                "next_section": null
+              },
+              "description": "",
+              "error": "",
+              "id": null,
+              "index": {
+                "index": 0,
+                "question": -1,
+                "section": 0,
+                "sectionRepeat": 1,
+                "sectionSequence": 0
+              },
+              "name": "Section 1",
+              "selected": true,
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalSections": 1
+            }
+          },
+          {
+            "view": "Forms/Questions/question/editor",
+            "viewParams": {
+              "error": "",
+              "icon": "",
+              "id": null,
+              "index": {
+                "index": 1,
+                "question": 0,
+                "section": 0,
+                "sectionSequence": 0
+              },
+              "options": [
+                {
+                  "action": {
+                    "action": "none",
+                    "next_section": null
+                  },
+                  "command": "",
+                  "index": 0,
+                  "option": "Option 1",
+                  "other": false,
+                  "totalOptions": 1
+                }
+              ],
+              "question": "Question 1",
+              "required": false,
+              "selected": true,
+              "settings": {},
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalQuestions": 1,
+              "type": "radio"
+            }
+          }
+        ],
+        "revision": 1
+      },
+      "settings": {
+        "confirmationMessage": "Your response has been recorded",
+        "headerImage": {
+          "category": null,
+          "fileLocation": null,
+          "fileName": null,
+          "fileSize": null,
+          "type": "media"
+        },
+        "showProgressBar": false
+      },
+      "submitter": "admin",
+      "theme": {
+        "font": "Noto Sans",
+        "formBackground": "#eceff1",
+        "questionBackground": "#ffffff",
+        "questionBorder": "#dadce0",
+        "questionForeground": "#535c69",
+        "sectionBackground": "#ffffff",
+        "sectionBorder": "#dadce0",
+        "sectionForeground": "#535c69",
+        "sectionHighlightBackground": "#445d6f",
+        "sectionHighlightForeground": "#ffffff"
+      }
+    }
+  },
+  "events": {
+    "system": {
+      "onShutdown": {
+        "config": {
+          "script": "\tsystem.util.getGlobals().pop(\"sections-%s\" % self.page.props.pageId, None)"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "id": -1
+  },
+  "propConfig": {
+    "custom.data": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "id": "{view.params.id}"
+          },
+          "queryPath": "Forms/Forms/Get Form",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn Forms.Forms.getForm(self, value)",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.data.theme": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif origin \u003d\u003d \"BindingWriteback\":\n\t\tnewInstances \u003d []\n\t\tinstances \u003d self.getChild(\"root\").getChild(\"FlexContainer\").getChild(\"TabContainer\").getChild(\"FlexContainer\").getChild(\"FlexRepeater\").props.instances\n\t\tfor i in range(len(instances)):\n\t\t\trow \u003d Forms.Forms.copyDictionary(instances[i])\n\t\t\trow[\"viewParams\"][\"theme\"] \u003d self.view.custom.data.theme \n\t\t\tnewInstances.append(row)\n\t\tself.getChild(\"root\").getChild(\"FlexContainer\").getChild(\"TabContainer\").getChild(\"FlexContainer\").getChild(\"FlexRepeater\").props.instances \u003d newInstances"
+      }
+    },
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 868
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "dynamic_form",
+            "text": "New Form"
+          },
+          "path": "Forms/Title",
+          "style": {
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "5px"
+          },
+          "text": "Name"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Name"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.data.form.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Input Forms/Page/Margins"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Label_3"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "5px"
+          },
+          "text": "Revision"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Revision"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.data.form.revision"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "classes": "Forms/Page/Input Forms/Page/Margins"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Label_2"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item Forms/Page/Margins",
+            "marginTop": "10px"
+          },
+          "text": "Description"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Description"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.data.form.description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Input Forms/Page/Margins"
+          },
+          "wrap": "hard"
+        },
+        "type": "ia.input.text-area"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "custom": {
+                      "selected": {
+                        "index": 0,
+                        "question": 0,
+                        "section": 0
+                      }
+                    },
+                    "meta": {
+                      "name": "FlexRepeater"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "custom.selected": {
+                        "access": "PRIVATE"
+                      },
+                      "props.instances": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.data.form.questions"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "elementPosition": {
+                        "basis": "auto",
+                        "grow": 0,
+                        "shrink": 0
+                      },
+                      "elementStyle": {
+                        "marginBottom": "20px"
+                      },
+                      "path": "Forms/Questions/Row",
+                      "style": {
+                        "maxWidth": "768px"
+                      },
+                      "useDefaultViewHeight": false,
+                      "useDefaultViewWidth": false
+                    },
+                    "scripts": {
+                      "customMethods": [
+                        {
+                          "name": "makeSelection",
+                          "params": [
+                            "newInstances",
+                            "indexObj"
+                          ],
+                          "script": "\tself.custom.selected \u003d indexObj\n\tfor row in newInstances:\n\t\tif row[\"view\"] \u003d\u003d \"Forms/Questions/section/editor\":\n\t\t\trow[\"viewParams\"][\"selected\"] \u003d row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d indexObj[\"section\"]\n\t\telif row[\"view\"] \u003d\u003d \"Forms/Questions/question/editor\":\n\t\t\trow[\"viewParams\"][\"selected\"] \u003d row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d indexObj[\"section\"] and row[\"viewParams\"][\"index\"][\"question\"] \u003d\u003d indexObj[\"question\"]\n\tself.props.instances \u003d newInstances"
+                        }
+                      ],
+                      "extensionFunctions": null,
+                      "messageHandlers": [
+                        {
+                          "messageType": "addQuestion",
+                          "pageScope": true,
+                          "script": "\ttype \u003d payload[\"type\"]\n\tsection \u003d self.custom.selected.section\n\tquestion \u003d self.custom.selected.question + 1\n\tindexObj \u003d {\n\t\t\"section\": section,\n\t\t\"question\": question,\n\t\t\"index\": self.custom.selected.index + 1\n\t}\n\t\n\ttotalQuestions \u003d 1\n\tnewInstances \u003d []\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d Forms.Forms.copyDictionary(self.props.instances[i])\n\t\tif row[\"view\"] \u003d\u003d \"Forms/Questions/question/editor\" and row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d section:\n\t\t\tif row[\"viewParams\"][\"index\"][\"question\"] \u003e\u003d question:\n\t\t\t\trow[\"viewParams\"][\"index\"][\"question\"] +\u003d 1\n\t\t\t\n\t\t\trow[\"viewParams\"][\"totalQuestions\"] +\u003d 1\n\t\t\ttotalQuestions \u003d row[\"viewParams\"][\"totalQuestions\"]\n\t\tnewInstances.append(row)\n\t\n\tparams \u003d {\n\t\t\"index\": indexObj,\n\t\t\"totalQuestions\": totalQuestions,\n\t\t\"question\": \"Question %d\" % (totalQuestions),\n\t\t\"icon\": \"\",\n\t\t\"required\": False,\n\t\t\"selected\": False,\n\t\t\"theme\": self.view.custom.data.theme,\n\t\t\"type\": type\n\t}\n\tparams.update(Forms.Forms.getQuestionType(type).DEFAULT_PARAMETERS)\n\tnewInstances.append({\n\t\t\"view\": \"Forms/Questions/question/editor\",\n\t\t\"viewParams\": params\n\t})\n\t\n\tnewInstances.sort(key\u003dlambda row:(row[\"viewParams\"][\"index\"][\"section\"], row[\"viewParams\"][\"index\"][\"question\"]))\n\t\t\n\tfor i in range(len(newInstances)):\n\t\tnewInstances[i][\"viewParams\"][\"index\"][\"index\"] \u003d i\n\t\t\n\tself.makeSelection(newInstances, indexObj)",
+                          "sessionScope": false,
+                          "viewScope": false
+                        },
+                        {
+                          "messageType": "selectionHandler",
+                          "pageScope": true,
+                          "script": "\tindexObj \u003d payload[\"index\"]\n\tself.custom.selected \u003d indexObj",
+                          "sessionScope": false,
+                          "viewScope": false
+                        },
+                        {
+                          "messageType": "moveHandler",
+                          "pageScope": true,
+                          "script": "\tindexObj \u003d payload[\"index\"]\n\tdirection \u003d payload[\"direction\"]\n\t\n\tif indexObj[\"question\"] \u003d\u003d -1:\n\t\t# Move a section up or down\n\t\tkey \u003d \"section\"\n\telse:\n\t\t# Move a question up or down\n\t\tkey \u003d \"question\"\n\t\n\tkeyValue \u003d indexObj[key]\n\tif direction \u003d\u003d \"up\":\n\t\tnewKeyValue \u003d keyValue - 1\n\telse:\t\n\t\tnewKeyValue \u003d keyValue + 1\n\t\n\tnewInstances \u003d []\t\t\t\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d Forms.Forms.copyDictionary(self.props.instances[i])\n\t\tif key \u003d\u003d \"section\" or row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d indexObj[\"section\"]:\n\t\t\tif row[\"viewParams\"][\"index\"][key] \u003d\u003d keyValue:\n\t\t\t\trow[\"viewParams\"][\"index\"][key] \u003d newKeyValue\n\t\t\telif row[\"viewParams\"][\"index\"][key] \u003d\u003d newKeyValue:\n\t\t\t\trow[\"viewParams\"][\"index\"][key] \u003d keyValue\n\t\tnewInstances.append(row)\n\tnewInstances.sort(key\u003dlambda row:(row[\"viewParams\"][\"index\"][\"section\"], row[\"viewParams\"][\"index\"][\"question\"]))\n\t\n\tnewIndexObj \u003d {\n\t\t\"section\": 0,\n\t\t\"question\": -1,\n\t\t\"index\": 0\n\t}\n\tfor i in range(len(newInstances)):\n\t\tnewInstances[i][\"viewParams\"][\"index\"][\"index\"] \u003d i\n\t\tif key \u003d\u003d \"section\" and newInstances[i][\"viewParams\"][\"index\"][\"section\"] \u003d\u003d newKeyValue:\n\t\t\tnewIndexObj \u003d {\n\t\t\t\t\"section\": newKeyValue,\n\t\t\t\t\"question\": -1,\n\t\t\t\t\"index\": i\n\t\t\t}\n\t\telif key \u003d\u003d \"question\" and newInstances[i][\"viewParams\"][\"index\"][\"section\"] \u003d\u003d indexObj[\"section\"] and newInstances[i][\"viewParams\"][\"index\"][\"question\"] \u003d\u003d newKeyValue:\n\t\t\tnewIndexObj \u003d {\n\t\t\t\t\"section\": indexObj[\"section\"],\n\t\t\t\t\"question\": newKeyValue,\n\t\t\t\t\"index\": i\n\t\t\t}\n\t\t\n\tself.makeSelection(newInstances, newIndexObj)",
+                          "sessionScope": false,
+                          "viewScope": false
+                        },
+                        {
+                          "messageType": "deleteHandler",
+                          "pageScope": true,
+                          "script": "\tindexObj \u003d payload[\"index\"]\n\t\n\tif indexObj[\"question\"] \u003d\u003d -1:\n\t\t# Remove a section\n\t\tkey \u003d \"section\"\n\telse:\n\t\t# Remove a question\n\t\tkey \u003d \"question\"\n\t\t\n\tnewInstances \u003d []\t\n\ttotalSections \u003d 1\t\t\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d Forms.Forms.copyDictionary(self.props.instances[i])\n\t\tif key \u003d\u003d \"section\" and row[\"viewParams\"][\"index\"][\"section\"] !\u003d indexObj[\"section\"]:\n\t\t\tif row[\"viewParams\"][\"index\"][\"section\"] \u003e indexObj[\"section\"]:\n\t\t\t\trow[\"viewParams\"][\"index\"][\"section\"] -\u003d 1\n\t\t\tif \"totalSections\" in row[\"viewParams\"]:\n\t\t\t\trow[\"viewParams\"][\"totalSections\"] -\u003d 1\n\t\t\t\ttotalSections \u003d row[\"viewParams\"][\"totalSections\"]\n\t\t\tnewInstances.append(row)\n\t\telif key \u003d\u003d \"question\" and (row[\"viewParams\"][\"index\"][\"question\"] \u003d\u003d -1 or row[\"viewParams\"][\"index\"][\"section\"] !\u003d indexObj[\"section\"] or (row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d indexObj[\"section\"] and row[\"viewParams\"][\"index\"][\"question\"] !\u003d indexObj[\"question\"])):\n\t\t\tif row[\"viewParams\"][\"index\"][\"question\"] \u003e indexObj[\"question\"]:\n\t\t\t\trow[\"viewParams\"][\"index\"][\"question\"] -\u003d 1\n\t\t\tnewInstances.append(row)\n\t\t\n\tnewInstances.sort(key\u003dlambda row:(row[\"viewParams\"][\"index\"][\"section\"], row[\"viewParams\"][\"index\"][\"question\"]))\n\t\n\tfor i in range(len(newInstances)):\n\t\tnewInstances[i][\"viewParams\"][\"index\"][\"index\"] \u003d i\n\t\t\n\tsystem.util.getGlobals()[\"sections-%s\" % self.page.props.pageId] \u003d totalSections\n\tsystem.perspective.sendMessage(messageType\u003d\"sectionModified\")\n\t\t\n\tself.makeSelection(newInstances, {\n\t\t\"section\": 0,\n\t\t\"question\": -1,\n\t\t\"index\": 0\n\t})",
+                          "sessionScope": false,
+                          "viewScope": false
+                        },
+                        {
+                          "messageType": "addSection",
+                          "pageScope": true,
+                          "script": "\tsection \u003d self.custom.selected.section + 1\n\tindex \u003d self.custom.selected.index + 1\n\t\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d self.props.instances[i]\n\t\tif row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d self.custom.selected.section:\n\t\t\tindex \u003d i + 1\n\t\n\tindexObj \u003d {\n\t\t\"section\": section,\n\t\t\"question\": -1,\n\t\t\"index\": index,\n\t\t\"sectionRepeat\": 1,\n\t\t\"sectionSequence\": 0,\n\t}\n\t\n\ttotalSections \u003d 1\n\tnewInstances \u003d []\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d Forms.Forms.copyDictionary(self.props.instances[i])\n\t\tif row[\"viewParams\"][\"index\"][\"section\"] \u003e\u003d section:\n\t\t\trow[\"viewParams\"][\"index\"][\"section\"] +\u003d 1\n\t\tif \"totalSections\" in row[\"viewParams\"]:\n\t\t\trow[\"viewParams\"][\"totalSections\"] +\u003d 1\n\t\t\ttotalSections \u003d row[\"viewParams\"][\"totalSections\"]\n\t\tnewInstances.append(row)\n\t\n\tnewInstances.append({\n\t\t\"view\":\"Forms/Questions/section/editor\",\n\t\t\"viewParams\": {\n\t\t\t\"index\": indexObj,\n\t\t\t\"totalSections\": totalSections,\n\t\t\t\"name\": \"Section %d\" % totalSections,\n\t\t\t\"description\": \"\",\n\t\t\t\"action\": {\n\t\t\t\t\"action\": \"none\",\n\t\t\t\t\"next_section\": None\n\t\t\t},\n\t\t\t\"selected\": True,\n\t\t\t\"theme\": self.view.custom.data.theme\n\t\t} \n\t})\n\t\n\tnewInstances.sort(key\u003dlambda row:(row[\"viewParams\"][\"index\"][\"section\"], row[\"viewParams\"][\"index\"][\"question\"]))\n\t\t\n\tfor i in range(len(newInstances)):\n\t\tnewInstances[i][\"viewParams\"][\"index\"][\"index\"] \u003d i\n\t\t\n\tsystem.util.getGlobals()[\"sections-%s\" % self.page.props.pageId] \u003d totalSections\n\tsystem.perspective.sendMessage(messageType\u003d\"sectionModified\")\n\t\t\n\tself.makeSelection(newInstances, indexObj)",
+                          "sessionScope": false,
+                          "viewScope": false
+                        },
+                        {
+                          "messageType": "duplicateQuestion",
+                          "pageScope": true,
+                          "script": "\tquestionObj \u003d payload[\"question\"]\n\tsection \u003d self.custom.selected.section\n\tquestion \u003d self.custom.selected.question + 1\n\tindexObj \u003d {\n\t\t\"section\": section,\n\t\t\"question\": question,\n\t\t\"index\": self.custom.selected.index + 1\n\t}\n\t\n\ttotalQuestions \u003d 1\n\tnewInstances \u003d []\n\tfor i in range(len(self.props.instances)):\n\t\trow \u003d Forms.Forms.copyDictionary(self.props.instances[i])\n\t\tif row[\"view\"] \u003d\u003d \"Forms/Questions/question/editor\" and row[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d section:\n\t\t\tif row[\"viewParams\"][\"index\"][\"question\"] \u003e\u003d question:\n\t\t\t\trow[\"viewParams\"][\"index\"][\"question\"] +\u003d 1\n\t\t\t\n\t\t\trow[\"viewParams\"][\"totalQuestions\"] +\u003d 1\n\t\t\ttotalQuestions \u003d row[\"viewParams\"][\"totalQuestions\"]\n\t\tnewInstances.append(row)\n\t\n\tparams \u003d {\n\t\t\"index\": indexObj,\n\t\t\"totalQuestions\": totalQuestions,\n\t\t\"question\": questionObj[\"question\"],\n\t\t\"required\": questionObj[\"required\"],\n\t\t\"selected\": False,\n\t\t\"theme\": self.view.custom.data.theme,\n\t\t\"type\": questionObj[\"type\"],\n\t\t\"options\": questionObj[\"options\"],\n\t\t\"settings\": questionObj[\"settings\"]\n\t}\n\tnewInstances.append({\n\t\t\"view\": \"Forms/Questions/question/editor\",\n\t\t\"viewParams\": params\n\t})\n\t\n\tnewInstances.sort(key\u003dlambda row:(row[\"viewParams\"][\"index\"][\"section\"], row[\"viewParams\"][\"index\"][\"question\"]))\n\t\t\n\tfor i in range(len(newInstances)):\n\t\tnewInstances[i][\"viewParams\"][\"index\"][\"index\"] \u003d i\n\t\t\n\tself.makeSelection(newInstances, indexObj)",
+                          "sessionScope": false,
+                          "viewScope": false
+                        }
+                      ]
+                    },
+                    "type": "ia.display.flex-repeater"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "events": {
+                              "dom": {
+                                "onClick": {
+                                  "config": {
+                                    "script": "\tsystem.perspective.sendMessage(messageType\u003d\"addSection\")"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "Icon_0",
+                              "tooltip": {
+                                "enabled": true,
+                                "text": "Add Section"
+                              }
+                            },
+                            "position": {
+                              "basis": "24px",
+                              "shrink": 0
+                            },
+                            "props": {
+                              "path": "material/view_stream",
+                              "style": {
+                                "classes": "Forms/Page/Icon_Action",
+                                "marginBottom": "5px"
+                              }
+                            },
+                            "type": "ia.display.icon"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexRepeater"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "props.instances": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "now(0)"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\treturn Forms.Forms.getQuestionTypes()",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "direction": "column",
+                              "elementPosition": {
+                                "basis": 24,
+                                "grow": 0,
+                                "shrink": 0
+                              },
+                              "elementStyle": {
+                                "marginBottom": "5px"
+                              },
+                              "path": "Forms/Questions/Add",
+                              "useDefaultViewHeight": false,
+                              "useDefaultViewWidth": false
+                            },
+                            "type": "ia.display.flex-repeater"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer_2"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.style.marginTop": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({page.props.dimensions.primaryView.scrollTop} \u003e 288,\r\n\t{page.props.dimensions.primaryView.scrollTop} - 288 + 50,\r\n\t40\r\n) + \"px\""
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "backgroundColor": "#FFFFFF",
+                            "borderBottomLeftRadius": "8px",
+                            "borderBottomRightRadius": "8px",
+                            "borderColor": "#dadce0",
+                            "borderStyle": "solid",
+                            "borderTopLeftRadius": "8px",
+                            "borderTopRightRadius": "8px",
+                            "borderWidth": "1px",
+                            "marginBottom": "10px",
+                            "paddingBottom": "5px",
+                            "paddingTop": "10px"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "46px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "props": {
+                  "justify": "center",
+                  "style": {
+                    "padding": "20px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "custom": {
+                      "selected": {
+                        "index": 0,
+                        "question": 0,
+                        "section": 0
+                      }
+                    },
+                    "meta": {
+                      "name": "FlexRepeater"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.instances": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "formDescription": "{...../Description.props.text}",
+                              "formName": "{...../Name.props.text}",
+                              "headerImage": "{view.custom.data.settings.headerImage}",
+                              "questions": "{.../FlexContainer/FlexRepeater.props.instances}",
+                              "theme": "{view.custom.data.theme}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn Forms.Forms.getFormViewer(self, value, True)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "elementPosition": {
+                        "basis": "auto",
+                        "grow": 0,
+                        "shrink": 0
+                      },
+                      "elementStyle": {
+                        "marginBottom": "10px"
+                      },
+                      "path": "Forms/Questions/Row",
+                      "style": {
+                        "maxWidth": "768px"
+                      },
+                      "useDefaultViewHeight": false,
+                      "useDefaultViewWidth": false
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "tabIndex": 3
+                },
+                "props": {
+                  "justify": "center",
+                  "style": {
+                    "padding": "20px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item"
+                      },
+                      "text": "Show Progress Bar"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Show Progress Bar"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.selected": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.settings.showProgressBar"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "type": "ia.input.toggle-switch"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_2"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Confirmation Message"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Confirmation Message"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.settings.confirmationMessage"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Input"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_3"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Header Image"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onFileReceived": {
+                          "config": {
+                            "script": "\tmedia \u003d Forms.Forms.addTemporaryMedia(event.file.name, event.file.size, event.file.getBytes())\n\tself.view.custom.data.settings.headerImage \u003d media"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "FileUpload"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.data.settings.headerImage.fileLocation} \u003d null"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "maxUploads": 1,
+                      "supportedFileTypes": [
+                        "png",
+                        "jpg",
+                        "jpeg",
+                        "gif"
+                      ]
+                    },
+                    "type": "ia.input.fileupload"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_3"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "{view.custom.data.settings.headerImage.fileName} + \" (\" + \r\n\t\r\n\tnumberFormat(\r\n\t\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024*1024*1024, {view.custom.data.settings.headerImage.fileSize} / (1024*1024*1024*1024),\r\n\t\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024*1024, {view.custom.data.settings.headerImage.fileSize} / (1024*1024*1024),\r\n\t\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024, {view.custom.data.settings.headerImage.fileSize} / (1024*1024),\r\n\t\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024, {view.custom.data.settings.headerImage.fileSize} / 1024,\r\n\t\t{view.custom.data.settings.headerImage.fileSize})))),\r\n\t\"#,##0.##\")  + \r\n\t\r\n\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024*1024*1024, \"TB\",\r\n\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024*1024, \"GB\",\r\n\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024*1024, \"MB\",\r\n\tif({view.custom.data.settings.headerImage.fileSize} \u003e\u003d 1024, \"KB\",\r\n\t\"B\")))) + \r\n\t\r\n\")\""
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "Forms/Page/Link"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\tclearObj \u003d Forms.Forms.clearTemporaryMedia(self.view.custom.data.settings.headerImage)\n\tself.view.custom.data.settings.headerImage \u003d clearObj"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon"
+                        },
+                        "position": {
+                          "basis": "24px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "path": "material/clear",
+                          "style": {
+                            "classes": "Forms/Page/Icon_Action",
+                            "marginLeft": "5px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.data.settings.headerImage.fileLocation} !\u003d null"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "tabIndex": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "padding": "20px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item"
+                      },
+                      "text": "Font"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Dropdown"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.font"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "options": [
+                        {
+                          "label": "Noto Sans",
+                          "value": "Noto Sans"
+                        },
+                        {
+                          "label": "Arial",
+                          "value": "Arial"
+                        },
+                        {
+                          "label": "Helvetica",
+                          "value": "Helvetica"
+                        },
+                        {
+                          "label": "Verdana",
+                          "value": "Verdana"
+                        },
+                        {
+                          "label": "Merriweather",
+                          "value": "Merriweather"
+                        },
+                        {
+                          "label": "Roboto",
+                          "value": "Roboto"
+                        },
+                        {
+                          "label": "Serif",
+                          "value": "serif"
+                        },
+                        {
+                          "label": "Sans-Serif",
+                          "value": "sans-serif"
+                        },
+                        {
+                          "label": "Monospace",
+                          "value": "monospace"
+                        }
+                      ],
+                      "style": {
+                        "classes": "Forms/Page/Input",
+                        "minWidth": "150px"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_2"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Form Background"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.formBackground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_3"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Section Background"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_0"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.sectionBackground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_4"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Section Foreground"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_1"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.sectionForeground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_8"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Section Border"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_5"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.sectionBorder"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_9"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Section Highlight Background"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_6"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.sectionHighlightBackground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_10"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Section Highlight Foreground"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_7"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.sectionHighlightForeground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_5"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Question Background"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_2"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.questionBackground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_6"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Question Foreground"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_3"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.questionForeground"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_7"
+                    },
+                    "position": {
+                      "basis": "16px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Forms/Page/Item",
+                        "marginTop": "10px"
+                      },
+                      "text": "Question Border"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "EmbeddedView_4"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.data.theme.questionBorder"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Forms/Pickers/Color Select"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_2"
+                },
+                "position": {
+                  "tabIndex": 2
+                },
+                "props": {
+                  "alignContent": "flex-start",
+                  "alignItems": "flex-start",
+                  "direction": "column",
+                  "style": {
+                    "padding": "20px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "TabContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.contentStyle.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.theme.formBackground"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "menuType": "modern",
+              "style": {
+                "marginTop": "10px"
+              },
+              "tabStyle": {
+                "active": {
+                  "backgroundColor": "transparent",
+                  "classes": "Forms/Page/Item",
+                  "marginLeft": "0px"
+                },
+                "inactive": {
+                  "backgroundColor": "transparent",
+                  "classes": "Forms/Page/Item",
+                  "fontWeight": "normal",
+                  "marginLeft": "0px"
+                }
+              },
+              "tabs": [
+                "Questions",
+                "Settings",
+                "Theme",
+                "Preview"
+              ]
+            },
+            "type": "ia.container.tab"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tid \u003d self.view.params.id\n\tname \u003d self.parent.parent.getChild(\"Name\").props.text\n\trevision \u003d self.parent.parent.getChild(\"Revision\").props.text\n\tdescription \u003d self.parent.parent.getChild(\"Description\").props.text\n\tquestions \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"TabContainer\").getChild(\"FlexContainer\").getChild(\"FlexRepeater\").props.instances\n\tsettings \u003d self.view.custom.data.settings\n\ttheme \u003d self.view.custom.data.theme\n\tForms.Forms.addForm(self, id, name, revision, description, questions, settings, theme)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/add"
+                }
+              },
+              "style": {
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              },
+              "text": "Add"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tForms.Forms.clearTemporaryMedia(self.view.custom.data.settings.headerImage)\n\t\t\n\tfor row in self.parent.parent.getChild(\"FlexContainer\").getChild(\"TabContainer\").getChild(\"FlexContainer\").getChild(\"FlexRepeater\").props.instances:\n\t\tif \"settings\" in row[\"viewParams\"]:\n\t\t\tfor settingKey in row[\"viewParams\"][\"settings\"]:\n\t\t\t\tsetting \u003d row[\"viewParams\"][\"settings\"][settingKey]\n\t\t\t\tif Forms.Forms.isDict(setting) and setting[\"type\"] \u003d\u003d \"media\":\n\t\t\t\t\tForms.Forms.clearTemporaryMedia(setting)\n\t\t\t\n\tForms.Forms.navigateHome()"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/close"
+                }
+              },
+              "style": {
+                "marginLeft": "5px",
+                "paddingLeft": "10px",
+                "paddingRight": "5px"
+              },
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Margins",
+            "marginBottom": "10px",
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Forms/Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

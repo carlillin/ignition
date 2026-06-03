@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "cursor": "pointer",
+      "fill": "var(--radio--unselected)"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "fill": "#212730"
+      }
+    }
+  ]
+}

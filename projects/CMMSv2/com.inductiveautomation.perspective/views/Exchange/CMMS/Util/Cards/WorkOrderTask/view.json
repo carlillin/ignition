@@ -1,0 +1,268 @@
+{
+  "custom": {},
+  "params": {
+    "equipment": "Equipment",
+    "id": 0,
+    "name": "Work Order",
+    "owner": "cfuta",
+    "status": "issued",
+    "timestamp": ""
+  },
+  "propConfig": {
+    "params.equipment": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.owner": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.status": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.timestamp": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 56,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Name"
+            },
+            "position": {
+              "basis": "55%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.alignVertical": {
+                "persistent": true
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.name"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignVertical": "bottom",
+              "textStyle": {
+                "classes": "exchange/cmms/card/text/active exchange/cmms/card/text/primary"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Equipment"
+            },
+            "position": {
+              "basis": "45%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.equipment"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignVertical": "top",
+              "style": {
+                "borderTopColor": "#767676",
+                "borderTopStyle": "solid",
+                "borderTopWidth": "1px"
+              },
+              "textStyle": {
+                "classes": "exchange/cmms/card/text/active exchange/cmms/card/text/neutral exchange/cmms/card/text/secondary",
+                "fontStyle": "italic"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "NameAndEquipment"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "paddingRight": "4px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Owner"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.owner"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "position": "sticky  ",
+                "right": "0px",
+                "top": "35%"
+              },
+              "textStyle": {
+                "classes": "exchange/cmms/card/text/active exchange/cmms/card/text/neutral exchange/cmms/card/text/secondary",
+                "fontStyle": "italic",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Owner"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden",
+            "padding": "2px",
+            "position": "relative"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Status"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.status"
+              },
+              "transforms": [
+                {
+                  "fallback": "#D8D8D8",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "complete",
+                      "output": "#0C7BB3"
+                    },
+                    {
+                      "input": "on-hold",
+                      "output": "#FFCA8A"
+                    },
+                    {
+                      "input": "in-progress",
+                      "output": "#46E385"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            },
+            "persistent": true
+          }
+        },
+        "props": {
+          "color": "#D8D8D8",
+          "path": "material/fiber_manual_record",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/root",
+            "height": "24px",
+            "marginLeft": "6px",
+            "marginRight": "6px",
+            "width": "24px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "path": "material/settings",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/root",
+            "height": "24px",
+            "width": "24px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tpayload \u003d {\u0027id\u0027: self.view.params.id}\n\tsystem.perspective.sendMessage(\u0027card-clicked\u0027, payload)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "exchange/cmms/card/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

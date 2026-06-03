@@ -1,0 +1,824 @@
+{
+  "custom": {
+    "data": {
+      "form": {
+        "description": "",
+        "name": "",
+        "questions": [
+          {
+            "view": "Forms/Questions/section/editor",
+            "viewParams": {
+              "action": {
+                "action": "none",
+                "next_section": null
+              },
+              "description": "",
+              "error": "",
+              "id": null,
+              "index": {
+                "index": 0,
+                "question": -1,
+                "section": 0,
+                "sectionRepeat": 1,
+                "sectionSequence": 0
+              },
+              "name": "Section 1",
+              "selected": true,
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalSections": 1
+            }
+          },
+          {
+            "view": "Forms/Questions/question/editor",
+            "viewParams": {
+              "error": "",
+              "icon": "",
+              "id": null,
+              "index": {
+                "index": 1,
+                "question": 0,
+                "section": 0,
+                "sectionSequence": 0
+              },
+              "options": [
+                {
+                  "action": {
+                    "action": "none",
+                    "next_section": null
+                  },
+                  "command": "",
+                  "index": 0,
+                  "option": "Option 1",
+                  "other": false,
+                  "totalOptions": 1
+                }
+              ],
+              "question": "Question 1",
+              "required": false,
+              "selected": true,
+              "settings": {},
+              "theme": {
+                "font": "Noto Sans",
+                "formBackground": "#eceff1",
+                "questionBackground": "#ffffff",
+                "questionBorder": "#dadce0",
+                "questionForeground": "#535c69",
+                "sectionBackground": "#ffffff",
+                "sectionBorder": "#dadce0",
+                "sectionForeground": "#535c69",
+                "sectionHighlightBackground": "#445d6f",
+                "sectionHighlightForeground": "#ffffff"
+              },
+              "totalQuestions": 1,
+              "type": "radio"
+            }
+          }
+        ],
+        "revision": 1
+      },
+      "settings": {
+        "confirmationMessage": "Your response has been recorded",
+        "headerImage": {
+          "category": null,
+          "fileLocation": null,
+          "fileName": null,
+          "fileSize": null,
+          "type": "media"
+        },
+        "showProgressBar": false
+      },
+      "submitter": "carlillin",
+      "theme": {
+        "font": "Noto Sans",
+        "formBackground": "#eceff1",
+        "questionBackground": "#ffffff",
+        "questionBorder": "#dadce0",
+        "questionForeground": "#535c69",
+        "sectionBackground": "#ffffff",
+        "sectionBorder": "#dadce0",
+        "sectionForeground": "#535c69",
+        "sectionHighlightBackground": "#445d6f",
+        "sectionHighlightForeground": "#ffffff"
+      }
+    },
+    "formQuestions": [
+      {
+        "view": "Forms/Questions/Title",
+        "viewParams": {
+          "description": "",
+          "index": {
+            "index": 0
+          },
+          "name": "",
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "value": null
+        }
+      },
+      {
+        "view": "Forms/Questions/Submitter",
+        "viewParams": {
+          "error": "",
+          "index": {
+            "index": 1
+          },
+          "name": "carlillin",
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "value": null
+        }
+      },
+      {
+        "view": "Forms/Questions/Required",
+        "viewParams": {
+          "index": {
+            "index": 2
+          },
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "value": null
+        }
+      },
+      {
+        "view": "Forms/Questions/section/viewer",
+        "viewParams": {
+          "action": {
+            "action": "none",
+            "next_section": null
+          },
+          "description": "",
+          "error": "",
+          "id": null,
+          "index": {
+            "index": 3,
+            "question": -1,
+            "section": 0,
+            "sectionRepeat": 1,
+            "sectionSequence": 0
+          },
+          "name": "Section 1",
+          "selected": true,
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "totalSections": 1,
+          "value": null
+        }
+      },
+      {
+        "view": "Forms/Questions/question/viewer",
+        "viewParams": {
+          "error": "",
+          "icon": "",
+          "id": null,
+          "index": {
+            "index": 4,
+            "question": 0,
+            "section": 0,
+            "sectionSequence": 0
+          },
+          "options": [
+            {
+              "action": {
+                "action": "none",
+                "next_section": null
+              },
+              "command": "",
+              "index": 0,
+              "option": "Option 1",
+              "other": false,
+              "totalOptions": 1
+            }
+          ],
+          "question": "Question 1",
+          "required": false,
+          "selected": true,
+          "settings": {},
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "totalQuestions": 1,
+          "type": "radio"
+        }
+      },
+      {
+        "view": "Forms/Questions/Actions",
+        "viewParams": {
+          "back": false,
+          "currentSection": 0,
+          "index": {
+            "index": 5
+          },
+          "next": false,
+          "showProgress": false,
+          "submit": true,
+          "theme": {
+            "font": "Noto Sans",
+            "formBackground": "#eceff1",
+            "questionBackground": "#ffffff",
+            "questionBorder": "#dadce0",
+            "questionForeground": "#535c69",
+            "sectionBackground": "#ffffff",
+            "sectionBorder": "#dadce0",
+            "sectionForeground": "#535c69",
+            "sectionHighlightBackground": "#445d6f",
+            "sectionHighlightForeground": "#ffffff"
+          },
+          "totalSections": 1,
+          "value": null
+        }
+      }
+    ],
+    "id": null,
+    "paginator": {},
+    "responseId": null,
+    "submitted": false,
+    "uuid": null
+  },
+  "events": {
+    "system": {
+      "onShutdown": {
+        "config": {
+          "script": "\ttry:\n\t\tfor row in self.getChild(\"root\").getChild(\"FlexContainer_0\").getChild(\"FlexRepeater\").props.instances:\n\t\t\tif \"value\" in row[\"viewParams\"]:\n\t\t\t\tif row[\"viewParams\"][\"value\"] !\u003d None and Forms.Forms.isDict(row[\"viewParams\"][\"value\"]) and row[\"viewParams\"][\"value\"][\"type\"] \u003d\u003d \"media\":\n\t\t\t\t\tForms.Forms.clearTemporaryMedia(row[\"viewParams\"][\"value\"])\n\t\t\t\t\t\n\t\tfor row in self.custom.formQuestions:\n\t\t\tif \"value\" in row[\"viewParams\"]:\n\t\t\t\tif row[\"viewParams\"][\"value\"] !\u003d None and Forms.Forms.isDict(row[\"viewParams\"][\"value\"]) and row[\"viewParams\"][\"value\"][\"type\"] \u003d\u003d \"media\":\n\t\t\t\t\tForms.Forms.clearTemporaryMedia(row[\"viewParams\"][\"value\"])\n\texcept:\n\t\tpass"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.data": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "id": "{view.custom.id}",
+            "responseId": "{view.custom.responseId}"
+          },
+          "queryPath": "Forms/Forms/Get Form",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn Forms.Forms.getForm(self, value)",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.formQuestions": {
+      "binding": {
+        "config": {
+          "struct": {
+            "formDescription": "{view.custom.data.form.description}",
+            "formName": "{view.custom.data.form.name}",
+            "headerImage": "{view.custom.data.settings.headerImage}",
+            "paginator": "{view.custom.paginator}",
+            "questions": "{view.custom.data.form.questions}",
+            "showProgressBar": "{view.custom.data.settings.showProgressBar}",
+            "submitter": "{view.custom.data.submitter}",
+            "theme": "{view.custom.data.theme}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\treturn Forms.Forms.getFormViewer(self, value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.id": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "uuid": "{view.custom.uuid}"
+          },
+          "queryPath": "Forms/Forms/Get Form Id",
+          "returnFormat": "scalar"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.paginator": {
+      "persistent": true
+    },
+    "custom.paginator.currentSection": {
+      "binding": {
+        "config": {
+          "expression": "0"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.paginator.currentSectionRepeat": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.paginator.currentSectionSequence": {
+      "binding": {
+        "config": {
+          "expression": "0"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.paginator.previousSections": {
+      "binding": {
+        "config": {
+          "expression": "now(0)"
+        },
+        "transforms": [
+          {
+            "code": "\treturn []",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
+    "custom.paginator.sections": {
+      "binding": {
+        "config": {
+          "path": "view.custom.data"
+        },
+        "transforms": [
+          {
+            "code": "\ttry:\n\t\treturn value.form.questions[0].viewParams.totalSections\n\texcept:\n\t\treturn 1",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.responseId": {
+      "binding": {
+        "config": {
+          "expression": "forceQuality(toInt(try({page.props.urlParams.id}, -1)), 192)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.submitted": {
+      "binding": {
+        "config": {
+          "expression": "false"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.uuid": {
+      "binding": {
+        "config": {
+          "expression": "forceQuality(try({page.props.urlParams.uuid}, null), 192)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "domId": "targetTop",
+          "name": "Target Top"
+        },
+        "position": {
+          "basis": "0px",
+          "shrink": 0
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.id} \u003d null"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Form \u0027\" + {view.custom.uuid} + \"\u0027 not found.\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "maxWidth": "768px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.id} !\u003d null \u0026\u0026 !{view.custom.submitted}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "paginator": "{view.custom.paginator}",
+                      "questions": "{view.custom.formQuestions}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tret \u003d []\n\t\n\ttotalSections \u003d value[\"paginator\"][\"sections\"]\n\tcurrentSection \u003d value[\"paginator\"][\"currentSection\"]\n\tcurrentSectionSequence \u003d value[\"paginator\"][\"currentSectionSequence\"]\n\t\n\tfor i in range(len(value[\"questions\"])):\n\t\tquestion \u003d value[\"questions\"][i]\n\t\tif question[\"view\"] \u003d\u003d \"Forms/Questions/Submitter\" and currentSection \u003d\u003d 0:\n\t\t\tret.append(question)\n\t\telif question[\"view\"] in [\"Forms/Questions/section/viewer\", \"Forms/Questions/question/viewer\"]:\n\t\t\tif question[\"viewParams\"][\"index\"][\"section\"] \u003d\u003d currentSection and question[\"viewParams\"][\"index\"][\"sectionSequence\"] \u003d\u003d currentSectionSequence:\n\t\t\t\tret.append(question)\n\t\telse:\t\t\n\t\t\tret.append(question)\n\t\n\treturn ret",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "elementPosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 0
+              },
+              "elementStyle": {
+                "marginBottom": "10px"
+              },
+              "path": "Forms/Questions/Row",
+              "style": {
+                "maxWidth": "768px"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "form-back",
+                  "pageScope": true,
+                  "script": "\tprops \u003d self.view.custom\n\tcurrentQuestions \u003d self.props.instances\n\tForms.Forms.validateForm(self, props, currentQuestions, \"back\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "form-next",
+                  "pageScope": true,
+                  "script": "\tprops \u003d self.view.custom\n\tcurrentQuestions \u003d self.props.instances\n\tForms.Forms.validateForm(self, props, currentQuestions, \"next\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "form-submit",
+                  "pageScope": true,
+                  "script": "\tprops \u003d self.view.custom\n\tcurrentQuestions \u003d self.props.instances\n\tForms.Forms.validateForm(self, props, currentQuestions, \"submit\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "form-clear",
+                  "pageScope": true,
+                  "script": "\tForms.Forms.clearForm(self)",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "form-save",
+                  "pageScope": true,
+                  "script": "\tprops \u003d self.view.custom\n\tcurrentQuestions \u003d self.props.instances\n\tForms.Forms.validateForm(self, props, currentQuestions, \"save\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.id} !\u003d null \u0026\u0026 {view.custom.submitted}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.description": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.form.description"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.name": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.form.name"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.theme": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.theme"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Forms/Questions/Title",
+              "style": {
+                "maxWidth": "768px",
+                "overflow": "auto"
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.id} !\u003d null \u0026\u0026 {view.custom.submitted}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data.settings.confirmationMessage"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginTop": "10px",
+                "maxWidth": "768px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_2"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(messageType\u003d\"form-clear\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Clear Form"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "paddingLeft": "5px",
+                    "paddingRight": "5px"
+                  },
+                  "text": "Clear \u0026 Submit Another"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "maxWidth": "768px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_3"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.id} !\u003d null \u0026\u0026 {view.custom.submitted}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "path": "view.custom.data.theme.formBackground"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "20px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

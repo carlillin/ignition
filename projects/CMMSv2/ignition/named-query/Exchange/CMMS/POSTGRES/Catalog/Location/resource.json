@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "74e7487c310259c5e3c1d28ba8f203e9c5680a99c2f77ea9e161a85febbc8c00",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-11-08T17:04:18Z"
+    },
+    "parameters": [
+      {
+        "type": "QueryString",
+        "identifier": "sortBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "show",
+        "sqlType": 1
+      },
+      {
+        "type": "Parameter",
+        "identifier": "search",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "component",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "quantity",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "IgnitionFormsAdmin",
+  "description": "A project that provides Google Forms in Ignition. This project allows administrators to build forms.",
+  "parent": "IgnitionFormsBase",
+  "enabled": true,
+  "inheritable": false
+}

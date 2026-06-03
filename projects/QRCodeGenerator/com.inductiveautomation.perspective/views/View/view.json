@@ -1,0 +1,106 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\torder \u003d self.getSibling(\"TextOrder\").props.text\n\tpart \u003d self.getSibling(\"TextPart\").props.text\n\tqty \u003d self.getSibling(\"TextQuantity\").props.text\n\t\n\tdata \u003d order + \u0027-\u0027 + part + \u0027-\u0027 + qty\n\t\n\tqrcode_image \u003d qrlib.generateQrCodeForPerspective(data)\n\tself.getSibling(\"Image\").props.source \u003d qrcode_image"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 34,
+          "width": 195,
+          "x": 242,
+          "y": 277
+        },
+        "props": {
+          "text": "Generate QR"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Image"
+        },
+        "position": {
+          "height": 159,
+          "width": 178,
+          "x": 467,
+          "y": 155
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "data:image/png;base64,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\u003d\u003d",
+          "style": {
+            "borderStyle": "solid",
+            "borderWidth": 1
+          }
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "TextOrder"
+        },
+        "position": {
+          "height": 32,
+          "width": 196,
+          "x": 241,
+          "y": 155
+        },
+        "props": {
+          "text": "123456789"
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextPart"
+        },
+        "position": {
+          "height": 32,
+          "width": 196,
+          "x": 241,
+          "y": 195
+        },
+        "props": {
+          "text": "1A23499001"
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextQuantity"
+        },
+        "position": {
+          "height": 32,
+          "width": 196,
+          "x": 241,
+          "y": 233
+        },
+        "props": {
+          "text": "25"
+        },
+        "type": "ia.input.text-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

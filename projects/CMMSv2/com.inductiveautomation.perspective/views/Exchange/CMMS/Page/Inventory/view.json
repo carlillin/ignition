@@ -1,0 +1,377 @@
+{
+  "custom": {
+    "itemCount": 5,
+    "items": [
+      {
+        "active": 1,
+        "count": 7,
+        "id": 1,
+        "name": "Location A",
+        "state": 67
+      },
+      {
+        "active": 1,
+        "count": 15,
+        "id": 2,
+        "name": "Location B",
+        "state": 6
+      },
+      {
+        "active": 1,
+        "count": 6,
+        "id": 3,
+        "name": "Location C",
+        "state": 20
+      },
+      {
+        "active": 1,
+        "count": 7,
+        "id": 4,
+        "name": "Location D",
+        "state": null
+      },
+      {
+        "active": 1,
+        "count": 43,
+        "id": 5,
+        "name": "TestInventoryLocation",
+        "state": 54
+      }
+    ],
+    "search": {
+      "component": "component_id IS NOT NULL",
+      "quantity": "catalog.cnt \u003e\u003d 0",
+      "search": "",
+      "show": 0,
+      "sortBy": "name"
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.itemCount": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.catalog.getCount(\u0027Location\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.items": {
+      "binding": {
+        "config": {
+          "struct": {
+            "item": "{view.params.item}",
+            "search": "{view.custom.search}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.catalog.get(\u0027Location\u0027, **dict(value.search))",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.search": {
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "header": "inventory",
+            "navigateTo": {
+              "display": false,
+              "params": {},
+              "path": "Home/Main"
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Header",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "panelOpen": false
+            },
+            "meta": {
+              "name": "ViewCanvas"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.displayMode": {
+                "binding": {
+                  "config": {
+                    "path": "page.props.dimensions.viewport.width"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d 0 or value \u003e 750:\n\t\tmode \u003d \u0027browser\u0027\n\telse:\n\t\tmode \u003d \u0027mobile\u0027\n\tself.setCanvasMode(mode)\n\treturn mode",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "custom.panelOpen": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t# Panel is open\n\tif currentValue.value \u003d\u003d True:\n\t\tself.props.instances[0].right \u003d 300\n\t\tself.props.instances[1].right \u003d 0\n\t\t\n\t# Panel is closed\n\telif currentValue.value \u003d\u003d False:\n\t\tself.props.instances[0].right \u003d 0\n\t\tself.props.instances[1].right \u003d -300"
+                }
+              },
+              "props.instances[0].viewParams.items": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.items"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[0].viewParams.searchObject": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.search"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[0].viewParams.showAdvancedSearch": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "this.custom.panelOpen"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "instances": [
+                {
+                  "bottom": 0,
+                  "height": "100%",
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "style": {
+                    "classes": ""
+                  },
+                  "top": 0,
+                  "viewParams": {},
+                  "viewPath": "Exchange/CMMS/Util/Section/InventoryDisplay",
+                  "width": "auto",
+                  "zIndex": "auto"
+                },
+                {
+                  "bottom": 0,
+                  "height": "100%",
+                  "left": "auto",
+                  "position": "absolute",
+                  "right": -300,
+                  "style": {
+                    "classes": ""
+                  },
+                  "top": 0,
+                  "viewParams": {
+                    "advancedSearch": {
+                      "component": "component_id IS NOT NULL",
+                      "quantity": "catalog.cnt \u003e\u003d 0"
+                    }
+                  },
+                  "viewPath": "Exchange/CMMS/Util/Section/AdvancedSearchPanel",
+                  "width": "300px",
+                  "zIndex": "auto"
+                }
+              ],
+              "style": {
+                "overflow": "visible"
+              },
+              "transitionSettings": {
+                "duration": "0.75s",
+                "timingFunction": "linear"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "scripts": {
+              "customMethods": [
+                {
+                  "name": "setCanvasMode",
+                  "params": [
+                    "mode"
+                  ],
+                  "script": "\tif mode \u003d\u003d \u0027browser\u0027:\n\t\tself.props.instances[0].width \u003d \u0027auto\u0027\n\t\n\telif mode \u003d\u003d \u0027mobile\u0027:\n\t\tself.props.instances[0].width \u003d \u0027100%\u0027"
+                }
+              ],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "close-advanced-search",
+                  "pageScope": true,
+                  "script": "\tself.custom.panelOpen \u003d False",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.viewcanvas"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.items"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027Showing {0}/{1} locations\u0027.format(len(value), self.view.custom.itemCount)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/refresh",
+              "style": {
+                "classes": "exchange/cmms/icons/root"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/main/footer",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root",
+        "overflow": "visible"
+      }
+    },
+    "scripts": {
+      "customMethods": [
+        {
+          "name": "updateSearch",
+          "params": [],
+          "script": "\tsearch \u003d dict(self.view.custom.search)\n\tsearch.update(dict(self.getChild(\"Body\").getChild(\"ViewCanvas\").props.instances[1].viewParams.advancedSearch))\n\t\n\tself.view.custom.search \u003d search"
+        }
+      ],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "card-clicked",
+          "pageScope": true,
+          "script": "\texchange.cmms.ui.navigate.goTo(\u0027inventory-location\u0027, {\u0027id\u0027: payload.get(\u0027id\u0027, -1)})",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "reset-search",
+          "pageScope": true,
+          "script": "\tself.view.custom.search \u003d {\n\t\t\u0027search\u0027: \u0027\u0027\n\t\t, \u0027show\u0027: 0\n\t\t, \u0027sortBy\u0027: \u0027name\u0027\n\t\t, \u0027quantity\u0027: \u0027catalog.cnt \u003e\u003d 0\u0027\n\t\t, \u0027component\u0027: \u0027component_id IS NOT NULL\u0027\n\t}",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-advanced-search-set",
+          "pageScope": true,
+          "script": "\tself.updateSearch()",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-advanced-search-clear",
+          "pageScope": true,
+          "script": "\tself.view.custom.search.component \u003d \u0027component_id IS NOT NULL\u0027\n\tself.view.custom.search.quantity \u003d \u0027catalog.cnt \u003e\u003d 0\u0027",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

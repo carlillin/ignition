@@ -1,0 +1,96 @@
+{
+  "custom": {},
+  "params": {
+    "label": "Count",
+    "value": 0
+  },
+  "propConfig": {
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 100,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "24px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Value"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "code": "\n\tif str(type(value)) \u003d\u003d \"\u003ctype \u0027unicode\u0027\u003e\":\n\t\treturn value\n\telse:\n\t\treturn \"{0:,}\".format(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderColor": "--neutral-30",
+        "classes": "exchange/cmms/container/border/full exchange/cmms/container/root/primary exchange/cmms/etc/value-display exchange/cmms/text/sz-16-700-20",
+        "minWidth": 125,
+        "overflow": "visible",
+        "textAlign": "center"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#F1F1F160",
+      "borderColor": "var(--neutral-30)",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "4px",
+      "borderTopRightRadius": "4px",
+      "borderBottomLeftRadius": "4px",
+      "borderBottomRightRadius": "4px",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "marginBottom": "4px",
+      "marginLeft": "6px",
+      "marginRight": "6px",
+      "padding": "3px",
+      "textAlign": "center",
+      "textTransform": "uppercase"
+    }
+  }
+}

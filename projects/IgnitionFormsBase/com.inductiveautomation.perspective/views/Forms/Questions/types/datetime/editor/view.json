@@ -1,0 +1,519 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "dateType": "datetime",
+      "format": "lll",
+      "maxDate": null,
+      "minDate": null,
+      "mode": "any",
+      "placeholder": "Enter date/time"
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Date \u0026 Time"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.dateType"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif origin \u003d\u003d \"Browser\":\n\t\tif currentValue.value \u003d\u003d \"datetime\":\n\t\t\tformat \u003d \"yyyy-MM-dd h:mm a\"\n\t\telif currentValue.value \u003d\u003d \"date\":\n\t\t\tformat \u003d \"yyyy-MM-dd\"\n\t\telse:\n\t\t\tformat \u003d \"h:mm a\"\n\t\tself.getSibling(\"TextField\").props.text \u003d format"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Date \u0026 Time",
+                  "value": "datetime"
+                },
+                {
+                  "label": "Date",
+                  "value": "date"
+                },
+                {
+                  "label": "Time",
+                  "value": "time"
+                }
+              ],
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Format"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_0"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.format"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif origin \u003d\u003d \"Browser\":\n\t\tif currentValue.value \u003d\u003d \"datetime\":\n\t\t\tformat \u003d \"yyyy-MM-dd h:mm a\"\n\t\telif currentValue.value \u003d\u003d \"date\":\n\t\t\tformat \u003d \"yyyy-MM-dd\"\n\t\telse:\n\t\t\tformat \u003d \"h:mm a\"\n\t\tself.getSibling(\"TextField\").props.text \u003d format"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "8:30 PM",
+                  "value": "LT"
+                },
+                {
+                  "label": "8:30:25 PM",
+                  "value": "LTS"
+                },
+                {
+                  "label": "August 2 1985",
+                  "value": "LL"
+                },
+                {
+                  "label": "Aug 2 1985",
+                  "value": "ll"
+                },
+                {
+                  "label": "August 2 1985 08:30 PM",
+                  "value": "LLL"
+                },
+                {
+                  "label": "Aug 2 1985 08:30 PM",
+                  "value": "lll"
+                },
+                {
+                  "label": "Thursday, August 2 1985 08:30 PM",
+                  "value": "LLLL"
+                },
+                {
+                  "label": "Thu, Aug 2 1985 08:30 PM",
+                  "value": "llll"
+                }
+              ],
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_4"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Mode"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "100px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.mode"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Any",
+                  "value": "any"
+                },
+                {
+                  "label": "Future",
+                  "value": "future"
+                },
+                {
+                  "label": "Past",
+                  "value": "past"
+                }
+              ],
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"any\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Minimum"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"any\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.format": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.settings.format"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.pickerType": {
+                "binding": {
+                  "config": {
+                    "path": ".../FlexContainer/Dropdown.props.value"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.minDate"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "formattedValue": null,
+              "inputProps": {
+                "style": {
+                  "classes": "Forms/Page/Input"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"any\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Maximum"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "DateTimeInput_0"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Dropdown.props.value} \u003d \"any\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.format": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.settings.format"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.pickerType": {
+                "binding": {
+                  "config": {
+                    "path": ".../FlexContainer/Dropdown.props.value"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.maxDate"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "formattedValue": null,
+              "inputProps": {
+                "style": {
+                  "classes": "Forms/Page/Input"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item"
+              },
+              "text": "Placeholder"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "position": {
+              "basis": "200px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.settings.placeholder"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

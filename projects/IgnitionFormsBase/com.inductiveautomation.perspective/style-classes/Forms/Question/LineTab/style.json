@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "borderTopRightRadius": "8px",
+      "paddingLeft": "10px",
+      "paddingRight": "10px"
+    }
+  }
+}

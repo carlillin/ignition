@@ -1,0 +1,338 @@
+{
+  "custom": {
+    "enabled": true
+  },
+  "params": {
+    "description": "",
+    "enabled": true,
+    "index": "",
+    "isValid": false,
+    "location_id": null,
+    "quantity": 0,
+    "step": 1
+  },
+  "propConfig": {
+    "custom.enabled": {
+      "binding": {
+        "config": {
+          "path": "view.params.enabled"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.description": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.enabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.index": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isValid": {
+      "binding": {
+        "config": {
+          "struct": {
+            "description": "{/root/TextArea.props.text}",
+            "location": "{/root/Dropdown.props.value}",
+            "quantity": "{/root/NumericEntryField.props.value}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tif value.location:\n\t\tmaterial \u003d value.quantity \u003e 0\n\telse:\n\t\tmaterial \u003d True\n\treturn bool(value.description) and material",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.location_id": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.quantity": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.step": {
+      "binding": {
+        "config": {
+          "path": "view.params.index"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value + 1 if value else 1",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.index"
+              },
+              "transforms": [
+                {
+                  "code": "\ttry:\n\t\treturn \u0027{0})\u0027.format(value + 1)\n\texcept:\n\t\treturn \u0027NA)\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "user-select": "none"
+          },
+          "textStyle": {
+            "classes": "exchange/cmms/field/label",
+            "fontWeight": "700",
+            "paddingRight": 10,
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "TextArea"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.custom.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "placeholder": "Work order step description.",
+          "style": {
+            "classes": "exchange/cmms/field/input",
+            "marginRight": 6,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.input.text-area"
+      },
+      {
+        "meta": {
+          "name": "Dropdown"
+        },
+        "position": {
+          "basis": "200px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.custom.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.options": {
+            "binding": {
+              "config": {
+                "expression": "1"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn exchange.cmms.db.dropdown.get(\u0027Inventory\u0027)",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.custom.enabled"
+              },
+              "transforms": [
+                {
+                  "fallback": "exchange/cmms/field/input",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "exchange/cmms/field/input-dropdown-disabled"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.location_id"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginLeft": 6,
+            "marginRight": 12
+          }
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "basis": "100px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.custom.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.quantity"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "containerStyle": {
+            "width": "100px"
+          },
+          "style": {
+            "classes": "exchange/cmms/field/input",
+            "width": "100px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tpayload \u003d {\u0027index\u0027: self.view.params.index}\n\tsystem.perspective.sendMessage(\u0027cmms-workorder-step-delete\u0027, payload)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Delete"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "path": "view.custom.enabled"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "#F55353",
+          "path": "material/delete",
+          "style": {
+            "alignSelf": "center",
+            "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+            "height": "28px",
+            "marginLeft": "8px",
+            "width": "28px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "overflow": "visible",
+        "paddingBottom": 6,
+        "paddingTop": 6
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "toggle-workorder-enable",
+          "pageScope": true,
+          "script": "\tself.view.custom.enabled \u003d payload.get(\u0027enable\u0027, True)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

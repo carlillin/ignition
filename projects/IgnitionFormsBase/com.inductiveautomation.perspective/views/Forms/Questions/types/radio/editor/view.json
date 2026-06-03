@@ -1,0 +1,216 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {},
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "basis": "16px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Forms/Page/Item",
+            "marginBottom": "4px"
+          },
+          "text": "Multiple Choice Options"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "custom.otherExists": {
+            "binding": {
+              "config": {
+                "path": "this.props.instances"
+              },
+              "transforms": [
+                {
+                  "code": "\tret \u003d False\n\t\n\tfor row in value:\n\t\tif row[\"other\"]:\n\t\t\tret \u003d True\n\t\t\tbreak\n\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.instances": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.options"
+              },
+              "type": "property"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin \u003d\u003d \"Browser\":\n\t\tnewInstances \u003d Forms.Forms.copyArray(self.props.instances)\n\t\tfor row in newInstances:\n\t\t\tcommand \u003d row[\"command\"]\n\t\t\tif command !\u003d \"\":\n\t\t\t\tindex \u003d row[\"index\"]\n\t\t\t\trow[\"command\"] \u003d \"\"\n\t\t\t\t\n\t\t\t\tif command \u003d\u003d \"delete\":\n\t\t\t\t\tnewInstances.pop(index)\n\t\t\t\t\tfor i in range(len(newInstances)):\n\t\t\t\t\t\tnewInstances[i][\"totalOptions\"] -\u003d 1\n\t\t\t\telif command \u003d\u003d \"moveUp\":\n\t\t\t\t\tnewInstances.insert(index-1, newInstances.pop(index))\n\t\t\t\telif command \u003d\u003d \"moveDown\":\n\t\t\t\t\tnewInstances.insert(index, newInstances.pop(index+1))\n\t\t\t\t\t\n\t\t\t\tfor i in range(len(newInstances)):\n\t\t\t\t\tnewInstances[i][\"index\"] \u003d i\n\t\t\t\t\n\t\t\t\tself.props.instances \u003d newInstances\n\t\t\t\tbreak"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "30px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "elementStyle": {
+            "marginBottom": "5px"
+          },
+          "path": "Forms/Questions/types/radio/option",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tnewInstances \u003d Forms.Forms.copyArray(self.parent.parent.getChild(\"FlexRepeater\").props.instances)\n\tindex \u003d len(newInstances)\n\ttotalOptions \u003d index + 1\n\t\n\tif index \u003e 0 and newInstances[index - 1][\"other\"]:\n\t\tnewInstances[index - 1][\"index\"] +\u003d 1\n\t\tindex \u003d index - 1\n\t\n\tfor instance in newInstances:\n\t\tinstance[\"totalOptions\"] \u003d totalOptions\n\t\t\n\tnewInstances.insert(index, {\n\t  \"action\": {\n\t\t\"action\": \"none\",\n\t\t\"next_section\": None\n\t  },\n\t  \"index\": index,\n\t  \"totalOptions\": totalOptions,\n\t  \"option\": \"Option %d\" % (index+1),\n\t  \"other\": False,\n\t  \"command\":\"\"\n\t})\n\t\n\tself.parent.parent.getChild(\"FlexRepeater\").props.instances \u003d newInstances"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              },
+              "text": "Add Option"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "../Label_1.position.display"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Text",
+                "marginLeft": "5px",
+                "marginRight": "5px"
+              },
+              "text": "or"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tnewInstances \u003d Forms.Forms.copyArray(self.parent.parent.getChild(\"FlexRepeater\").props.instances)\n\tindex \u003d len(newInstances)\n\t\n\ttotalOptions \u003d index + 1\n\tfor instance in newInstances:\n\t\tinstance[\"totalOptions\"] \u003d totalOptions\n\t\t\n\tnewInstances.append({\n\t\t\"action\": {\n\t\t\t\"action\": \"none\",\n\t\t\t\"next_section\": None\n\t\t},\n\t\t\"index\": index,\n\t\t\"totalOptions\": totalOptions,\n\t\t\"option\": \"Other\",\n\t\t\"other\": True,\n\t\t\"command\":\"\"\n\t})\n\t\n\tself.parent.parent.getChild(\"FlexRepeater\").props.instances \u003d newInstances"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "!{.../FlexRepeater.custom.otherExists}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              },
+              "text": "Add Other"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

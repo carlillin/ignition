@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "05f9cc5ac950a83b3562667808be596c21f5b0499aa9c188e67ffb781670c3cf",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-07-20T04:15:54Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "questionId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "responseId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "submitted",
+        "sqlType": 6
+      }
+    ]
+  }
+}

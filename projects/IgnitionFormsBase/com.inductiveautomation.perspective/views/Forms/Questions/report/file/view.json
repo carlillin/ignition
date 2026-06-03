@@ -1,0 +1,146 @@
+{
+  "custom": {},
+  "params": {
+    "index": 0,
+    "showIndex": true,
+    "value": {
+      "category": null,
+      "fileLocation": null,
+      "fileName": "test.png",
+      "fileSize": 234788,
+      "type": "media"
+    }
+  },
+  "propConfig": {
+    "params.index": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showIndex": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.showIndex"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.index} + 1"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Item",
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.params.value} \u003d null, \"---\",\r\n\t{view.params.value.fileName} + \" (\" + \r\n\t\t\r\n\t\tnumberFormat(\r\n\t\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024*1024, {view.params.value.fileSize} / (1024*1024*1024*1024),\r\n\t\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024, {view.params.value.fileSize} / (1024*1024*1024),\r\n\t\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024, {view.params.value.fileSize} / (1024*1024),\r\n\t\t\tif({view.params.value.fileSize} \u003e\u003d 1024, {view.params.value.fileSize} / 1024,\r\n\t\t\t{view.params.value.fileSize})))),\r\n\t\t\"#,##0.##\")  + \r\n\t\t\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024*1024, \"TB\",\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024*1024, \"GB\",\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024*1024, \"MB\",\r\n\t\tif({view.params.value.fileSize} \u003e\u003d 1024, \"KB\",\r\n\t\t\"B\")))) + \r\n\t\t\r\n\t\")\"\r\n)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Link"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tForms.Forms.downloadMedia(self.view.params.value)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.value} !\u003d null"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "material/cloud_download",
+              "style": {
+                "classes": "Forms/Page/Icon_Action",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

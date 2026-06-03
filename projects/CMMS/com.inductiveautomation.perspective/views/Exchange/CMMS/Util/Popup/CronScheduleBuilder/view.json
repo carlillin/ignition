@@ -1,0 +1,816 @@
+{
+  "custom": {
+    "isCustom": false,
+    "isValid": true,
+    "popupId": "cmms-cron-schedule-builder",
+    "schedule": "* * * * *",
+    "scheduleParts": {
+      "day_of_month": "*",
+      "day_of_week": "*",
+      "hour": "*",
+      "minute": "*",
+      "month": "*"
+    }
+  },
+  "params": {
+    "schedule": "* * * * *"
+  },
+  "propConfig": {
+    "custom.isCustom": {
+      "persistent": true
+    },
+    "custom.isValid": {
+      "binding": {
+        "config": {
+          "struct": {
+            "day_of_month": "{/root/Body/Minute.props.params.isValid}",
+            "day_of_week": "{/root/Body/DayOfWeek.props.params.isValid}",
+            "hour": "{/root/Body/Hour.props.params.isValid}",
+            "minute": "{/root/Body/Minute.props.params.isValid}",
+            "month": "{/root/Body/Month.props.params.isValid}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\treturn all(value.values())",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.popupId": {
+      "persistent": true
+    },
+    "custom.schedule": {
+      "binding": {
+        "config": {
+          "struct": {
+            "day_of_month": "{/root/Body/DayOfMonth.props.params.value}",
+            "day_of_week": "{/root/Body/DayOfWeek.props.params.value}",
+            "hour": "{/root/Body/Hour.props.params.value}",
+            "minute": "{/root/Body/Minute.props.params.value}",
+            "month": "{/root/Body/Month.props.params.value}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.cron.schedule.dictToString(dict(value))",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.scheduleParts": {
+      "binding": {
+        "config": {
+          "path": "/root/Body/Common/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\tself.custom.isCustom \u003d True if value \u003d\u003d \u0027custom\u0027 else False\n\treturn exchange.cmms.cron.schedule.stringToDict(value)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.schedule": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 626,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              },
+              "text": "Cron Schedule Builder"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "color": "--neutral-100",
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "26px",
+                "width": "26px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/container/header/popup exchange/cmms/text/sz-18-500-30",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "user-select": "none"
+                      },
+                      "text": "Common Schedules"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "user-select": "none"
+                          },
+                          "text": "Custom",
+                          "textStyle": {
+                            "fontSize": "12px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Custom"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.color": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.isCustom"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "--qual-5",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "--indicator"
+                                    }
+                                  ],
+                                  "outputType": "scalar",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.path": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.isCustom"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "material/toggle_off",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "material/toggle_on"
+                                    }
+                                  ],
+                                  "outputType": "scalar",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "width": "30px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\tif not self.view.custom.isCustom:\n\t\tself.parent.parent.getChild(\"Dropdown\").props.value \u003d \u0027custom\u0027\n\telse:\n\t\tself.parent.parent.getChild(\"Dropdown\").props.value \u003d \u0027* * * * *\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "CustomToggle"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "exchange/cmms/util/clickable"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Header"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "custom": {
+                  "trigger": false
+                },
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "expression": "1"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn exchange.cmms.common.dataclass.cron.common_schedules.CommonSchedules.getSchedules()",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.schedule"
+                      },
+                      "type": "property"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Every Minute (* * * * *)",
+                      "value": "* * * * *"
+                    },
+                    {
+                      "label": "Once per Hour (0 * * * *)",
+                      "value": "0 * * * *"
+                    },
+                    {
+                      "label": "Once per Day (0 0 * * *)",
+                      "value": "0 0 * * *"
+                    },
+                    {
+                      "label": "Once per Week (0 0 * * Sun)",
+                      "value": "0 0 * * Sun"
+                    },
+                    {
+                      "label": "On the 1st of Every Month (0 0 1 * *)",
+                      "value": "0 0 1 * *"
+                    },
+                    {
+                      "label": "On the last day of Every Month (0 0 L * *)",
+                      "value": "0 0 L * *"
+                    },
+                    {
+                      "label": "Once per Quarter (0 0 1 */3 *)",
+                      "value": "0 0 1 */3 *"
+                    },
+                    {
+                      "label": "Once per Year (0 0 1 1 *)",
+                      "value": "0 0 1 1 *"
+                    },
+                    {
+                      "label": "Custom",
+                      "value": "custom"
+                    }
+                  ],
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field"
+                  },
+                  "value": "* * * * *"
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "Common"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Minute"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isCustom"
+                  },
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.scheduleParts.minute"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "enabled": false,
+                "invalidMessage": "Must have a minute.",
+                "isValid": true,
+                "label": "Minute",
+                "placeholder": "",
+                "required": true
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Hour"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isCustom"
+                  },
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.scheduleParts.hour"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "enabled": false,
+                "invalidMessage": "Must have an hour.",
+                "isValid": true,
+                "label": "Hour",
+                "placeholder": "",
+                "required": true
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "DayOfMonth"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isCustom"
+                  },
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.scheduleParts.day_of_month"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "enabled": false,
+                "invalidMessage": "Must have a day of the month.",
+                "isValid": true,
+                "label": "Day of the Month",
+                "placeholder": "",
+                "required": true
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Month"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isCustom"
+                  },
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.scheduleParts.month"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "enabled": false,
+                "invalidMessage": "Must have a month.",
+                "isValid": true,
+                "label": "Month",
+                "placeholder": "",
+                "required": true
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "DayOfWeek"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isCustom"
+                  },
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.scheduleParts.day_of_week"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "enabled": false,
+                "invalidMessage": "Must have a day of the week.",
+                "isValid": true,
+                "label": "Day of the Week",
+                "placeholder": "",
+                "required": true
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "user-select": "none"
+                  },
+                  "text": "Schedule",
+                  "textStyle": {
+                    "classes": "exchange/cmms/text/color/secondary exchange/cmms/text/sz-14-400-16"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.schedule"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "enabled": false,
+                  "placeholder": "Cron Schedule String",
+                  "style": {
+                    "classes": "exchange/cmms/container/root/field"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "Schedule"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Cancel"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/button/root exchange/cmms/button/secondary"
+                  },
+                  "text": "Cancel"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(\u0027cmms-cron-schedule\u0027, {\u0027value\u0027: self.view.custom.schedule})\n\tsystem.perspective.closePopup(self.view.custom.popupId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Confirm"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.isValid"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+                  },
+                  "text": "Confirm"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Actions"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "space-evenly",
+              "style": {
+                "classes": "exchange/cmms/container/margin/vertical",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/padding/sm exchange/cmms/container/root/popup-body",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/container/root/primary",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

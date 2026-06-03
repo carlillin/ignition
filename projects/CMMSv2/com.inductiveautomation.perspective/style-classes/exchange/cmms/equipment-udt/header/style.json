@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {
+      "borderBottomColor": "var(--neutral-60)",
+      "borderBottomStyle": "solid",
+      "borderBottomWidth": "1px",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "lineHeight": "24px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px"
+    }
+  }
+}

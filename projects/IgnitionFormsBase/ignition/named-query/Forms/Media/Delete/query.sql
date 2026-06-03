@@ -1,0 +1,1 @@
+DELETE FROM forms_temporary_media WHERE id = :mediaId

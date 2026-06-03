@@ -1,0 +1,278 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "question": "How many do you want?",
+    "required": true,
+    "sequences": [
+      {
+        "type": "string",
+        "values": [
+          {
+            "value": "value1"
+          },
+          {
+            "value": "value2"
+          }
+        ]
+      }
+    ],
+    "settings": {},
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    },
+    "type": "radio"
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.question": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.required": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sequences": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.type": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.required"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Forms/Page/Error",
+                    "fontSize": "14px",
+                    "marginRight": "5px"
+                  },
+                  "text": "*"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.question"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "len({this.props.instances}) \u003e 0"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.sequences"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "elementPosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 0
+              },
+              "elementStyle": {
+                "marginBottom": "10px"
+              },
+              "path": "Forms/Questions/question/sequence",
+              "style": {
+                "marginTop": "10px"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "meta": {
+              "name": "No Responses"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "len({../FlexRepeater.props.instances}) \u003d 0"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginBottom": "10px",
+                "marginTop": "10px",
+                "overflow": "auto"
+              },
+              "text": "No responses yet for this question"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionBackground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderBottomColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderLeftColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderRightColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.borderTopColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionBorder"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.questionForeground"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.fontFamily": {
+            "binding": {
+              "config": {
+                "path": "view.params.theme.font"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Forms/Question/Question",
+            "paddingBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

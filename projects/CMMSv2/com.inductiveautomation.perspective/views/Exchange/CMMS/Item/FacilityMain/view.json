@@ -1,0 +1,471 @@
+{
+  "custom": {
+    "details": {
+      "equipment": 5,
+      "sites": 4
+    },
+    "sites": [
+      {
+        "enabled": true,
+        "event": {
+          "stopPropagation": false
+        },
+        "icon": {
+          "color": "#4190F7",
+          "path": "material/location_on",
+          "rotate": 0,
+          "size": {
+            "height": 36,
+            "width": 36
+          }
+        },
+        "lat": 41.68932342529297,
+        "lng": -86.2701416015625,
+        "name": "Site A",
+        "opacity": 1,
+        "popup": {
+          "autoClose": true,
+          "closeButton": true,
+          "closeOnClick": null,
+          "closeOnEscapeKey": true,
+          "content": {
+            "text": "",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "enabled": false,
+          "height": {
+            "max": null
+          },
+          "pan": {
+            "auto": true
+          },
+          "width": {
+            "max": 300,
+            "min": 50
+          }
+        },
+        "properties": {},
+        "tooltip": {
+          "content": {
+            "text": "Site A",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "direction": "auto",
+          "opacity": 1,
+          "permanent": false,
+          "sticky": false
+        }
+      },
+      {
+        "enabled": true,
+        "event": {
+          "stopPropagation": false
+        },
+        "icon": {
+          "color": "#4190F7",
+          "path": "material/location_on",
+          "rotate": 0,
+          "size": {
+            "height": 36,
+            "width": 36
+          }
+        },
+        "lat": 39.74626541137695,
+        "lng": -104.99221801757812,
+        "name": "Site B",
+        "opacity": 1,
+        "popup": {
+          "autoClose": true,
+          "closeButton": true,
+          "closeOnClick": null,
+          "closeOnEscapeKey": true,
+          "content": {
+            "text": "",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "enabled": false,
+          "height": {
+            "max": null
+          },
+          "pan": {
+            "auto": true
+          },
+          "width": {
+            "max": 300,
+            "min": 50
+          }
+        },
+        "properties": {},
+        "tooltip": {
+          "content": {
+            "text": "Site B",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "direction": "auto",
+          "opacity": 1,
+          "permanent": false,
+          "sticky": false
+        }
+      },
+      {
+        "enabled": true,
+        "event": {
+          "stopPropagation": false
+        },
+        "icon": {
+          "color": "#4190F7",
+          "path": "material/location_on",
+          "rotate": 0,
+          "size": {
+            "height": 36,
+            "width": 36
+          }
+        },
+        "lat": 38.72489547729492,
+        "lng": -121.10057830810547,
+        "name": "Site C",
+        "opacity": 1,
+        "popup": {
+          "autoClose": true,
+          "closeButton": true,
+          "closeOnClick": null,
+          "closeOnEscapeKey": true,
+          "content": {
+            "text": "",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "enabled": false,
+          "height": {
+            "max": null
+          },
+          "pan": {
+            "auto": true
+          },
+          "width": {
+            "max": 300,
+            "min": 50
+          }
+        },
+        "properties": {},
+        "tooltip": {
+          "content": {
+            "text": "Site C",
+            "view": {
+              "params": {},
+              "path": ""
+            }
+          },
+          "direction": "auto",
+          "opacity": 1,
+          "permanent": false,
+          "sticky": false
+        }
+      }
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.details": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\timport json\n\treturn json.loads(exchange.cmms.db.catalog.getCount(\u0027Facilities\u0027))",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.sites": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.ui.facility.getMarkers()\n\t#return exchange.cmms.facility.sites.getMarkers()",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances[0].value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.details.sites"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[1].value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.details.equipment"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "space-around",
+              "alignItems": "center",
+              "elementPosition": {
+                "basis": "100px",
+                "grow": 0,
+                "shrink": 0
+              },
+              "instances": [
+                {
+                  "label": "Sites"
+                },
+                {
+                  "label": "Equipment"
+                }
+              ],
+              "justify": "space-evenly",
+              "path": "Exchange/CMMS/Util/Section/ValueDisplay",
+              "style": {
+                "overflow": "scroll"
+              },
+              "useDefaultViewHeight": false,
+              "useDefaultViewWidth": false,
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "Details"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/margin/vertical",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "system": {
+                "onStartup": {
+                  "config": {
+                    "script": "\tcenter \u003d exchange.cmms.ui.facility.getCenterPoint()\n\tbounds \u003d exchange.cmms.ui.facility.getBounds()\n\tself.flyTo(center)\n\tself.fitBounds(bounds)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Map"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.layers.ui.marker": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.sites"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "attribution": false,
+              "init": {
+                "center": {
+                  "lat": 0,
+                  "lng": 0
+                },
+                "zoom": 1
+              },
+              "layers": {
+                "raster": {
+                  "tile": [
+                    {
+                      "WMS": {
+                        "format": "image/jpeg",
+                        "layers": "",
+                        "styles": "",
+                        "transparent": false,
+                        "uppercase": false,
+                        "version": "1.1.1"
+                      },
+                      "options": {
+                        "attribution": "Map data \u0026copy; \u003ca href\u003d\u0027https://www.openstreetmap.org/\u0027\u003eOpenStreetMap\u003c/a\u003e contributors, \u003ca href\u003d\u0027https://creativecommons.org/licenses/by-sa/2.0/\u0027\u003eCC-BY-SA\u003c/a\u003e",
+                        "crossOrigin": false,
+                        "detectRetina": false,
+                        "errorTileUrl": "",
+                        "opacity": 1,
+                        "subdomains": [
+                          "a",
+                          "b",
+                          "c"
+                        ],
+                        "tileSize": {
+                          "height": 256,
+                          "width": 256
+                        },
+                        "tms": false,
+                        "update": {
+                          "interval": 200,
+                          "whenIdle": false,
+                          "whenZooming": true
+                        },
+                        "zIndex": 1,
+                        "zoom": {
+                          "max": 18,
+                          "min": 0,
+                          "native": {
+                            "max": null,
+                            "min": null
+                          },
+                          "offset": 0,
+                          "reverse": false
+                        }
+                      },
+                      "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                      "urlTemplateParams": {}
+                    }
+                  ]
+                },
+                "ui": {},
+                "vector": {
+                  "polyline": [
+                    {
+                      "event": {
+                        "stopPropagation": false
+                      },
+                      "fill": {
+                        "color": "",
+                        "enabled": true,
+                        "opacity": 1,
+                        "rule": "nonzero"
+                      },
+                      "noClip": false,
+                      "polylines": [
+                        {
+                          "name": "Line1",
+                          "points": [
+                            {
+                              "lat": 180,
+                              "lng": 180
+                            },
+                            {
+                              "lat": -180,
+                              "lng": 180
+                            }
+                          ],
+                          "properties": {}
+                        },
+                        {
+                          "name": "Line1",
+                          "points": [
+                            {
+                              "lat": 180,
+                              "lng": -180
+                            },
+                            {
+                              "lat": -180,
+                              "lng": -180
+                            }
+                          ],
+                          "properties": {}
+                        }
+                      ],
+                      "smoothFactor": 1,
+                      "stroke": {
+                        "color": "#D8D8D8",
+                        "dashArray": "20, 20",
+                        "dashOffset": "",
+                        "enabled": true,
+                        "lineCap": "square",
+                        "lineJoin": "bevel",
+                        "opacity": 1,
+                        "weight": 2
+                      }
+                    }
+                  ]
+                }
+              },
+              "style": {
+                "borderRadius": "value"
+              }
+            },
+            "type": "ia.display.map"
+          }
+        ],
+        "meta": {
+          "name": "Map"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/container/border/full exchange/cmms/container/margin/vertical",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-between",
+      "style": {
+        "classes": "exchange/cmms/container/padding/lg exchange/cmms/container/root/primary"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,1 @@
+INSERT INTO forms_form_responses (form_id, started, startedby, deviceid, ipaddress) VALUES (:formId, CURRENT_TIMESTAMP, :startedBy, :deviceId, :ipAddress)

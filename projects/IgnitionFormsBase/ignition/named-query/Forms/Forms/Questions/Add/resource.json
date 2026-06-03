@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "6bf5a25e8a3414d5ff00f1c0ef507c9523738a9170c928a025a8392a16bc6be4",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-02-17T00:07:09Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "index",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "question",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "icon",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sectionId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "required",
+        "sqlType": 6
+      }
+    ]
+  }
+}

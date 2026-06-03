@@ -1,0 +1,18 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--qual-5)",
+      "borderColor": "var(--qual-5)",
+      "color": "#FFFFFF"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "var(--error)",
+        "borderColor": "var(--error)"
+      }
+    }
+  ]
+}

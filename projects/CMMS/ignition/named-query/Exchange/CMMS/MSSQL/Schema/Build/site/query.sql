@@ -1,0 +1,8 @@
+CREATE TABLE excmms_site (
+	id INT NOT NULL IDENTITY
+	, name VARCHAR(MAX)
+	, lat FLOAT DEFAULT NULL
+	, lng FLOAT DEFAULT NULL
+	, active INT DEFAULT 1
+	, PRIMARY KEY (id)
+)

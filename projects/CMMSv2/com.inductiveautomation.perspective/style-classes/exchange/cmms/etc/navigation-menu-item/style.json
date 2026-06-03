@@ -1,0 +1,35 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-10)",
+      "color": "var(--neutral-100)",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "18px",
+      "padding": "3px",
+      "paddingLeft": "6px",
+      "paddingRight": "6px",
+      "textAlign": "center",
+      "textTransform": "capitalize"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "var(--neutral-20)"
+      }
+    },
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "750px"
+      },
+      "style": {
+        "fontSize": "13px",
+        "paddingLeft": "4px",
+        "paddingRight": "4px"
+      }
+    }
+  ]
+}

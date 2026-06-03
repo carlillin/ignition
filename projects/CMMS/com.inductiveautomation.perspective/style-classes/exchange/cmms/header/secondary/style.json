@@ -1,0 +1,21 @@
+{
+  "base": {
+    "style": {
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "32px",
+      "textAlign": "left"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "750px"
+      },
+      "style": {
+        "fontSize": "18px"
+      }
+    }
+  ]
+}

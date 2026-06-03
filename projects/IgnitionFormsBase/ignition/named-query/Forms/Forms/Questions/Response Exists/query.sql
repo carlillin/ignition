@@ -1,0 +1,1 @@
+SELECT id FROM forms_form_response_questions WHERE response_id = :responseId AND question_id = :questionId AND response_sequence = :sequence

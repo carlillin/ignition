@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "code.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "cfuta",
+      "timestamp": "2023-11-03T23:13:15Z"
+    },
+    "hintScope": 2,
+    "lastModificationSignature": "308c5f8f98ad3660cf051549814ae15026a87d8ebb07961bd597ceced81adc51"
+  }
+}

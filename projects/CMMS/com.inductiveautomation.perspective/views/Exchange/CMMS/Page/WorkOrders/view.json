@@ -1,0 +1,369 @@
+{
+  "custom": {
+    "itemCount": 5,
+    "items": [
+      {
+        "active": 1,
+        "id": 1,
+        "is_scheduled": 1,
+        "name": "WorkOrder A"
+      },
+      {
+        "active": 1,
+        "id": 2,
+        "is_scheduled": 0,
+        "name": "WorkOrder B"
+      },
+      {
+        "active": 1,
+        "id": 3,
+        "is_scheduled": 0,
+        "name": "WorkOrder C"
+      },
+      {
+        "active": 1,
+        "id": 4,
+        "is_scheduled": 0,
+        "name": "WorkOrder D"
+      },
+      {
+        "active": 1,
+        "id": 5,
+        "is_scheduled": 0,
+        "name": "WorkOrder E"
+      }
+    ],
+    "search": {
+      "search": "",
+      "show": 1,
+      "sortBy": "name"
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.itemCount": {
+      "binding": {
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "code": "\treturn exchange.cmms.db.catalog.getCount(\u0027Work Orders\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.items": {
+      "binding": {
+        "config": {
+          "struct": {
+            "item": "{view.params.item}",
+            "search": "{view.custom.search}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\targs \u003d {key: value for key, value in value.search.items()}\n\tif not bool(args[\u0027search\u0027]):\n\t\targs[\u0027search\u0027] \u003d \u0027%\u0027\n\treturn exchange.cmms.db.catalog.get(\u0027Work Orders\u0027, **args)",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.search": {
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "header": "Maintenance - Work Orders",
+            "navigateTo": {
+              "display": false,
+              "item": "",
+              "params": {}
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Header",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SearchBar"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.searchObject": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.search"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "flags": {
+                  "showAdvancedSearch": false
+                }
+              },
+              "path": "Exchange/CMMS/Util/Section/SearchBar",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Content"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "items": "{view.custom.items}",
+                      "search": "{view.custom.search}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t#items \u003d exchange.cmms.db.catalog.get(value.item)\n\treturn value.items",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.justify": {
+                "binding": {
+                  "config": {
+                    "path": "page.props.dimensions.viewport.width"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d 0 or value \u003e 750:\n\t\tmode \u003d \u0027flex-start\u0027\n\t\tself.props.useDefaultViewWidth \u003d True\n\telse:\n\t\tmode \u003d \u0027center\u0027\n\t\tself.props.useDefaultViewWidth \u003d False\n\treturn mode",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "elementPosition": {
+                "align": "stretch",
+                "basis": "250px"
+              },
+              "elementStyle": {
+                "classes": "exchange/cmms/card/element",
+                "marginRight": "16px"
+              },
+              "path": "Exchange/CMMS/Util/Cards/WorkOrder",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "marginRight": "-16px",
+                "marginTop": "16px",
+                "overflow": "visible"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\texchange.cmms.ui.navigate.goTo(\u0027work-order-item\u0027, {\u0027id\u0027: -1})"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add"
+                    }
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+                  },
+                  "text": "Create Work Order"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Create New"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "flex-end",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/main/body"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.items"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027Showing {0}/{1} work orders\u0027.format(len(value), self.view.custom.itemCount)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "user-select": "none"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/refresh",
+              "style": {
+                "classes": "exchange/cmms/icons/root"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/main/footer",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root",
+        "overflow": "visible"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "card-clicked",
+          "pageScope": true,
+          "script": "\texchange.cmms.ui.navigate.goTo(\u0027work-order-item\u0027, payload)",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "reset-search",
+          "pageScope": true,
+          "script": "\tself.view.custom.search \u003d {\n\t\t\u0027search\u0027: \u0027\u0027\n\t\t, \u0027show\u0027: 0\n\t\t, \u0027sortBy\u0027: \u0027name\u0027\n\t}",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

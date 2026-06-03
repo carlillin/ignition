@@ -1,0 +1,14 @@
+SELECT 
+	COALESCE(location.method_type, 'NA') AS method
+	, COALESCE(component.name, 'NA') AS component
+	, COALESCE(CONCAT(location.min_quantity, '/', location.max_quantity), 'NA') AS min_max
+	, COALESCE(COUNT(inventory.id), 'None') AS total
+	, COALESCE(SUM(inventory.active), 'None') AS in_use
+	, COALESCE(COUNT(inventory.id) - SUM(inventory.active), 'None') AS in_inventory
+FROM excmms_location AS location
+	LEFT JOIN excmms_component AS component
+		ON location.component_id = component.id
+	LEFT JOIN excmms_inventory AS inventory
+		ON location.id = inventory.location_id
+WHERE location.id = :id
+	AND used != 1

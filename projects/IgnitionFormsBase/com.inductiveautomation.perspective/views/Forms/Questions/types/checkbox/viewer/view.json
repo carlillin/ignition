@@ -1,0 +1,192 @@
+{
+  "custom": {},
+  "params": {
+    "options": [],
+    "settings": {
+      "mode": "single",
+      "numSelect": 1
+    },
+    "theme": {
+      "font": "Noto Sans",
+      "formBackground": "#eceff1",
+      "questionBackground": "#ffffff",
+      "questionBorder": "#dadce0",
+      "questionForeground": "#535c69",
+      "sectionBackground": "#445d6f",
+      "sectionForeground": "#ffffff"
+    },
+    "value": {
+      "other": false,
+      "otherValue": null,
+      "type": "string",
+      "value": []
+    }
+  },
+  "propConfig": {
+    "params.options": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.settings": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.theme": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "options": "{view.params.options}",
+                  "theme": "{view.params.theme}",
+                  "value": "{view.params.value}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tret \u003d []\n\t\n\tfor option in value[\"options\"]:\n\t\tret.append({\n\t\t\t\"label\": option[\"option\"],\n\t\t\t\"value\": option[\"option\"],\n\t\t\t\"selected\": True if ((option[\"other\"] and value[\"value\"][\"other\"]) or (option[\"option\"] in value[\"value\"][\"value\"])) else False,\n\t\t\t\"other\": option[\"other\"],\n\t\t\t\"theme\": value[\"theme\"]\n\t\t})\n\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin \u003d\u003d \"Browser\":\n\t\tself.updateValue()"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "30px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "path": "Forms/Questions/types/checkbox/checkbox",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "scripts": {
+          "customMethods": [
+            {
+              "name": "updateValue",
+              "params": [],
+              "script": "\tvalue \u003d []\n\tother \u003d False\n\totherValue \u003d self.parent.getChild(\"FlexContainer\").getChild(\"Other\").props.text\n\tfor instance in self.props.instances:\n\t\tif instance.selected:\n\t\t\tif instance.other:\n\t\t\t\tother \u003d True\n\t\t\telse:\n\t\t\t\tvalue.append(instance.value)\n\t\n\tself.view.params.value \u003d {\n\t\t\"type\": \"string\",\n\t\t\"other\": other,\n\t\t\"otherValue\": otherValue,\n\t\t\"value\": value\n\t}"
+            }
+          ],
+          "extensionFunctions": null,
+          "messageHandlers": []
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Other"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Other"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.theme.questionForeground"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.style.fontFamily": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.theme.font"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.value.otherValue"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Forms/Page/Input",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.value.other"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

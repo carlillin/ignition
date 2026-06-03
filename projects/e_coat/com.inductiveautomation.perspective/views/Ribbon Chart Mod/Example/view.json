@@ -1,0 +1,124 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Load the component data\n\tmessage \u003d \u0027modeTimeline_load\u0027\n\tpayload \u003d {\n\t\t\t\u0027instanceID\u0027: self.props.params.instanceID\n\t\t\t}\n\tsystem.perspective.sendMessage(message, payload)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "415px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "data": [
+              {
+                "events": null,
+                "name": "Machine 1"
+              }
+            ],
+            "exampleData": true,
+            "instanceID": "EmbeddedViewInstance",
+            "modes": [
+              {
+                "color": "#00AC00",
+                "name": "running"
+              },
+              {
+                "color": "#FF0000",
+                "name": "down"
+              },
+              {
+                "color": "#FF8C00",
+                "name": "changeover"
+              },
+              {
+                "color": "#0000FF",
+                "name": "no_production"
+              }
+            ],
+            "range": {
+              "end": 1737859526000,
+              "start": null
+            },
+            "update": {
+              "onChange": true
+            }
+          },
+          "path": "Ribbon Chart/Template",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tmessage \u003d \u0027modeTimeline_load\u0027\n\tpayload \u003d {\n\t\t\t\u0027instanceID\u0027: self.getSibling(\"EmbeddedView\").props.params.instanceID\n\t}\n\tsystem.perspective.sendMessage(message, payload)\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Load Button"
+        },
+        "position": {
+          "basis": "44px"
+        },
+        "props": {
+          "text": "Load Component"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tmessage \u003d \u0027modeTimeline_unload\u0027\n\tpayload \u003d {\n\t\t\t\u0027instanceID\u0027: self.getSibling(\"EmbeddedView\").props.params.instanceID\n\t}\n\tsystem.perspective.sendMessage(message, payload)\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Unload Button"
+        },
+        "position": {
+          "basis": "44px"
+        },
+        "props": {
+          "text": "Unload Component"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

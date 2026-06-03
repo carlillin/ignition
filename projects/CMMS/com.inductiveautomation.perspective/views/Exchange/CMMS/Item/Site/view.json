@@ -1,0 +1,999 @@
+{
+  "custom": {
+    "item": {
+      "active": 1,
+      "id": -1,
+      "lat": null,
+      "lng": null,
+      "name": ""
+    },
+    "mode": "create"
+  },
+  "params": {
+    "id": -1
+  },
+  "propConfig": {
+    "custom.item": {
+      "binding": {
+        "config": {
+          "path": "view.params.id"
+        },
+        "transforms": [
+          {
+            "code": "\tfrom exchange.cmms.db import handler\n\tif value \u003d\u003d -1:\n\t\treturn handler.get(\u0027site\u0027).new()\n\telse:\n\t\treturn handler.get(\u0027site\u0027).get(value)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.mode": {
+      "binding": {
+        "config": {
+          "path": "view.params.id"
+        },
+        "transforms": [
+          {
+            "code": "\treturn \u0027view\u0027 if value \u003e 0 else \u0027create\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "marginLeft": "24px",
+                "user-select": "none"
+              },
+              "text": "Site"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/close",
+              "style": {
+                "alignSelf": "center",
+                "classes": "exchange/cmms/icons/on-hover exchange/cmms/icons/root",
+                "height": "30px",
+                "width": "30px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/panel/header",
+            "overflow": "visible",
+            "padding": "10px",
+            "paddingRight": "6px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StatusBar"
+            },
+            "position": {
+              "display": false,
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.id} !\u003d -1"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              },
+              "props.params.active": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.item.active"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.mode": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.mode"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "show": {
+                  "delete": true,
+                  "edit": true,
+                  "status": true
+                }
+              },
+              "path": "Exchange/CMMS/Util/Section/Status",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Name"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.params.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "parent.custom.isEditable"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.item.name"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "invalidMessage": "Invalid Name",
+                    "isValid": false,
+                    "label": "Name",
+                    "required": true
+                  },
+                  "path": "Exchange/CMMS/Util/Fields/String",
+                  "style": {
+                    "classes": "exchange/cmms/main/vertical-margin",
+                    "overflow": "visible"
+                  },
+                  "useDefaultViewHeight": true
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "24px",
+                                  "shrink": 0
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "exchange/cmms/field/label",
+                                    "user-select": "none"
+                                  },
+                                  "text": "Latitude"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "NumericEntryField"
+                                },
+                                "position": {
+                                  "basis": "40px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.enabled": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "......./Fields.custom.isEditable"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "view.custom.item.lat"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "format": "0,0.00",
+                                  "inputBounds": {
+                                    "maximum": 180,
+                                    "minimum": -180
+                                  },
+                                  "spinner": {
+                                    "enabled": false
+                                  },
+                                  "style": {
+                                    "classes": "exchange/cmms/field/input"
+                                  }
+                                },
+                                "type": "ia.input.numeric-entry-field"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Lat"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "marginRight": "6px",
+                                "overflow": "visible"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "24px",
+                                  "shrink": 0
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "exchange/cmms/field/label",
+                                    "user-select": "none"
+                                  },
+                                  "text": "Longitude"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "NumericEntryField"
+                                },
+                                "position": {
+                                  "basis": "40px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.enabled": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "......./Fields.custom.isEditable"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "view.custom.item.lng"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "format": "0,0.00",
+                                  "inputBounds": {
+                                    "maximum": 180,
+                                    "minimum": -180
+                                  },
+                                  "spinner": {
+                                    "enabled": false
+                                  },
+                                  "style": {
+                                    "classes": "exchange/cmms/field/input"
+                                  }
+                                },
+                                "type": "ia.input.numeric-entry-field"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Lng"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "marginLeft": "6px",
+                                "overflow": "visible"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Coordinates"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "exchange/cmms/main/vertical-margin",
+                            "marginTop": "0px",
+                            "overflow": "visible"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Location"
+                                },
+                                "position": {
+                                  "display": false,
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "meta.visible": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "../Icon.custom.enabled"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "struct": {
+                                          "lat": "{.../Map.custom.lat}",
+                                          "lng": "{.../Map.custom.lng}"
+                                        },
+                                        "waitOnAll": true
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn \u0027Location: ({0:.2f}, {1:.2f})\u0027.format(value.lat, value.lng)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "expr-struct"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "user-select": "none"
+                                  },
+                                  "textStyle": {
+                                    "classes": "exchange/cmms/field/label"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Icon"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "custom.enabled": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.mode"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn value in [\u0027create\u0027, \u0027edit\u0027]",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.color": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "this.custom.enabled"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "fallback": "#767676",
+                                          "inputType": "scalar",
+                                          "mappings": [
+                                            {
+                                              "input": true,
+                                              "output": "#0C7BB3"
+                                            }
+                                          ],
+                                          "outputType": "color",
+                                          "type": "map"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "path": "material/location_on",
+                                  "style": {
+                                    "alignSelf": "center",
+                                    "classes": "exchange/cmms/icon/clickable",
+                                    "height": "24px",
+                                    "width": "24px"
+                                  }
+                                },
+                                "type": "ia.display.icon"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Actions"
+                            },
+                            "position": {
+                              "basis": "24px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "position.display": {
+                                "binding": {
+                                  "config": {
+                                    "path": "..../Fields.custom.isEditable"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "justify": "flex-end"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "custom": {
+                              "lat": 79.30263962053661,
+                              "lng": 4.218750000000001
+                            },
+                            "events": {
+                              "component": {
+                                "onMapClick": {
+                                  "config": {
+                                    "script": "\timport math\n\tif self.parent.getChild(\"Actions\").getChild(\"Icon\").custom.enabled:\n\t\tlatInBounds \u003d (event.lat \u003e\u003d -180) and (event.lat \u003c\u003d 180)\n\t\tlngInBounds \u003d (event.lng \u003e\u003d -180) and (event.lng \u003c\u003d 180)\n\t\tif latInBounds and lngInBounds:\n\t\t\tself.parent.parent.getChild(\"Coordinates\").getChild(\"Lat\").getChild(\"NumericEntryField\").props.value \u003d event.lat\n\t\t\tself.parent.parent.getChild(\"Coordinates\").getChild(\"Lng\").getChild(\"NumericEntryField\").props.value \u003d event.lng"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                },
+                                "onMapMouseMove": {
+                                  "config": {
+                                    "script": "\tself.custom.lat \u003d event.lat\n\tself.custom.lng \u003d event.lng"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              },
+                              "system": {
+                                "onStartup": {
+                                  "config": {
+                                    "script": "\tbounds \u003d {\u0027corner1\u0027: {\u0027lat\u0027: 180, \u0027lng\u0027: -180}, \u0027corner2\u0027: {\u0027lat\u0027: 180, \u0027lng\u0027: 180}}\n\tself.fitBounds(bounds)"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "Map"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.init.center.lat": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.item.lat"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.init.center.lng": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.item.lng"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.init.zoom": {
+                                "binding": {
+                                  "config": {
+                                    "struct": {
+                                      "lat": "{view.custom.item.lat}",
+                                      "lng": "{view.custom.item.lng}"
+                                    },
+                                    "waitOnAll": true
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\treturn 2 if all(value.values()) else 1",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "expr-struct"
+                                }
+                              },
+                              "props.layers.ui.marker[0].lat": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.item.lat"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.layers.ui.marker[0].lng": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.item.lng"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.layers.ui.marker[0].tooltip.content.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.item.name"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "attribution": false,
+                              "init": {
+                                "center": {}
+                              },
+                              "layers": {
+                                "raster": {
+                                  "tile": [
+                                    {
+                                      "WMS": {
+                                        "format": "image/jpeg",
+                                        "layers": "",
+                                        "styles": "",
+                                        "transparent": false,
+                                        "uppercase": false,
+                                        "version": "1.1.1"
+                                      },
+                                      "options": {
+                                        "attribution": "Map data \u0026copy; \u003ca href\u003d\u0027https://www.openstreetmap.org/\u0027\u003eOpenStreetMap\u003c/a\u003e contributors, \u003ca href\u003d\u0027https://creativecommons.org/licenses/by-sa/2.0/\u0027\u003eCC-BY-SA\u003c/a\u003e",
+                                        "crossOrigin": false,
+                                        "detectRetina": false,
+                                        "errorTileUrl": "",
+                                        "opacity": 1,
+                                        "subdomains": [
+                                          "a",
+                                          "b",
+                                          "c"
+                                        ],
+                                        "tileSize": {
+                                          "height": 256,
+                                          "width": 256
+                                        },
+                                        "tms": false,
+                                        "update": {
+                                          "interval": 200,
+                                          "whenIdle": false,
+                                          "whenZooming": true
+                                        },
+                                        "zIndex": 1,
+                                        "zoom": {
+                                          "max": 18,
+                                          "min": 0,
+                                          "native": {
+                                            "max": null,
+                                            "min": null
+                                          },
+                                          "offset": 0,
+                                          "reverse": false
+                                        }
+                                      },
+                                      "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                                      "urlTemplateParams": {}
+                                    }
+                                  ]
+                                },
+                                "ui": {
+                                  "marker": [
+                                    {
+                                      "enabled": true,
+                                      "event": {
+                                        "stopPropagation": false
+                                      },
+                                      "icon": {
+                                        "color": "#4190F7",
+                                        "path": "material/location_on",
+                                        "rotate": 0,
+                                        "size": {
+                                          "height": 36,
+                                          "width": 36
+                                        },
+                                        "style": {
+                                          "classes": ""
+                                        }
+                                      },
+                                      "name": "Site",
+                                      "opacity": 1,
+                                      "popup": {
+                                        "autoClose": true,
+                                        "closeButton": true,
+                                        "closeOnClick": null,
+                                        "closeOnEscapeKey": true,
+                                        "content": {
+                                          "text": "",
+                                          "view": {
+                                            "params": {},
+                                            "path": ""
+                                          }
+                                        },
+                                        "enabled": false,
+                                        "height": {
+                                          "max": null
+                                        },
+                                        "pan": {
+                                          "auto": true
+                                        },
+                                        "width": {
+                                          "max": 300,
+                                          "min": 50
+                                        }
+                                      },
+                                      "properties": {},
+                                      "tooltip": {
+                                        "content": {
+                                          "view": {
+                                            "params": {},
+                                            "path": ""
+                                          }
+                                        },
+                                        "direction": "top",
+                                        "opacity": 1,
+                                        "permanent": true,
+                                        "sticky": false
+                                      }
+                                    }
+                                  ]
+                                },
+                                "vector": {
+                                  "polyline": [
+                                    {
+                                      "event": {
+                                        "stopPropagation": false
+                                      },
+                                      "fill": {
+                                        "color": "",
+                                        "enabled": true,
+                                        "opacity": 1,
+                                        "rule": "nonzero"
+                                      },
+                                      "noClip": false,
+                                      "polylines": [
+                                        {
+                                          "name": "Line1",
+                                          "points": [
+                                            {
+                                              "lat": 180,
+                                              "lng": 180
+                                            },
+                                            {
+                                              "lat": -180,
+                                              "lng": 180
+                                            }
+                                          ],
+                                          "properties": {}
+                                        },
+                                        {
+                                          "name": "Line2",
+                                          "points": [
+                                            {
+                                              "lat": 180,
+                                              "lng": -180
+                                            },
+                                            {
+                                              "lat": -180,
+                                              "lng": -180
+                                            }
+                                          ],
+                                          "properties": {}
+                                        }
+                                      ],
+                                      "smoothFactor": 1,
+                                      "stroke": {
+                                        "color": "#D8D8D8",
+                                        "dashArray": "20, 20",
+                                        "dashOffset": "",
+                                        "enabled": true,
+                                        "lineCap": "round",
+                                        "lineJoin": "round",
+                                        "opacity": 1,
+                                        "weight": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "location": {
+                                "enabled": true
+                              }
+                            },
+                            "type": "ia.display.map"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Map"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "classes": "exchange/cmms/main/vertical-margin"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Container"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "overflow": "visible",
+                        "position": "relative"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Location"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Fields"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.isEditable": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.mode} !\u003d \u0027view\u0027"
+                  },
+                  "type": "expr"
+                }
+              },
+              "custom.isValid": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "name": "{./Name.props.params.isValid}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn all(value.values())",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Actions"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.mode} !\u003d \u0027view\u0027"
+                  },
+                  "type": "expr"
+                },
+                "persistent": true
+              },
+              "props.params.actionButton.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "../Fields.custom.isValid"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "loading": {
+                "order": "with-parent"
+              },
+              "params": {
+                "actionButton": {
+                  "message": "cmms-button-action",
+                  "text": "Confirm"
+                },
+                "cancelButton": {
+                  "enabled": true,
+                  "message": "cmms-button-cancel",
+                  "text": "Cancel"
+                }
+              },
+              "path": "Exchange/CMMS/Util/Section/Buttons",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/main/body"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-button-cancel",
+          "pageScope": true,
+          "script": "\t# Close new site \"port\" otherwise set view mode back to view\n\tif self.view.custom.item.id \u003d\u003d -1:\n\t\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})\n\telse:\n\t\tself.view.custom.mode \u003d \u0027view\u0027",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-button-action",
+          "pageScope": true,
+          "script": "\t# Import functions\n\tfrom exchange.cmms.event import site\n\t\n\t# Variables\n\titem \u003d self.view.custom.item\n\t\n\t# Create new item or update\n\tif item.id \u003d\u003d -1:\n\t\tresult, error \u003d site.create(item.name, item.lat, item.lng)\n\t\t\n\telse:\n\t\tresult, error \u003d site.update(item.id, item.name, item.lat, item.lng, item.active)\n\t\n\t# Update bindings\n\tif not error:\n\t\tself.view.params.id \u003d result\n\t\ttoUpdate \u003d [\u0027custom.mode\u0027, \u0027custom.item\u0027]\n\t\texchange.cmms.ui.util.updateBindings(self.view, *toUpdate)\n\t\tsystem.perspective.sendMessage(\u0027cmms-refresh-tree\u0027, {})",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-action-delete",
+          "pageScope": true,
+          "script": "\t# Open confirmation popup for deleting\n\texchange.cmms.ui.popup.deleteConfirmation(self.view.custom.item.name, \u0027site\u0027)",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-action-delete-confirmation",
+          "pageScope": true,
+          "script": "\t# Import functions\n\tfrom exchange.cmms.event import site\n\t\n\t# Close delete confirmation popup\n\tsystem.perspective.closePopup(\u0027delete-confirmation\u0027)\n\t\n\t# Execute function\n\tresult, error \u003d site.delete(self.view.custom.item.id)\n\t\n\t# Update page props\n\tif not error:\n\t\tsystem.perspective.sendMessage(\u0027cmms-close-facility\u0027, {})\n\t\tsystem.perspective.sendMessage(\u0027cmms-refresh-tree\u0027, {})",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

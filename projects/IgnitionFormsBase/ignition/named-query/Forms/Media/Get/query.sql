@@ -1,0 +1,1 @@
+SELECT media_name file_name, media_size file_size, media_bytes file_bytes FROM forms_temporary_media WHERE id = :mediaId

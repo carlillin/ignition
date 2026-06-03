@@ -1,0 +1,1 @@
+{"onBarcodeDataReceived":"\t","onBluetoothReceived":"\t","onAccelerometerDataReceived":"\t","onNdefDataReceived":"\t","messageHandlers":[{"name":"cmms-message-clear-session","enabled":true,"script":"\t# Import \n\tfrom exchange.cmms.common.dataclass.message import Message\n\t\n\t# Clear Message\n\tMessage.clear(payload['messageId'])"}]}

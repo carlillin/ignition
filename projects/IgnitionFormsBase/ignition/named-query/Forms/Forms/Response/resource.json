@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "a50756ac7d8b9e5fea1d3d81369c14c8a7b9fdb63abf37d409890b0864b8401e",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2022-07-13T22:07:54Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "formId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "startedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "deviceId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ipAddress",
+        "sqlType": 7
+      }
+    ]
+  }
+}

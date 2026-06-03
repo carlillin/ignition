@@ -1,0 +1,184 @@
+{
+  "custom": {
+    "span": 89999635,
+    "start_time": {
+      "$": [
+        "ts",
+        192,
+        1737903830365
+      ],
+      "$ts": 1737903830365
+    }
+  },
+  "params": {
+    "end_time": {
+      "$": [
+        "ts",
+        192,
+        1737904097470
+      ],
+      "$ts": 1737993830000
+    },
+    "start_time": {
+      "$": [
+        "ts",
+        192,
+        1737903835341
+      ],
+      "$ts": 1737903830365
+    }
+  },
+  "propConfig": {
+    "custom.span": {
+      "binding": {
+        "config": {
+          "struct": {
+            "end_time": "{view.params.end_time}",
+            "start_time": "{view.params.start_time}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "expression": "{value}[\u0027end_time\u0027]-{value}[\u0027start_time\u0027]",
+            "type": "expression"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.start_time": {
+      "persistent": true
+    },
+    "params.end_time": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.start_time": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 204,
+      "width": 875
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "basis": "320px",
+              "grow": 1
+            },
+            "props": {
+              "elementPosition": {
+                "basis": "200px"
+              },
+              "instances": [
+                {
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "process_state": "running"
+                },
+                {
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  }
+                }
+              ],
+              "path": "Page/Embedded/timeline_indicator"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer",
+          "visible": false
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "elementPosition": {
+            "basis": "auto"
+          },
+          "instances": [
+            {
+              "default_width": "120",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "span": 3599635
+            },
+            {
+              "default_width": "250",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "process_state": "running",
+              "span": 3599635
+            },
+            {
+              "default_width": "20",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "process_state": "no_production",
+              "span": 3599635
+            },
+            {
+              "default_width": "175",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "process_state": "changeover",
+              "span": 3599635
+            }
+          ],
+          "path": "Page/Embedded/timeline_indicator",
+          "useDefaultViewHeight": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "margin": 10
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

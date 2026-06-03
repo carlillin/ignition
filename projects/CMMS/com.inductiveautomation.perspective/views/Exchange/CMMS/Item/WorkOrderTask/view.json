@@ -1,0 +1,1059 @@
+{
+  "custom": {
+    "item": {
+      "completed_at": null,
+      "equipment": "Equipment B",
+      "equipment_id": 2,
+      "id": 2,
+      "inventory_locks": "[]",
+      "issued_at": {
+        "$": [
+          "ts",
+          192,
+          1701988446620
+        ],
+        "$ts": 1701391497000
+      },
+      "owner": null,
+      "started_at": null,
+      "status_type": "issued",
+      "workorder": "WorkOrder E",
+      "workorder_id": 5
+    }
+  },
+  "params": {
+    "id": 2
+  },
+  "propConfig": {
+    "custom.item": {
+      "binding": {
+        "config": {
+          "path": "view.params.id"
+        },
+        "transforms": [
+          {
+            "code": "\tfrom exchange.cmms.db import handler\n\treturn handler.get(\u0027work_order_task\u0027).get(value)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "header": "Work Order Task",
+            "navigateTo": {
+              "display": true,
+              "item": "tasks",
+              "params": {}
+            }
+          },
+          "path": "Exchange/CMMS/Util/Section/Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Icon"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "path": "material/delete",
+                      "style": {
+                        "alignSelf": "center",
+                        "height": "24px",
+                        "width": "24px"
+                      }
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "Delete",
+                      "textStyle": {
+                        "fontSize": "16px",
+                        "lineHeight": "18.4px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tif self.view.custom.item.status_type in [\u0027issued\u0027, \u0027on-hold\u0027, \u0027complete\u0027]:\n\t\tsystem.perspective.sendMessage(\u0027cmms-action-delete\u0027, {})"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Delete"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.style.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.item.status_type"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "fallback": "#F55353",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": "in-progress",
+                              "output": "#D8D8D8"
+                            }
+                          ],
+                          "outputType": "scalar",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.style.cursor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.item.status_type"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "fallback": "pointer",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": "in-progress",
+                              "output": "not-allowed"
+                            }
+                          ],
+                          "outputType": "scalar",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Delete"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "direction": "column",
+              "style": {
+                "position": "absolute",
+                "right": "8px",
+                "top": "8px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "24px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "exchange/cmms/field/label",
+                    "user-select": "none"
+                  },
+                  "text": "Status"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Issued"
+                        },
+                        "position": {
+                          "height": 0.3,
+                          "width": 0.1963,
+                          "y": 0.35
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "expression": "{view.custom.item.status_type} \u003d \u0027issued\u0027"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "fallback": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/issued",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/current exchange/cmms/work-order-task/state/issued"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {},
+                          "text": "Issued"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "InProgress"
+                        },
+                        "position": {
+                          "height": 0.3,
+                          "width": 0.1963,
+                          "x": 0.4254
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "expression": "{view.custom.item.status_type} \u003d \u0027in-progress\u0027"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "fallback": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/in-progress",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/current exchange/cmms/work-order-task/state/in-progress"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {},
+                          "text": "In Progress"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "OnHold"
+                        },
+                        "position": {
+                          "height": 0.3,
+                          "width": 0.1963,
+                          "x": 0.4254,
+                          "y": 0.7
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "expression": "{view.custom.item.status_type} \u003d \u0027on-hold\u0027"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "fallback": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/on-hold",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/current exchange/cmms/work-order-task/state/on-hold"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {},
+                          "text": "On Hold"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Complete"
+                        },
+                        "position": {
+                          "height": 0.3,
+                          "width": 0.1963,
+                          "x": 0.8037,
+                          "y": 0.35
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "expression": "{view.custom.item.status_type} \u003d \u0027complete\u0027"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "fallback": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/complete",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "exchange/cmms/work-order-task/state/base exchange/cmms/work-order-task/state/complete exchange/cmms/work-order-task/state/current"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {},
+                          "text": "Complete"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "StatusFlow"
+                    },
+                    "position": {
+                      "basis": "100px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "mode": "percent",
+                      "pipes": [
+                        {
+                          "appearance": "p\u0026id",
+                          "end": "none",
+                          "fill": "",
+                          "flanges": true,
+                          "lineVariant": "midArrow",
+                          "name": "on_hold_to_in_progress",
+                          "origin": {
+                            "connections": [
+                              {
+                                "x": 0.4974,
+                                "y": 0.3
+                              }
+                            ],
+                            "x": 0.4974,
+                            "y": 0.7
+                          },
+                          "start": "none",
+                          "stroke": "--neutral-100",
+                          "visible": true,
+                          "width": 1
+                        },
+                        {
+                          "appearance": "p\u0026id",
+                          "end": "none",
+                          "fill": "",
+                          "flanges": true,
+                          "lineVariant": "midArrow",
+                          "name": "in_progress_to_on_hold",
+                          "origin": {
+                            "connections": [
+                              {
+                                "x": 0.5497,
+                                "y": 0.7
+                              }
+                            ],
+                            "x": 0.5497,
+                            "y": 0.3
+                          },
+                          "start": "none",
+                          "stroke": "--neutral-100",
+                          "visible": true,
+                          "width": 1
+                        },
+                        {
+                          "appearance": "p\u0026id",
+                          "end": "none",
+                          "fill": "",
+                          "flanges": true,
+                          "lineVariant": "midArrow",
+                          "name": "in_progress_to_complete",
+                          "origin": {
+                            "connections": [
+                              {
+                                "connections": [
+                                  {
+                                    "connections": [
+                                      {
+                                        "x": 0.8037,
+                                        "y": 0.5
+                                      }
+                                    ],
+                                    "x": 0.7134,
+                                    "y": 0.5
+                                  }
+                                ],
+                                "x": 0.7134,
+                                "y": 0.15
+                              }
+                            ],
+                            "x": 0.6217,
+                            "y": 0.15
+                          },
+                          "start": "none",
+                          "stroke": "--neutral-100",
+                          "visible": true,
+                          "width": 1
+                        },
+                        {
+                          "appearance": "p\u0026id",
+                          "end": "none",
+                          "fill": "",
+                          "flanges": true,
+                          "lineVariant": "midArrow",
+                          "name": "issued_to_on_hold_in_progress",
+                          "origin": {
+                            "connections": [
+                              {
+                                "connections": [
+                                  {
+                                    "connections": [
+                                      {
+                                        "x": 0.4254,
+                                        "y": 0.15
+                                      }
+                                    ],
+                                    "x": 0.3102,
+                                    "y": 0.15
+                                  },
+                                  {
+                                    "connections": [
+                                      {
+                                        "x": 0.4254,
+                                        "y": 0.85
+                                      }
+                                    ],
+                                    "x": 0.3102,
+                                    "y": 0.85
+                                  }
+                                ],
+                                "x": 0.3102,
+                                "y": 0.5
+                              }
+                            ],
+                            "x": 0.1963,
+                            "y": 0.5
+                          },
+                          "start": "none",
+                          "stroke": "--neutral-100",
+                          "visible": true,
+                          "width": 1
+                        }
+                      ],
+                      "style": {
+                        "overflow": "visible",
+                        "user-select": "none"
+                      }
+                    },
+                    "type": "ia.container.coord"
+                  }
+                ],
+                "meta": {
+                  "name": "Diagram"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Status"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "custom.status": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.get(\u0027status_type\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-evenly",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Workorder"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.get(\u0027workorder\u0027, \u0027No Work Order\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Work Order",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Equipment"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.get(\u0027equipment\u0027, \u0027No Equipment\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Equipment",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "IssuedAt"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tcontent \u003d value.get(\u0027issued_at\u0027)\n\tif content \u003d\u003d None:\n\t\treturn  \u0027Not Issued\u0027\n\telse:\n\t\treturn system.date.format(content, \u0027YYYY-M-d hh:mm:ss a\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Issued",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "StartedAt"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tcontent \u003d value.get(\u0027started_at\u0027)\n\tif content \u003d\u003d None:\n\t\treturn  \u0027Not Started\u0027\n\telse:\n\t\treturn system.date.format(content, \u0027YYYY-M-d hh:mm:ss a\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Started",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "CompletedAt"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tcontent \u003d value.get(\u0027completed_at\u0027)\n\tif content \u003d\u003d None:\n\t\treturn  \u0027Not Completed\u0027\n\telse:\n\t\treturn system.date.format(content, \u0027YYYY-M-d hh:mm:ss a\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Completed",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Owner"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.item"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.get(\u0027owner\u0027, \u0027No Owner\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enabled": false,
+                "invalidMessage": "",
+                "isValid": true,
+                "label": "Owner",
+                "placeholder": "",
+                "required": false
+              },
+              "path": "Exchange/CMMS/Util/Fields/String",
+              "style": {
+                "classes": "exchange/cmms/main/vertical-margin",
+                "overflow": "visible"
+              },
+              "useDefaultViewHeight": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t# Get current owner\n\tif bool(self.view.custom.item.owner):\n\t\towner \u003d self.view.custom.item.owner\n\telif bool(self.session.props.auth.user.userName):\n\t\towner \u003d self.session.props.auth.user.userName\n\telse:\n\t\towner \u003d \u0027\u0027\n\t\n\t# Open popup\n\tparams \u003d {\n\t\t\u0027taskId\u0027: self.view.params.id\n\t\t, \u0027owner\u0027: owner\n\t\t}\n\texchange.cmms.ui.popup.openPopup(\u0027cmms-task-in-progress\u0027, \u0027WorkOrderTaskInProgress\u0027, **params)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "MoveInProgress"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.item"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027status_type\u0027) in {\u0027issued\u0027, \u0027on-hold\u0027}",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/account_tree"
+                    }
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root"
+                  },
+                  "text": "In Progress"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t# Imports\n\tfrom exchange.cmms.event import work_order_task\n\t\n\twork_order_task.onHold(self.view.params.id)\n\t\n\tself.view.refreshBinding(\u0027custom.item\u0027)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "MoveOnHold"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.item"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027status_type\u0027) in {\u0027issued\u0027, \u0027in-progress\u0027}",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/stop_circle"
+                    }
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root",
+                    "marginLeft": "8px"
+                  },
+                  "text": "On Hold"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t#from exchange.cmms.db import work_order_task\n\tfrom exchange.cmms.event import work_order_task\n\twork_order_task.complete(self.view.params.id)\n\t\t\n\tself.view.refreshBinding(\u0027custom.item\u0027)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "MoveComplete"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.item"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value.get(\u0027status_type\u0027) \u003d\u003d \u0027in-progress\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/assignment_turned_in"
+                    }
+                  },
+                  "style": {
+                    "classes": "exchange/cmms/button/primary exchange/cmms/button/root",
+                    "marginLeft": "8px"
+                  },
+                  "text": "Complete"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "Actions"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "props": {
+              "justify": "flex-end",
+              "style": {
+                "alignSelf": "flex-end",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "exchange/cmms/main/body",
+            "overflow": "scroll",
+            "position": "relative"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "15px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "exchange/cmms/main/footer"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "exchange/cmms/main/root"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "cmms-work-order-task-refresh",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\u0027custom.item\u0027)",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-action-delete",
+          "pageScope": true,
+          "script": "\t# Open confirmation popup for deleting\n\titem \u003d \"{0} (Task)\".format(self.view.custom.item.get(\u0027workorder\u0027, \u0027???\u0027))\n\texchange.cmms.ui.popup.deleteConfirmation(item, \u0027work order task\u0027)",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "cmms-action-delete-confirmation",
+          "pageScope": true,
+          "script": "\t# Import functions\n\tfrom exchange.cmms.event import work_order_task\n\t\t\n\t# Close delete confirmation popup\n\tsystem.perspective.closePopup(\u0027delete-confirmation\u0027)\n\t\t\n\t# Execute function\n\tresult, error \u003d work_order_task.delete(self.view.params.id)\n\t\n\tsystem.util.getLogger(\u0027CMMS\u0027).info(\"Result: {}, Error: {}\".format(result, error))\n\t\t\n\t# Go back to the main vendor page\n\tif not bool(error):\n\t\texchange.cmms.ui.navigate.goTo(\u0027tasks\u0027)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}
